@@ -1,0 +1,16 @@
+.holiday-effects {
+    pointer-events: none;
+}
+
+.holiday-effects.christmas {
+    /* Christmas specific styles */
+}
+
+.holiday-effects.spring-festival {
+    /* Spring Festival specific styles */
+}
+
+/* Optional: Add glow effect for particles */
+.holiday-effects canvas {
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+}

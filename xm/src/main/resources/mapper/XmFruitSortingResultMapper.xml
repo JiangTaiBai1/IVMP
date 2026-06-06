@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmFruitSortingResultMapper">
+
+    <resultMap type="com.domain.XmFruitSortingResult" id="XmFruitSortingResultResult">
+        <result property="resultId" column="result_id" />
+        <result property="taskId" column="task_id" />
+        <result property="fruitType" column="fruit_type" />
+        <result property="batchNo" column="batch_no" />
+        <result property="grade" column="grade" />
+        <result property="gradeId" column="grade_id" />
+        <result property="quantity" column="quantity" />
+        <result property="weight" column="weight" />
+        <result property="badWeight" column="bad_weight" />
+        <result property="recordUserId" column="record_user_id" />
+        <result property="recordTime" column="record_time" />
+        <result property="sortPhase" column="sort_phase" />
+        <result property="sizeCategory" column="size_category" />
+        <result property="remark" column="remark" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="selectXmFruitSortingResultVo">
+        select result_id, task_id, fruit_type, batch_no, grade, grade_id, quantity, weight, bad_weight, 
+               record_user_id, record_time, sort_phase, size_category, remark, create_time, update_time
+        from xm_fruit_sorting_result
+    </sql>
+
+    <select id="selectXmFruitSortingResultByResultId" parameterType="String" resultMap="XmFruitSortingResultResult">
+        <include refid="selectXmFruitSortingResultVo"/>
+        where result_id = #{resultId}
+    </select>
+
+    <select id="selectXmFruitSortingResultList" parameterType="com.domain.XmFruitSortingResult" resultMap="XmFruitSortingResultResult">
+        <include refid="selectXmFruitSortingResultVo"/>
+        <where>
+            <if test="resultId != null and resultId != ''"> and result_id = #{resultId}</if>
+            <if test="taskId != null and taskId != ''"> and task_id = #{taskId}</if>
+            <if test="gradeId != null and gradeId != ''"> and grade_id = #{gradeId}</if>
+            <if test="recordUserId != null and recordUserId != ''"> and record_user_id = #{recordUserId}</if>
+        </where>
+        order by record_time desc
+    </select>
+
+    <insert id="insertXmFruitSortingResult" parameterType="com.domain.XmFruitSortingResult">
+        insert into xm_fruit_sorting_result
+        (result_id, task_id, fruit_type, batch_no, grade, grade_id, quantity, weight, bad_weight, 
+         record_user_id, record_time, sort_phase, size_category, remark, create_time, update_time)
+        values
+        (#{resultId}, #{taskId}, #{fruitType}, #{batchNo}, #{grade}, #{gradeId}, #{quantity}, #{weight}, #{badWeight}, 
+         #{recordUserId}, #{recordTime}, #{sortPhase}, #{sizeCategory}, #{remark}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="updateXmFruitSortingResult" parameterType="com.domain.XmFruitSortingResult">
+        update xm_fruit_sorting_result
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="taskId != null">task_id = #{taskId},</if>
+            <if test="fruitType != null">fruit_type = #{fruitType},</if>
+            <if test="batchNo != null">batch_no = #{batchNo},</if>
+            <if test="grade != null">grade = #{grade},</if>
+            <if test="gradeId != null">grade_id = #{gradeId},</if>
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="weight != null">weight = #{weight},</if>
+            <if test="badWeight != null">bad_weight = #{badWeight},</if>
+            <if test="recordUserId != null">record_user_id = #{recordUserId},</if>
+            <if test="recordTime != null">record_time = #{recordTime},</if>
+            <if test="sortPhase != null">sort_phase = #{sortPhase},</if>
+            <if test="sizeCategory != null">size_category = #{sizeCategory},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where result_id = #{resultId}
+    </update>
+
+    <delete id="deleteXmFruitSortingResultByResultId" parameterType="String">
+        delete from xm_fruit_sorting_result where result_id = #{resultId}
+    </delete>
+
+    <delete id="deleteXmFruitSortingResultByResultIds" parameterType="String">
+        delete from xm_fruit_sorting_result where result_id in
+        <foreach item="resultId" collection="array" open="(" separator="," close=")">
+            #{resultId}
+        </foreach>
+    </delete>
+
+    <select id="selectByTaskId" parameterType="java.lang.String" resultMap="XmFruitSortingResultResult">
+        select result_id, task_id, fruit_type, batch_no, grade, weight, create_time, update_time
+        from xm_fruit_sorting_result
+        where task_id = #{taskId}
+        order by create_time desc
+    </select>
+</mapper>

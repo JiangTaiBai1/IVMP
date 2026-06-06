@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmTaskVehicleOrchardToFactoryMapper">
+    
+    <resultMap type="com.domain.XmTaskVehicleOrchardToFactory" id="XmTaskVehicleOrchardToFactoryResult">
+        <result property="taskId"    column="task_id"    />
+        <result property="planId"    column="plan_id"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="transportRoute"    column="transport_route"    />
+        <result property="carLicense"    column="car_license"    />
+        <result property="driverId"    column="driver_id"    />
+        <result property="salaryStandard"    column="salary_standard"    />
+        <result property="laborFee"    column="labor_fee"    />
+        <result property="taskStatus"    column="task_status"    />
+        <result property="reportUserId"    column="report_user_id"    />
+        <result property="reportTime"    column="report_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="expectedLoad"       column="expected_load"       />
+        <result property="actualLoad"         column="actual_load"         />
+        <result property="pickupTimeWindow"   column="pickup_time_window"  />
+        <result property="deliveryDeadline"   column="delivery_deadline"   />
+        <result property="pickupLocation"     column="pickup_location"     />
+        <result property="deliveryLocation"   column="delivery_location"   />
+        <result property="arrivalPickupTime"  column="arrival_pickup_time" />
+        <result property="arrivalDeliveryTime" column="arrival_delivery_time" />
+        <result property="departureTime"      column="departure_time"      />
+        <result property="handoverUserId"     column="handover_user_id"    />
+        <result property="podImageUrl"        column="pod_image_url"       />
+        <result property="signStatus"         column="sign_status"         />
+        <result property="fruitType"          column="fruit_type"          />
+    </resultMap>
+
+    <sql id="selectXmTaskVehicleOrchardToFactoryVo">
+        select task_id, plan_id, start_time, end_time, transport_route, car_license, driver_id, salary_standard, labor_fee,
+               task_status, report_user_id, report_time, remark,
+               expected_load, actual_load, pickup_time_window, delivery_deadline, pickup_location, delivery_location,
+               arrival_pickup_time, arrival_delivery_time, departure_time, handover_user_id, pod_image_url, sign_status, fruit_type
+        from xm_task_vehicle_orchard_to_factory
+    </sql>
+
+    <select id="selectXmTaskVehicleOrchardToFactoryList" parameterType="com.domain.XmTaskVehicleOrchardToFactory" resultMap="XmTaskVehicleOrchardToFactoryResult">
+        <include refid="selectXmTaskVehicleOrchardToFactoryVo"/>
+        <where>  
+            <if test="planId != null  and planId != ''"> and plan_id = #{planId}</if>
+            <if test="startTime != null "> and start_time = #{startTime}</if>
+            <if test="endTime != null "> and end_time = #{endTime}</if>
+            <if test="transportRoute != null  and transportRoute != ''"> and transport_route = #{transportRoute}</if>
+            <if test="carLicense != null  and carLicense != ''"> and car_license = #{carLicense}</if>
+            <if test="driverId != null  and driverId != ''"> and driver_id = #{driverId}</if>
+            <if test="salaryStandard != null "> and salary_standard = #{salaryStandard}</if>
+            <if test="laborFee != null "> and labor_fee = #{laborFee}</if>
+            <if test="taskStatus != null  and taskStatus != ''"> and task_status = #{taskStatus}</if>
+            <if test="reportUserId != null  and reportUserId != ''"> and report_user_id = #{reportUserId}</if>
+            <if test="reportTime != null "> and report_time = #{reportTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmTaskVehicleOrchardToFactoryByTaskId" parameterType="String" resultMap="XmTaskVehicleOrchardToFactoryResult">
+        <include refid="selectXmTaskVehicleOrchardToFactoryVo"/>
+        where task_id = #{taskId}
+    </select>
+
+    <insert id="insertXmTaskVehicleOrchardToFactory" parameterType="com.domain.XmTaskVehicleOrchardToFactory">
+        insert into xm_task_vehicle_orchard_to_factory
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="taskId != null">task_id,</if>
+            <if test="planId != null and planId != ''">plan_id,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="transportRoute != null and transportRoute != ''">transport_route,</if>
+            <if test="carLicense != null">car_license,</if>
+            <if test="driverId != null">driver_id,</if>
+            <if test="salaryStandard != null">salary_standard,</if>
+            <if test="laborFee != null">labor_fee,</if>
+            <if test="taskStatus != null">task_status,</if>
+            <if test="reportUserId != null and reportUserId != ''">report_user_id,</if>
+            <if test="reportTime != null">report_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="expectedLoad != null">expected_load,</if>
+            <if test="actualLoad != null">actual_load,</if>
+            <if test="pickupTimeWindow != null and pickupTimeWindow != ''">pickup_time_window,</if>
+            <if test="deliveryDeadline != null">delivery_deadline,</if>
+            <if test="pickupLocation != null and pickupLocation != ''">pickup_location,</if>
+            <if test="deliveryLocation != null and deliveryLocation != ''">delivery_location,</if>
+            <if test="arrivalPickupTime != null">arrival_pickup_time,</if>
+            <if test="arrivalDeliveryTime != null">arrival_delivery_time,</if>
+            <if test="departureTime != null">departure_time,</if>
+            <if test="handoverUserId != null and handoverUserId != ''">handover_user_id,</if>
+            <if test="podImageUrl != null and podImageUrl != ''">pod_image_url,</if>
+            <if test="signStatus != null and signStatus != ''">sign_status,</if>
+            <if test="fruitType != null and fruitType != ''">fruit_type,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="taskId != null">#{taskId},</if>
+            <if test="planId != null and planId != ''">#{planId},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="transportRoute != null and transportRoute != ''">#{transportRoute},</if>
+            <if test="carLicense != null">#{carLicense},</if>
+            <if test="driverId != null">#{driverId},</if>
+            <if test="salaryStandard != null">#{salaryStandard},</if>
+            <if test="laborFee != null">#{laborFee},</if>
+            <if test="taskStatus != null">#{taskStatus},</if>
+            <if test="reportUserId != null and reportUserId != ''">#{reportUserId},</if>
+            <if test="reportTime != null">#{reportTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="expectedLoad != null">#{expectedLoad},</if>
+            <if test="actualLoad != null">#{actualLoad},</if>
+            <if test="pickupTimeWindow != null and pickupTimeWindow != ''">#{pickupTimeWindow},</if>
+            <if test="deliveryDeadline != null">#{deliveryDeadline},</if>
+            <if test="pickupLocation != null and pickupLocation != ''">#{pickupLocation},</if>
+            <if test="deliveryLocation != null and deliveryLocation != ''">#{deliveryLocation},</if>
+            <if test="arrivalPickupTime != null">#{arrivalPickupTime},</if>
+            <if test="arrivalDeliveryTime != null">#{arrivalDeliveryTime},</if>
+            <if test="departureTime != null">#{departureTime},</if>
+            <if test="handoverUserId != null and handoverUserId != ''">#{handoverUserId},</if>
+            <if test="podImageUrl != null and podImageUrl != ''">#{podImageUrl},</if>
+            <if test="signStatus != null and signStatus != ''">#{signStatus},</if>
+            <if test="fruitType != null and fruitType != ''">#{fruitType},
+         </trim>
+    </insert>
+
+    <update id="updateXmTaskVehicleOrchardToFactory" parameterType="com.domain.XmTaskVehicleOrchardToFactory">
+        update xm_task_vehicle_orchard_to_factory
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="planId != null and planId != ''">plan_id = #{planId},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="transportRoute != null and transportRoute != ''">transport_route = #{transportRoute},</if>
+            <if test="carLicense != null">car_license = #{carLicense},</if>
+            <if test="driverId != null">driver_id = #{driverId},</if>
+            <if test="salaryStandard != null">salary_standard = #{salaryStandard},</if>
+            <if test="laborFee != null">labor_fee = #{laborFee},</if>
+            <if test="taskStatus != null">task_status = #{taskStatus},</if>
+            <if test="reportUserId != null and reportUserId != ''">report_user_id = #{reportUserId},</if>
+            <if test="reportTime != null">report_time = #{reportTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="expectedLoad != null">expected_load = #{expectedLoad},</if>
+            <if test="actualLoad != null">actual_load = #{actualLoad},</if>
+            <if test="pickupTimeWindow != null and pickupTimeWindow != ''">pickup_time_window = #{pickupTimeWindow},</if>
+            <if test="deliveryDeadline != null">delivery_deadline = #{deliveryDeadline},</if>
+            <if test="pickupLocation != null and pickupLocation != ''">pickup_location = #{pickupLocation},</if>
+            <if test="deliveryLocation != null and deliveryLocation != ''">delivery_location = #{deliveryLocation},</if>
+            <if test="arrivalPickupTime != null">arrival_pickup_time = #{arrivalPickupTime},</if>
+            <if test="arrivalDeliveryTime != null">arrival_delivery_time = #{arrivalDeliveryTime},</if>
+            <if test="departureTime != null">departure_time = #{departureTime},</if>
+            <if test="handoverUserId != null and handoverUserId != ''">handover_user_id = #{handoverUserId},</if>
+            <if test="podImageUrl != null and podImageUrl != ''">pod_image_url = #{podImageUrl},</if>
+            <if test="signStatus != null and signStatus != ''">sign_status = #{signStatus},</if>
+            <if test="fruitType != null and fruitType != ''">fruit_type = #{fruitType},</if>
+        </trim>
+        where task_id = #{taskId}
+    </update>
+
+    <delete id="deleteXmTaskVehicleOrchardToFactoryByTaskId" parameterType="String">
+        delete from xm_task_vehicle_orchard_to_factory where task_id = #{taskId}
+    </delete>
+
+    <delete id="deleteXmTaskVehicleOrchardToFactoryByTaskIds" parameterType="String">
+        delete from xm_task_vehicle_orchard_to_factory where task_id in 
+        <foreach item="taskId" collection="array" open="(" separator="," close=")">
+            #{taskId}
+        </foreach>
+    </delete>
+</mapper>

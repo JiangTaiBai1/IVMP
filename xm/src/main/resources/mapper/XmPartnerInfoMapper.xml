@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmPartnerInfoMapper">
+
+    <resultMap type="com.domain.XmPartnerInfo" id="XmPartnerInfoResult">
+        <result property="partnerId" column="partner_id" />
+        <result property="partnerCode" column="partner_code" />
+        <result property="partnerName" column="partner_name" />
+        <result property="partnerType" column="partner_type" />
+        <result property="contactPerson" column="contact_person" />
+        <result property="contactPhone" column="contact_phone" />
+        <result property="address" column="address" />
+        <result property="businessLicense" column="business_license" />
+        <result property="taxId" column="tax_id" />
+        <result property="bankName" column="bank_name" />
+        <result property="bankAccount" column="bank_account" />
+        <result property="cooperationStart" column="cooperation_start" />
+        <result property="cooperationEnd" column="cooperation_end" />
+        <result property="status" column="status" />
+        <result property="createUserId" column="create_user_id" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+        <result property="auditStatus" column="audit_status" />
+        <result property="auditUserId" column="audit_user_id" />
+        <result property="auditUserName" column="audit_user_name" />
+        <result property="auditTime" column="audit_time" />
+        <result property="auditReason" column="audit_reason" />
+    </resultMap>
+
+    <sql id="selectXmPartnerInfoVo">
+        select partner_id, partner_code, partner_name, partner_type, contact_person, contact_phone,
+               address, business_license, tax_id, bank_name, bank_account, cooperation_start, cooperation_end,
+               status, create_user_id, create_time, update_time,
+               audit_status, audit_user_id, audit_user_name, audit_time, audit_reason
+        from xm_partner_info
+    </sql>
+
+    <select id="selectXmPartnerInfoList" parameterType="com.domain.XmPartnerInfo" resultMap="XmPartnerInfoResult">
+        <include refid="selectXmPartnerInfoVo"/>
+        <where>
+            <if test="partnerCode != null and partnerCode != ''"> and partner_code = #{partnerCode}</if>
+            <if test="partnerName != null and partnerName != ''"> and partner_name like concat('%', #{partnerName}, '%')</if>
+            <if test="partnerType != null and partnerType != ''"> and partner_type = #{partnerType}</if>
+            <if test="status != null"> and status = #{status}</if>
+            <if test="contactPerson != null and contactPerson != ''"> and contact_person like concat('%', #{contactPerson}, '%')</if>
+            <if test="contactPhone != null and contactPhone != ''"> and contact_phone = #{contactPhone}</if>
+            <if test="auditStatus != null and auditStatus != ''"> and audit_status = #{auditStatus}</if>
+        </where>
+        order by update_time desc
+    </select>
+
+    <select id="selectXmPartnerInfoByPartnerId" parameterType="String" resultMap="XmPartnerInfoResult">
+        <include refid="selectXmPartnerInfoVo"/>
+        where partner_id = #{partnerId}
+    </select>
+
+    <insert id="insertXmPartnerInfo" parameterType="com.domain.XmPartnerInfo">
+        insert into xm_partner_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="partnerId != null">partner_id,</if>
+            <if test="partnerCode != null and partnerCode != ''">partner_code,</if>
+            <if test="partnerName != null and partnerName != ''">partner_name,</if>
+            <if test="partnerType != null and partnerType != ''">partner_type,</if>
+            <if test="contactPerson != null and contactPerson != ''">contact_person,</if>
+            <if test="contactPhone != null and contactPhone != ''">contact_phone,</if>
+            <if test="address != null">address,</if>
+            <if test="businessLicense != null">business_license,</if>
+            <if test="taxId != null">tax_id,</if>
+            <if test="bankName != null">bank_name,</if>
+            <if test="bankAccount != null">bank_account,</if>
+            <if test="cooperationStart != null">cooperation_start,</if>
+            <if test="cooperationEnd != null">cooperation_end,</if>
+            <if test="status != null">status,</if>
+            <if test="createUserId != null and createUserId != ''">create_user_id,</if>
+            <if test="auditStatus != null and auditStatus != ''">audit_status,</if>
+            <if test="auditUserId != null and auditUserId != ''">audit_user_id,</if>
+            <if test="auditUserName != null and auditUserName != ''">audit_user_name,</if>
+            <if test="auditTime != null">audit_time,</if>
+            <if test="auditReason != null and auditReason != ''">audit_reason,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="partnerId != null">#{partnerId},</if>
+            <if test="partnerCode != null and partnerCode != ''">#{partnerCode},</if>
+            <if test="partnerName != null and partnerName != ''">#{partnerName},</if>
+            <if test="partnerType != null and partnerType != ''">#{partnerType},</if>
+            <if test="contactPerson != null and contactPerson != ''">#{contactPerson},</if>
+            <if test="contactPhone != null and contactPhone != ''">#{contactPhone},</if>
+            <if test="address != null">#{address},</if>
+            <if test="businessLicense != null">#{businessLicense},</if>
+            <if test="taxId != null">#{taxId},</if>
+            <if test="bankName != null">#{bankName},</if>
+            <if test="bankAccount != null">#{bankAccount},</if>
+            <if test="cooperationStart != null">#{cooperationStart},</if>
+            <if test="cooperationEnd != null">#{cooperationEnd},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createUserId != null and createUserId != ''">#{createUserId},</if>
+            <if test="auditStatus != null and auditStatus != ''">#{auditStatus},</if>
+            <if test="auditUserId != null and auditUserId != ''">#{auditUserId},</if>
+            <if test="auditUserName != null and auditUserName != ''">#{auditUserName},</if>
+            <if test="auditTime != null">#{auditTime},</if>
+            <if test="auditReason != null and auditReason != ''">#{auditReason},</if>
+        </trim>
+    </insert>
+
+    <update id="updateXmPartnerInfo" parameterType="com.domain.XmPartnerInfo">
+        update xm_partner_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="partnerCode != null and partnerCode != ''">partner_code = #{partnerCode},</if>
+            <if test="partnerName != null and partnerName != ''">partner_name = #{partnerName},</if>
+            <if test="partnerType != null and partnerType != ''">partner_type = #{partnerType},</if>
+            <if test="contactPerson != null">contact_person = #{contactPerson},</if>
+            <if test="contactPhone != null">contact_phone = #{contactPhone},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="businessLicense != null">business_license = #{businessLicense},</if>
+            <if test="taxId != null">tax_id = #{taxId},</if>
+            <if test="bankName != null">bank_name = #{bankName},</if>
+            <if test="bankAccount != null">bank_account = #{bankAccount},</if>
+            <if test="cooperationStart != null">cooperation_start = #{cooperationStart},</if>
+            <if test="cooperationEnd != null">cooperation_end = #{cooperationEnd},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="auditStatus != null and auditStatus != ''">audit_status = #{auditStatus},</if>
+            <if test="auditUserId != null and auditUserId != ''">audit_user_id = #{auditUserId},</if>
+            <if test="auditUserName != null and auditUserName != ''">audit_user_name = #{auditUserName},</if>
+            <if test="auditTime != null">audit_time = #{auditTime},</if>
+            <if test="auditReason != null and auditReason != ''">audit_reason = #{auditReason},</if>
+        </trim>
+        where partner_id = #{partnerId}
+    </update>
+
+    <delete id="deleteXmPartnerInfoByPartnerId" parameterType="String">
+        delete from xm_partner_info where partner_id = #{partnerId}
+    </delete>
+
+    <delete id="deleteXmPartnerInfoByPartnerIds" parameterType="String">
+        delete from xm_partner_info where partner_id in
+        <foreach item="partnerId" collection="array" open="(" separator="," close=")">
+            #{partnerId}
+        </foreach>
+    </delete>
+
+</mapper>

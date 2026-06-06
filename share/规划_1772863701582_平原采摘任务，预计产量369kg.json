@@ -1,0 +1,83 @@
+﻿[
+  {
+    "planId": "1772863701582",
+    "planName": null,
+    "demandContent": "平原采摘任务，预计产量369kg",
+    "totalTaskQuantity": 1,
+    "planStatus": "已归档",
+    "priority": "中",
+    "principalId": null,
+    "createUserId": "adm_001",
+    "harvestArea": null,
+    "fruitLarge": 0,
+    "fruitMid": 0,
+    "fruitSmall": 0,
+    "estimatedWeight": 0,
+    "terrainFactor": null,
+    "weatherForecast": null,
+    "recommendWorkers": 0,
+    "recommendDrones": 0,
+    "recommendTrucks": 0,
+    "recommendPackers": 0,
+    "recommendShippers": 0,
+    "recommendBoxes": 0,
+    "recommendDays": 0,
+    "estimatedTotal": 0,
+    "estimatedLoad": 0,
+    "startTime": null,
+    "endTime": null,
+    "archiveTime": null,
+    "executeRemark": "",
+    "planCreateTime": "2026-03-07 14:08:21",
+    "updateTime": "2026-03-07 16:04:14",
+    "taskId": "1772863701582",
+    "task_id": "1772863701582",
+    "plan_id": "1772863701582",
+    "id": "1772863701582",
+    "task_name": "平原采摘任务，预计产量369kg",
+    "taskName": "平原采摘任务，预计产量369kg",
+    "name": "平原采摘任务，预计产量369kg",
+    "create_time": "2026-03-07",
+    "createTime": "2026-03-07",
+    "task_status": "已归档",
+    "status": "已归档",
+    "planSchemes": {
+      "recommended": {
+        "workers": 0,
+        "drones": 0,
+        "trucks": 0,
+        "boxes": 0,
+        "days": 1,
+        "weight": 0
+      }
+    },
+    "schemes": {
+      "recommended": {
+        "workers": 0,
+        "drones": 0,
+        "trucks": 0,
+        "boxes": 0,
+        "days": 1,
+        "weight": 0
+      }
+    },
+    "inputData": {
+      "large": 0,
+      "mid": 0,
+      "small": 0,
+      "terrainLabel": "平原"
+    },
+    "input_data": {
+      "large": 0,
+      "mid": 0,
+      "small": 0,
+      "terrainLabel": "平原"
+    },
+    "harvest_area": "未指定",
+    "area": "未指定",
+    "manager": "未指定",
+    "estimated_output": 0,
+    "remark": "",
+    "desc": ""
+  }
+]

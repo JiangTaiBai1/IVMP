@@ -1,0 +1,1 @@
+export { calculateResult, onRunPrediction } from './calculateResult';

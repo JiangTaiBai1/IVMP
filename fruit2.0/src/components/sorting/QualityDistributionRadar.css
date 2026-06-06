@@ -1,0 +1,198 @@
+.quality-distribution-radar {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e7eb 100%);
+}
+
+.overall-score {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.overall-score:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.radar-chart-container {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.radar-chart-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.quality-indicators {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.quality-indicators:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.indicator-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.indicator-item {
+  background: rgba(24, 144, 255, 0.05);
+  border-radius: 6px;
+  padding: 12px;
+  transition: all 0.3s ease;
+  border-left: 3px solid #1890ff;
+}
+
+.indicator-item:hover {
+  background: rgba(24, 144, 255, 0.1);
+  transform: translateX(4px);
+}
+
+.indicator-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.indicator-values {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.indicator-values text {
+  font-size: 14px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .overall-score {
+    padding: 16px;
+  }
+  
+  .radar-chart-container {
+    padding: 16px;
+  }
+  
+  .quality-indicators {
+    padding: 16px;
+  }
+  
+  .indicator-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .radar-chart-container {
+    height: 250px;
+  }
+  
+  .ant-radar-chart {
+    width: 100% !important;
+  }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.overall-score,
+.radar-chart-container,
+.quality-indicators {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.overall-score {
+  animation-delay: 0.1s;
+}
+
+.radar-chart-container {
+  animation-delay: 0.2s;
+}
+
+.quality-indicators {
+  animation-delay: 0.3s;
+}
+
+/* 指标项动画 */
+.indicator-item {
+  animation: slideIn 0.3s ease forwards;
+  opacity: 0;
+}
+
+.indicator-item:nth-child(1) { animation-delay: 0.4s; }
+.indicator-item:nth-child(2) { animation-delay: 0.5s; }
+.indicator-item:nth-child(3) { animation-delay: 0.6s; }
+.indicator-item:nth-child(4) { animation-delay: 0.7s; }
+.indicator-item:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 雷达图 tooltip 样式 */
+.quality-distribution-radar .recharts-tooltip-wrapper {
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border: 1px solid #f0f0f0;
+}
+
+/* 标题样式 */
+.quality-distribution-radar .ant-card-head-title {
+  font-weight: bold;
+  color: #333;
+}
+
+/* 雷达图网格样式 */
+.quality-distribution-radar .recharts-polar-grid {
+  stroke: #e8e8e8;
+}
+
+/* 雷达图轴线样式 */
+.quality-distribution-radar .recharts-polar-angle-axis-tick {
+  fill: #666;
+  font-size: 12px;
+}
+
+/* 雷达图数值轴线样式 */
+.quality-distribution-radar .recharts-polar-radius-axis-tick {
+  fill: #999;
+  font-size: 11px;
+}

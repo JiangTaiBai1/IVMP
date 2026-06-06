@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmTaskPackingMapper">
+    
+    <resultMap type="com.domain.XmTaskPacking" id="XmTaskPackingResult">
+        <result property="detailId"    column="detail_id"    />
+        <result property="taskId"    column="task_id"    />
+        <result property="packingSpec"    column="packing_spec"    />
+        <result property="packingQuantity"    column="packing_quantity"    />
+        <result property="consumableType"    column="consumable_type"    />
+        <result property="completeTime"    column="complete_time"    />
+        <result property="recordUserId"    column="record_user_id"    />
+        <result property="packingStatus" column="packing_status" />
+        <result property="orderId"       column="order_id"       />
+        <result property="customerName"  column="customer_name"  />
+        <result property="productInfo"   column="product_info"   />
+        <result property="deadlineTime"  column="deadline_time"  />
+        <result property="boxNo"         column="box_no"         />
+        <result property="packageNo"     column="package_no"     />
+        <result property="logisticsNo"   column="logistics_no"   />
+        <result property="boxCount"      column="box_count"      />
+        <result property="tapeCount"     column="tape_count"     />
+        <result property="foamNetCount"  column="foam_net_count"  />
+        <result property="labelCount"    column="label_count"    />
+        <result property="inventoryBatchId" column="inventory_batch_id" />
+        <result property="actualWeight"  column="actual_weight"  />
+        <result property="acceptTime"    column="accept_time"    />
+        <result property="startPackingTime" column="start_packing_time" />
+        <result property="handoverTime"  column="handover_time"  />
+    </resultMap>
+
+    <sql id="selectXmTaskPackingVo">
+        select detail_id, task_id, packing_spec, packing_quantity, consumable_type, complete_time, record_user_id,
+               packing_status, order_id, customer_name, product_info, deadline_time, box_no, package_no, logistics_no,
+               box_count, tape_count, foam_net_count, label_count, inventory_batch_id, actual_weight, accept_time,
+               start_packing_time, handover_time
+        from xm_task_packing
+    </sql>
+
+    <select id="selectXmTaskPackingList" parameterType="com.domain.XmTaskPacking" resultMap="XmTaskPackingResult">
+        <include refid="selectXmTaskPackingVo"/>
+        <where>  
+            <if test="taskId != null  and taskId != ''"> and task_id = #{taskId}</if>
+            <if test="packingSpec != null  and packingSpec != ''"> and packing_spec = #{packingSpec}</if>
+            <if test="packingQuantity != null "> and packing_quantity = #{packingQuantity}</if>
+            <if test="consumableType != null  and consumableType != ''"> and consumable_type = #{consumableType}</if>
+            <if test="completeTime != null "> and complete_time = #{completeTime}</if>
+            <if test="recordUserId != null  and recordUserId != ''"> and record_user_id = #{recordUserId}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmTaskPackingByDetailId" parameterType="String" resultMap="XmTaskPackingResult">
+        <include refid="selectXmTaskPackingVo"/>
+        where detail_id = #{detailId}
+    </select>
+
+    <insert id="insertXmTaskPacking" parameterType="com.domain.XmTaskPacking">
+        insert into xm_task_packing
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="detailId != null">detail_id,</if>
+            <if test="taskId != null and taskId != ''">task_id,</if>
+            <if test="packingSpec != null and packingSpec != ''">packing_spec,</if>
+            <if test="packingQuantity != null">packing_quantity,</if>
+            <if test="consumableType != null and consumableType != ''">consumable_type,</if>
+            <if test="completeTime != null">complete_time,</if>
+            <if test="recordUserId != null and recordUserId != ''">record_user_id,</if>
+            <if test="packingStatus != null and packingStatus != ''">packing_status,</if>
+            <if test="orderId != null and orderId != ''">order_id,</if>
+            <if test="customerName != null and customerName != ''">customer_name,</if>
+            <if test="productInfo != null and productInfo != ''">product_info,</if>
+            <if test="deadlineTime != null">deadline_time,</if>
+            <if test="boxNo != null and boxNo != ''">box_no,</if>
+            <if test="packageNo != null and packageNo != ''">package_no,</if>
+            <if test="logisticsNo != null and logisticsNo != ''">logistics_no,</if>
+            <if test="boxCount != null">box_count,</if>
+            <if test="tapeCount != null">tape_count,</if>
+            <if test="foamNetCount != null">foam_net_count,</if>
+            <if test="labelCount != null">label_count,</if>
+            <if test="inventoryBatchId != null and inventoryBatchId != ''">inventory_batch_id,</if>
+            <if test="actualWeight != null">actual_weight,</if>
+            <if test="acceptTime != null">accept_time,</if>
+            <if test="startPackingTime != null">start_packing_time,</if>
+            <if test="handoverTime != null">handover_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="detailId != null">#{detailId},</if>
+            <if test="taskId != null and taskId != ''">#{taskId},</if>
+            <if test="packingSpec != null and packingSpec != ''">#{packingSpec},</if>
+            <if test="packingQuantity != null">#{packingQuantity},</if>
+            <if test="consumableType != null and consumableType != ''">#{consumableType},</if>
+            <if test="completeTime != null">#{completeTime},</if>
+            <if test="recordUserId != null and recordUserId != ''">#{recordUserId},</if>
+            <if test="packingStatus != null and packingStatus != ''">#{packingStatus},</if>
+            <if test="orderId != null and orderId != ''">#{orderId},</if>
+            <if test="customerName != null and customerName != ''">#{customerName},</if>
+            <if test="productInfo != null and productInfo != ''">#{productInfo},</if>
+            <if test="deadlineTime != null">#{deadlineTime},</if>
+            <if test="boxNo != null and boxNo != ''">#{boxNo},</if>
+            <if test="packageNo != null and packageNo != ''">#{packageNo},</if>
+            <if test="logisticsNo != null and logisticsNo != ''">#{logisticsNo},</if>
+            <if test="boxCount != null">#{boxCount},</if>
+            <if test="tapeCount != null">#{tapeCount},</if>
+            <if test="foamNetCount != null">#{foamNetCount},</if>
+            <if test="labelCount != null">#{labelCount},</if>
+            <if test="inventoryBatchId != null and inventoryBatchId != ''">#{inventoryBatchId},</if>
+            <if test="actualWeight != null">#{actualWeight},</if>
+            <if test="acceptTime != null">#{acceptTime},</if>
+            <if test="startPackingTime != null">#{startPackingTime},</if>
+            <if test="handoverTime != null">#{handoverTime},
+         </trim>
+    </insert>
+
+    <update id="updateXmTaskPacking" parameterType="com.domain.XmTaskPacking">
+        update xm_task_packing
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="taskId != null and taskId != ''">task_id = #{taskId},</if>
+            <if test="packingSpec != null and packingSpec != ''">packing_spec = #{packingSpec},</if>
+            <if test="packingQuantity != null">packing_quantity = #{packingQuantity},</if>
+            <if test="consumableType != null and consumableType != ''">consumable_type = #{consumableType},</if>
+            <if test="completeTime != null">complete_time = #{completeTime},</if>
+            <if test="recordUserId != null and recordUserId != ''">record_user_id = #{recordUserId},</if>
+            <if test="packingStatus != null and packingStatus != ''">packing_status = #{packingStatus},</if>
+            <if test="orderId != null and orderId != ''">order_id = #{orderId},</if>
+            <if test="customerName != null and customerName != ''">customer_name = #{customerName},</if>
+            <if test="productInfo != null and productInfo != ''">product_info = #{productInfo},</if>
+            <if test="deadlineTime != null">deadline_time = #{deadlineTime},</if>
+            <if test="boxNo != null and boxNo != ''">box_no = #{boxNo},</if>
+            <if test="packageNo != null and packageNo != ''">package_no = #{packageNo},</if>
+            <if test="logisticsNo != null and logisticsNo != ''">logistics_no = #{logisticsNo},</if>
+            <if test="boxCount != null">box_count = #{boxCount},</if>
+            <if test="tapeCount != null">tape_count = #{tapeCount},</if>
+            <if test="foamNetCount != null">foam_net_count = #{foamNetCount},</if>
+            <if test="labelCount != null">label_count = #{labelCount},</if>
+            <if test="inventoryBatchId != null and inventoryBatchId != ''">inventory_batch_id = #{inventoryBatchId},</if>
+            <if test="actualWeight != null">actual_weight = #{actualWeight},</if>
+            <if test="acceptTime != null">accept_time = #{acceptTime},</if>
+            <if test="startPackingTime != null">start_packing_time = #{startPackingTime},</if>
+            <if test="handoverTime != null">handover_time = #{handoverTime},</if>
+        </trim>
+        where detail_id = #{detailId}
+    </update>
+
+    <delete id="deleteXmTaskPackingByDetailId" parameterType="String">
+        delete from xm_task_packing where detail_id = #{detailId}
+    </delete>
+
+    <delete id="deleteXmTaskPackingByDetailIds" parameterType="String">
+        delete from xm_task_packing where detail_id in 
+        <foreach item="detailId" collection="array" open="(" separator="," close=")">
+            #{detailId}
+        </foreach>
+    </delete>
+</mapper>

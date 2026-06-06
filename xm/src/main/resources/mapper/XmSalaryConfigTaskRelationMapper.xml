@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmSalaryConfigTaskRelationMapper">
+    
+    <resultMap type="com.domain.XmSalaryConfigTaskRelation" id="XmSalaryConfigTaskRelationResult">
+        <result property="id"    column="id"    />
+        <result property="configId"    column="config_id"    />
+        <result property="taskType"    column="task_type"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectXmSalaryConfigTaskRelationVo">
+        select id, config_id, task_type, create_time from xm_salary_config_task_relation
+    </sql>
+
+    <select id="selectXmSalaryConfigTaskRelationList" parameterType="com.domain.XmSalaryConfigTaskRelation" resultMap="XmSalaryConfigTaskRelationResult">
+        <include refid="selectXmSalaryConfigTaskRelationVo"/>
+        <where>  
+            <if test="configId != null  and configId != ''"> and config_id = #{configId}</if>
+            <if test="taskType != null  and taskType != ''"> and task_type = #{taskType}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmSalaryConfigTaskRelationById" parameterType="Long" resultMap="XmSalaryConfigTaskRelationResult">
+        <include refid="selectXmSalaryConfigTaskRelationVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertXmSalaryConfigTaskRelation" parameterType="com.domain.XmSalaryConfigTaskRelation" useGeneratedKeys="true" keyProperty="id">
+        insert into xm_salary_config_task_relation
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="configId != null and configId != ''">config_id,</if>
+            <if test="taskType != null and taskType != ''">task_type,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="configId != null and configId != ''">#{configId},</if>
+            <if test="taskType != null and taskType != ''">#{taskType},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmSalaryConfigTaskRelation" parameterType="com.domain.XmSalaryConfigTaskRelation">
+        update xm_salary_config_task_relation
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="configId != null and configId != ''">config_id = #{configId},</if>
+            <if test="taskType != null and taskType != ''">task_type = #{taskType},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteXmSalaryConfigTaskRelationById" parameterType="Long">
+        delete from xm_salary_config_task_relation where id = #{id}
+    </delete>
+
+    <delete id="deleteXmSalaryConfigTaskRelationByIds" parameterType="String">
+        delete from xm_salary_config_task_relation where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmSalaryConfigMapper">
+    
+    <resultMap type="com.domain.XmSalaryConfig" id="XmSalaryConfigResult">
+        <result property="configId"    column="config_id"    />
+        <result property="roleId"    column="role_id"    />
+        <result property="configName"    column="config_name"    />
+        <result property="salaryCalcType"    column="salary_calc_type"    />
+        <result property="salaryStandard"    column="salary_standard"    />
+        <result property="status"    column="status"    />
+        <result property="createUserId"    column="create_user_id"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="rewardPerPoint"     column="reward_per_point"     />
+        <result property="userId"             column="user_id"              />
+        <result property="badFruitStandard"   column="bad_fruit_standard"   />
+        <result property="goodRateBonus"      column="good_rate_bonus"      />
+    </resultMap>
+
+    <sql id="selectXmSalaryConfigVo">
+        select config_id, role_id, config_name, salary_calc_type, salary_standard, status, create_user_id, create_time, update_time,
+               reward_per_point, user_id, bad_fruit_standard, good_rate_bonus
+        from xm_salary_config
+    </sql>
+
+    <select id="selectXmSalaryConfigList" parameterType="com.domain.XmSalaryConfig" resultMap="XmSalaryConfigResult">
+        <include refid="selectXmSalaryConfigVo"/>
+        <where>  
+            <if test="roleId != null  and roleId != ''"> and role_id = #{roleId}</if>
+            <if test="configName != null  and configName != ''"> and config_name like concat('%', #{configName}, '%')</if>
+            <if test="salaryCalcType != null  and salaryCalcType != ''"> and salary_calc_type = #{salaryCalcType}</if>
+            <if test="salaryStandard != null "> and salary_standard = #{salaryStandard}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="createUserId != null  and createUserId != ''"> and create_user_id = #{createUserId}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmSalaryConfigByConfigId" parameterType="String" resultMap="XmSalaryConfigResult">
+        <include refid="selectXmSalaryConfigVo"/>
+        where config_id = #{configId}
+    </select>
+
+    <insert id="insertXmSalaryConfig" parameterType="com.domain.XmSalaryConfig">
+        insert into xm_salary_config
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="configId != null">config_id,</if>
+            <if test="roleId != null and roleId != ''">role_id,</if>
+            <if test="configName != null and configName != ''">config_name,</if>
+            <if test="salaryCalcType != null and salaryCalcType != ''">salary_calc_type,</if>
+            <if test="salaryStandard != null">salary_standard,</if>
+            <if test="status != null">status,</if>
+            <if test="createUserId != null and createUserId != ''">create_user_id,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="rewardPerPoint != null">reward_per_point,</if>
+            <if test="userId != null and userId != ''">user_id,</if>
+            <if test="badFruitStandard != null">bad_fruit_standard,</if>
+            <if test="goodRateBonus != null">good_rate_bonus,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="configId != null">#{configId},</if>
+            <if test="roleId != null and roleId != ''">#{roleId},</if>
+            <if test="configName != null and configName != ''">#{configName},</if>
+            <if test="salaryCalcType != null and salaryCalcType != ''">#{salaryCalcType},</if>
+            <if test="salaryStandard != null">#{salaryStandard},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createUserId != null and createUserId != ''">#{createUserId},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="rewardPerPoint != null">#{rewardPerPoint},</if>
+            <if test="userId != null and userId != ''">#{userId},</if>
+            <if test="badFruitStandard != null">#{badFruitStandard},</if>
+            <if test="goodRateBonus != null">#{goodRateBonus},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmSalaryConfig" parameterType="com.domain.XmSalaryConfig">
+        update xm_salary_config
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="roleId != null and roleId != ''">role_id = #{roleId},</if>
+            <if test="configName != null and configName != ''">config_name = #{configName},</if>
+            <if test="salaryCalcType != null and salaryCalcType != ''">salary_calc_type = #{salaryCalcType},</if>
+            <if test="salaryStandard != null">salary_standard = #{salaryStandard},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createUserId != null and createUserId != ''">create_user_id = #{createUserId},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="rewardPerPoint != null">reward_per_point = #{rewardPerPoint},</if>
+            <if test="userId != null and userId != ''">user_id = #{userId},</if>
+            <if test="badFruitStandard != null">bad_fruit_standard = #{badFruitStandard},</if>
+            <if test="goodRateBonus != null">good_rate_bonus = #{goodRateBonus},</if>
+        </trim>
+        where config_id = #{configId}
+    </update>
+
+    <delete id="deleteXmSalaryConfigByConfigId" parameterType="String">
+        delete from xm_salary_config where config_id = #{configId}
+    </delete>
+
+    <delete id="deleteXmSalaryConfigByConfigIds" parameterType="String">
+        delete from xm_salary_config where config_id in 
+        <foreach item="configId" collection="array" open="(" separator="," close=")">
+            #{configId}
+        </foreach>
+    </delete>
+
+    <!-- 某岗位启用的基本工资配置（BASE） -->
+    <select id="selectActiveBaseSalaryConfigByRoleId" resultMap="XmSalaryConfigResult">
+        <include refid="selectXmSalaryConfigVo"/>
+        where role_id = #{roleId}
+          and status = 1
+          and salary_calc_type = 'BASE'
+        order by update_time desc
+        limit 1
+    </select>
+
+    <!-- 某岗位启用的按任务数计提规则（TASK_COUNT），按 taskType 展开 -->
+    <select id="selectActiveTaskCountBonusRulesByRoleId" resultType="com.domain.vo.XmSalaryTaskBonusRuleVo">
+        select c.role_id as roleId,
+               r.task_type as taskType,
+               c.salary_standard as unitBonus
+        from xm_salary_config c
+        inner join xm_salary_config_task_relation r on r.config_id = c.config_id
+        where c.role_id = #{roleId}
+          and c.status = 1
+          and c.salary_calc_type = 'TASK_COUNT'
+    </select>
+</mapper>

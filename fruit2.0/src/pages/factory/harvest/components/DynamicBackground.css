@@ -1,0 +1,152 @@
+.dynamic-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Status-based gradients */
+.status-pending {
+  background: linear-gradient(135deg, rgba(255, 247, 237, 0.8) 0%, rgba(255, 237, 213, 0.6) 100%);
+}
+
+.status-running {
+  background: linear-gradient(135deg, rgba(240, 249, 255, 0.8) 0%, rgba(224, 242, 254, 0.6) 100%);
+}
+
+.status-completed {
+  background: linear-gradient(135deg, rgba(240, 253, 244, 0.8) 0%, rgba(220, 252, 231, 0.6) 100%);
+}
+
+/* Animated orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.5;
+  animation: float 20s infinite ease-in-out;
+}
+
+.orb-1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255, 200, 100, 0.3), transparent);
+  top: -100px;
+  left: -100px;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(100, 200, 255, 0.3), transparent);
+  bottom: -50px;
+  right: -50px;
+  animation-delay: -7s;
+}
+
+.orb-3 {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(100, 255, 150, 0.3), transparent);
+  top: 50%;
+  left: 50%;
+  animation-delay: -14s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(50px, -50px) scale(1.1);
+  }
+  50% {
+    transform: translate(0, -100px) scale(1);
+  }
+  75% {
+    transform: translate(-50px, -50px) scale(0.9);
+  }
+}
+
+/* Floating fruits */
+.fruit {
+  position: absolute;
+  font-size: 24px;
+  opacity: 0.3;
+  animation: fruit-float 15s infinite ease-in-out;
+}
+
+.fruit-1 { top: 10%; left: 10%; animation-delay: 0s; }
+.fruit-2 { top: 20%; right: 15%; animation-delay: -3s; }
+.fruit-3 { top: 60%; left: 20%; animation-delay: -6s; }
+.fruit-4 { bottom: 20%; right: 25%; animation-delay: -9s; }
+.fruit-5 { top: 40%; left: 80%; animation-delay: -12s; }
+
+@keyframes fruit-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-30px) rotate(10deg);
+  }
+}
+
+/* Confetti */
+.confetti-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #ffd700;
+  animation: confetti-fall 10s infinite linear;
+}
+
+.confetti:nth-child(2n) { background: #ff6b6b; }
+.confetti:nth-child(3n) { background: #4ecdc4; }
+.confetti:nth-child(4n) { background: #95e1d3; }
+.confetti:nth-child(5n) { background: #ffd93d; }
+
+.confetti-0 { left: 10%; animation-delay: 0s; }
+.confetti-1 { left: 20%; animation-delay: -1s; }
+.confetti-2 { left: 30%; animation-delay: -2s; }
+.confetti-3 { left: 40%; animation-delay: -3s; }
+.confetti-4 { left: 50%; animation-delay: -4s; }
+.confetti-5 { left: 60%; animation-delay: -5s; }
+.confetti-6 { left: 70%; animation-delay: -6s; }
+.confetti-7 { left: 80%; animation-delay: -7s; }
+.confetti-8 { left: 90%; animation-delay: -8s; }
+.confetti-9 { left: 15%; animation-delay: -9s; }
+.confetti-10 { left: 25%; animation-delay: -0.5s; }
+.confetti-11 { left: 35%; animation-delay: -1.5s; }
+.confetti-12 { left: 45%; animation-delay: -2.5s; }
+.confetti-13 { left: 55%; animation-delay: -3.5s; }
+.confetti-14 { left: 65%; animation-delay: -4.5s; }
+.confetti-15 { left: 75%; animation-delay: -5.5s; }
+.confetti-16 { left: 85%; animation-delay: -6.5s; }
+.confetti-17 { left: 5%; animation-delay: -7.5s; }
+.confetti-18 { left: 95%; animation-delay: -8.5s; }
+.confetti-19 { left: 50%; animation-delay: -9.5s; }
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}

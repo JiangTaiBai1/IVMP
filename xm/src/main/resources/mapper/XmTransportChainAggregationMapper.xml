@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmTransportChainAggregationMapper">
+
+    <select id="selectBoxesByTransportTaskId" parameterType="String" resultType="com.domain.vo.XmPackingBoxDetailVo">
+        select
+            b.box_id as boxId,
+            b.task_id as taskId,
+            b.box_code as boxCode,
+            b.packing_spec as packingSpec,
+            b.quantity as quantity,
+            b.net_weight as netWeight,
+            b.gross_weight as grossWeight,
+            b.current_holder_user_id as currentHolderUserId,
+            u.user_name as currentHolderUserName,
+            b.box_status as boxStatus,
+            b.pack_time as packTime,
+            b.remark as remark,
+            b.create_time as createTime,
+            b.update_time as updateTime
+        from xm_packing_box b
+        inner join (
+            select distinct box_code
+            from xm_box_handover_scan
+            where transport_task_id = #{transportTaskId}
+        ) s on s.box_code = b.box_code
+        left join xm_sys_user u on u.user_id = b.current_holder_user_id
+        order by b.create_time desc
+    </select>
+
+    <select id="selectHandoverScansByTransportTaskId" parameterType="String" resultType="com.domain.vo.XmBoxHandoverScanDetailVo">
+        select
+            s.scan_id as scanId,
+            s.box_id as boxId,
+            s.box_code as boxCode,
+            s.task_id as taskId,
+            s.transport_task_id as transportTaskId,
+            s.scan_type as scanType,
+            s.from_user_id as fromUserId,
+            fu.user_name as fromUserName,
+            s.to_user_id as toUserId,
+            tu.user_name as toUserName,
+            s.scan_user_id as scanUserId,
+            su.user_name as scanUserName,
+            s.scan_time as scanTime,
+            s.location as location,
+            s.remark as remark,
+            s.create_time as createTime,
+            s.update_time as updateTime
+        from xm_box_handover_scan s
+        left join xm_sys_user fu on fu.user_id = s.from_user_id
+        left join xm_sys_user tu on tu.user_id = s.to_user_id
+        left join xm_sys_user su on su.user_id = s.scan_user_id
+        where s.transport_task_id = #{transportTaskId}
+        order by s.scan_time asc, s.create_time asc
+    </select>
+
+    <select id="selectNodesByTransportTaskId" parameterType="String" resultType="com.domain.vo.XmTransportNodeDetailVo">
+        select
+            n.node_id as nodeId,
+            n.transport_task_id as transportTaskId,
+            n.node_type as nodeType,
+            n.node_time as nodeTime,
+            n.location as location,
+            n.operator_user_id as operatorUserId,
+            u.user_name as operatorUserName,
+            n.remark as remark,
+            n.create_time as createTime,
+            n.update_time as updateTime
+        from xm_transport_node n
+        left join xm_sys_user u on u.user_id = n.operator_user_id
+        where n.transport_task_id = #{transportTaskId}
+        order by n.node_time asc, n.create_time asc
+    </select>
+
+    <select id="selectPodByTransportTaskId" parameterType="String" resultType="com.domain.vo.XmTransportPodDetailVo">
+        select
+            p.pod_id as podId,
+            p.transport_task_id as transportTaskId,
+            p.pod_status as podStatus,
+            p.sign_name as signName,
+            p.sign_phone as signPhone,
+            p.sign_time as signTime,
+            p.pod_images as podImages,
+            p.submit_user_id as submitUserId,
+            su.user_name as submitUserName,
+            p.submit_time as submitTime,
+            p.remark as remark,
+            p.create_time as createTime,
+            p.update_time as updateTime
+        from xm_transport_pod p
+        left join xm_sys_user su on su.user_id = p.submit_user_id
+        where p.transport_task_id = #{transportTaskId}
+        limit 1
+    </select>
+
+</mapper>

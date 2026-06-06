@@ -1,0 +1,225 @@
+.exception-heatmap {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 8px;
+  padding: 16px;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+
+.heatmap-cell {
+  position: relative;
+  padding: 12px 8px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  text-align: center;
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+
+.time-text {
+  font-size: 12px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.exception-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: white;
+  border: 2px solid #ff4d4f;
+  border-radius: 10px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: bold;
+  color: #ff4d4f;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.exception-badge svg {
+  font-size: 10px;
+}
+
+/* Tooltip 样式 */
+.heatmap-tooltip {
+  min-width: 150px;
+  padding: 8px;
+}
+
+/* 异常详情弹窗 */
+.exception-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pie-chart-container {
+  background: #f9f9f9;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.exception-summary {
+  background: #f9f9f9;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.exception-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.exception-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: white;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .exception-heatmap {
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 6px;
+    padding: 12px;
+  }
+  
+  .heatmap-cell {
+    min-height: 50px;
+    padding: 8px 4px;
+  }
+  
+  .time-text {
+    font-size: 10px;
+  }
+  
+  .exception-badge {
+    top: -6px;
+    right: -6px;
+    padding: 1px 4px;
+    font-size: 8px;
+  }
+  
+  .pie-chart-container {
+    padding: 16px;
+  }
+  
+  .exception-summary {
+    padding: 16px;
+  }
+  
+  .exception-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 动画效果 */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.heatmap-cell:hover {
+  animation: pulse 0.5s ease;
+}
+
+/* 热力图颜色渐变 */
+.heatmap-cell[data-exceptions="0"] { background-color: #e6f7ff; }
+.heatmap-cell[data-exceptions="1"] { background-color: #bae7ff; }
+.heatmap-cell[data-exceptions="2"] { background-color: #69c0ff; }
+.heatmap-cell[data-exceptions="3"] { background-color: #3399ff; }
+.heatmap-cell[data-exceptions="4"] { background-color: #1890ff; }
+.heatmap-cell[data-exceptions="5"] { background-color: #096dd9; }
+.heatmap-cell[data-exceptions="6+"] { background-color: #0050b3; }
+
+/* 饼图容器样式 */
+.exception-detail .recharts-wrapper {
+  margin: 0 auto;
+}
+
+/* 异常类型标签样式 */
+.exception-detail .recharts-legend-item {
+  font-size: 12px;
+}
+
+/* 异常统计标题 */
+.exception-summary h5 {
+  margin-bottom: 16px;
+  color: #333;
+  font-weight: bold;
+}
+
+/* 空状态 */
+.exception-heatmap.empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100px;
+  color: #999;
+  font-style: italic;
+}
+
+/* 加载状态 */
+.exception-heatmap.loading {
+  position: relative;
+  min-height: 100px;
+}
+
+.exception-heatmap.loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+}
+
+.exception-heatmap.loading::before {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #1890ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  z-index: 10;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

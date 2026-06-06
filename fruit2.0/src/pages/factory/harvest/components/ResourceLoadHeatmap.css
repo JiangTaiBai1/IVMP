@@ -1,0 +1,80 @@
+.heatmap-wrapper {
+  overflow-x: auto;
+}
+
+.heatmap-header,
+.heatmap-row {
+  display: flex;
+  min-width: 800px;
+}
+
+.heatmap-header {
+  margin-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 8px;
+}
+
+.resource-label {
+  width: 80px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.hour-cell {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  color: #666;
+}
+
+.heatmap-row {
+  margin-bottom: 4px;
+}
+
+.heatmap-cell {
+  flex: 1;
+  height: 40px;
+  margin: 0 2px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.1);
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.cell-value {
+  font-size: 11px;
+  color: white;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.heatmap-legend {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.legend-gradient {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.gradient-bar {
+  width: 100px;
+  height: 12px;
+  background: linear-gradient(to right, rgba(24, 144, 255, 0.2), rgba(24, 144, 255, 1));
+  border-radius: 6px;
+}

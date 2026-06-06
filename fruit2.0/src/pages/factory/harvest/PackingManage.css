@@ -1,0 +1,105 @@
+/* 玻璃态卡片 */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1) !important;
+  transition: all 0.3s ease !important;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(31, 38, 135, 0.15) !important;
+}
+
+/* 统计卡片 */
+.stat-card {
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card-blue {
+  border-left-color: #1890ff;
+}
+
+.stat-card-orange {
+  border-left-color: #faad14;
+}
+
+.stat-card-green {
+  border-left-color: #52c41a;
+}
+
+.stat-card-purple {
+  border-left-color: #722ed1;
+}
+
+.stat-card-yellow {
+  border-left-color: #ffd93d;
+}
+
+/* 页面容器 */
+.packing-page {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* 响应式调整 */
+@media (max-width: 992px) {
+  .glass-card {
+    margin-bottom: 16px;
+  }
+}
+
+/* 动画效果 */
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 表格样式优化 */
+.ant-table-row {
+  transition: all 0.3s ease;
+}
+
+.ant-table-row:hover {
+  background: rgba(24, 144, 255, 0.05) !important;
+}
+
+/* 按钮动画 */
+.ant-btn {
+  transition: all 0.3s ease;
+}
+
+.ant-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* 标签页样式 */
+.ant-tabs-nav {
+  margin-bottom: 16px;
+}
+
+.ant-tabs-tab {
+  transition: all 0.3s ease;
+}
+
+.ant-tabs-tab:hover {
+  color: #1890ff;
+}
+
+/* 进度条动画 */
+.ant-progress-bg {
+  transition: all 0.5s ease;
+}

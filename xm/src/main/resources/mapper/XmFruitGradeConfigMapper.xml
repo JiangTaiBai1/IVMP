@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmFruitGradeConfigMapper">
+
+    <resultMap type="com.domain.XmFruitGradeConfig" id="XmFruitGradeConfigResult">
+        <result property="gradeId" column="grade_id" />
+        <result property="gradeCode" column="grade_code" />
+        <result property="gradeName" column="grade_name" />
+        <result property="minWeight" column="min_weight" />
+        <result property="maxWeight" column="max_weight" />
+        <result property="minDiameter" column="min_diameter" />
+        <result property="maxDiameter" column="max_diameter" />
+        <result property="sortOrder" column="sort_order" />
+        <result property="enableFlag" column="enable_flag" />
+        <result property="remark" column="remark" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="selectXmFruitGradeConfigVo">
+        select grade_id, grade_code, grade_name, min_weight, max_weight, min_diameter, max_diameter,
+               sort_order, enable_flag, remark, create_time, update_time
+        from xm_fruit_grade_config
+    </sql>
+
+    <select id="selectXmFruitGradeConfigByGradeId" parameterType="String" resultMap="XmFruitGradeConfigResult">
+        <include refid="selectXmFruitGradeConfigVo"/>
+        where grade_id = #{gradeId}
+    </select>
+
+    <select id="selectXmFruitGradeConfigList" parameterType="com.domain.XmFruitGradeConfig" resultMap="XmFruitGradeConfigResult">
+        <include refid="selectXmFruitGradeConfigVo"/>
+        <where>
+            <if test="gradeId != null and gradeId != ''"> and grade_id = #{gradeId}</if>
+            <if test="gradeCode != null and gradeCode != ''"> and grade_code = #{gradeCode}</if>
+            <if test="gradeName != null and gradeName != ''"> and grade_name like concat('%', #{gradeName}, '%')</if>
+            <if test="enableFlag != null"> and enable_flag = #{enableFlag}</if>
+        </where>
+        order by ifnull(sort_order, 9999) asc, grade_code asc
+    </select>
+
+    <insert id="insertXmFruitGradeConfig" parameterType="com.domain.XmFruitGradeConfig">
+        insert into xm_fruit_grade_config
+        (grade_id, grade_code, grade_name, min_weight, max_weight, min_diameter, max_diameter, sort_order, enable_flag, remark, create_time, update_time)
+        values
+        (#{gradeId}, #{gradeCode}, #{gradeName}, #{minWeight}, #{maxWeight}, #{minDiameter}, #{maxDiameter}, #{sortOrder}, #{enableFlag}, #{remark}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="updateXmFruitGradeConfig" parameterType="com.domain.XmFruitGradeConfig">
+        update xm_fruit_grade_config
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="gradeCode != null">grade_code = #{gradeCode},</if>
+            <if test="gradeName != null">grade_name = #{gradeName},</if>
+            <if test="minWeight != null">min_weight = #{minWeight},</if>
+            <if test="maxWeight != null">max_weight = #{maxWeight},</if>
+            <if test="minDiameter != null">min_diameter = #{minDiameter},</if>
+            <if test="maxDiameter != null">max_diameter = #{maxDiameter},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder},</if>
+            <if test="enableFlag != null">enable_flag = #{enableFlag},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where grade_id = #{gradeId}
+    </update>
+
+    <delete id="deleteXmFruitGradeConfigByGradeId" parameterType="String">
+        delete from xm_fruit_grade_config where grade_id = #{gradeId}
+    </delete>
+
+    <delete id="deleteXmFruitGradeConfigByGradeIds" parameterType="String">
+        delete from xm_fruit_grade_config where grade_id in
+        <foreach item="gradeId" collection="array" open="(" separator="," close=")">
+            #{gradeId}
+        </foreach>
+    </delete>
+
+</mapper>

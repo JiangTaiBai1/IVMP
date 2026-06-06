@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmTaskDroneTransportMapper">
+    
+    <resultMap type="com.domain.XmTaskDroneTransport" id="XmTaskDroneTransportResult">
+        <result property="taskId"                  column="task_id"                   />
+        <result property="planId"                  column="plan_id"                   />
+        <result property="startTime"               column="start_time"                />
+        <result property="endTime"                 column="end_time"                  />
+        <result property="takeoffLandAddr"         column="takeoff_land_addr"         />
+        <result property="flightRoute"             column="flight_route"              />
+        <result property="droneId"                 column="drone_id"                  />
+        <result property="operatorId"              column="operator_id"               />
+        <result property="salaryStandard"          column="salary_standard"           />
+        <result property="laborFee"                column="labor_fee"                 />
+        <result property="taskStatus"              column="task_status"               />
+        <result property="reportUserId"            column="report_user_id"            />
+        <result property="reportTime"              column="report_time"               />
+        <result property="remark"                  column="remark"                    />
+        <result property="taskSource"              column="task_source"               />
+        <result property="taskType"                column="task_type"                 />
+        <result property="assignStatus"            column="assign_status"             />
+        <result property="rejectReason"            column="reject_reason"             />
+        <result property="preflightStatus"         column="preflight_status"          />
+        <result property="flightLog"               column="flight_log"                />
+        <result property="exceptionDescription"    column="exception_description"     />
+        <result property="exceptionType"           column="exception_type"            />
+        <result property="completeTime"            column="complete_time"             />
+        <result property="loadRequirement"         column="load_requirement"          />
+        <result property="takeoffWindowStart"      column="takeoff_window_start"      />
+        <result property="takeoffWindowEnd"        column="takeoff_window_end"        />
+        <result property="estimatedDuration"       column="estimated_duration"        />
+        <result property="actualDuration"          column="actual_duration"           />
+        <result property="flightDistance"          column="flight_distance"           />
+        <result property="startPoint"              column="start_point"               />
+        <result property="endPoint"                column="end_point"                 />
+        <result property="checklistJson"           column="checklist_json"            />
+        <result property="deviceRecommendation"    column="device_recommendation"     />
+        <result property="checkTime"               column="check_time"                />
+        <result property="checkOperatorId"         column="check_operator_id"         />
+        <result property="actualTakeoffTime"       column="actual_takeoff_time"       />
+        <result property="actualLandingTime"       column="actual_landing_time"       />
+        <result property="arrivalCollectionTime"   column="arrival_collection_time"   />
+        <result property="departureTransportTime"  column="departure_transport_time"  />
+        <result property="arrivalFactoryTime"      column="arrival_factory_time"      />
+        <result property="flightTrajectoryJson"    column="flight_trajectory_json"    />
+        <result property="batteryLogJson"          column="battery_log_json"          />
+        <result property="signalLogJson"           column="signal_log_json"           />
+        <result property="finishStatus"            column="finish_status"             />
+        <result property="actualLoad"              column="actual_load"               />
+        <result property="batteryConsumeFrom"      column="battery_consume_from"      />
+        <result property="batteryConsumeTo"        column="battery_consume_to"        />
+        <result property="completionChecklistJson" column="completion_checklist_json"  />
+        <result property="exceptionMeasure"        column="exception_measure"         />
+        <result property="exceptionLocation"       column="exception_location"        />
+        <result property="exceptionPhotoUrl"       column="exception_photo_url"       />
+        <result property="exceptionStatus"         column="exception_status"          />
+        <result property="exceptionHandlerId"      column="exception_handler_id"      />
+        <result property="exceptionHandleTime"     column="exception_handle_time"     />
+        <result property="exceptionHandleRemark"   column="exception_handle_remark"   />
+    </resultMap>
+
+    <sql id="selectXmTaskDroneTransportVo">
+        select task_id, plan_id, start_time, end_time, takeoff_land_addr, flight_route,
+               drone_id, operator_id, salary_standard, labor_fee, task_status,
+               report_user_id, report_time, remark, task_source, task_type,
+               assign_status, reject_reason, preflight_status, flight_log,
+               exception_description, exception_type, complete_time, load_requirement,
+               takeoff_window_start, takeoff_window_end, estimated_duration, actual_duration,
+               flight_distance, start_point, end_point, checklist_json, device_recommendation,
+               check_time, check_operator_id, actual_takeoff_time, actual_landing_time,
+               arrival_collection_time, departure_transport_time, arrival_factory_time,
+               flight_trajectory_json, battery_log_json, signal_log_json,
+               finish_status, actual_load, battery_consume_from, battery_consume_to,
+               completion_checklist_json, exception_measure, exception_location,
+               exception_photo_url, exception_status, exception_handler_id,
+               exception_handle_time, exception_handle_remark
+        from xm_task_drone_transport
+    </sql>
+
+    <select id="selectXmTaskDroneTransportList" parameterType="com.domain.XmTaskDroneTransport" resultMap="XmTaskDroneTransportResult">
+        <include refid="selectXmTaskDroneTransportVo"/>
+        <where>  
+            <if test="planId != null and planId != ''"> and plan_id = #{planId}</if>
+            <if test="startTime != null"> and start_time = #{startTime}</if>
+            <if test="endTime != null"> and end_time = #{endTime}</if>
+            <if test="takeoffLandAddr != null and takeoffLandAddr != ''"> and takeoff_land_addr = #{takeoffLandAddr}</if>
+            <if test="flightRoute != null and flightRoute != ''"> and flight_route = #{flightRoute}</if>
+            <if test="droneId != null and droneId != ''"> and drone_id = #{droneId}</if>
+            <if test="operatorId != null and operatorId != ''"> and operator_id = #{operatorId}</if>
+            <if test="salaryStandard != null"> and salary_standard = #{salaryStandard}</if>
+            <if test="laborFee != null"> and labor_fee = #{laborFee}</if>
+            <if test="taskStatus != null and taskStatus != ''"> and task_status = #{taskStatus}</if>
+            <if test="reportUserId != null and reportUserId != ''"> and report_user_id = #{reportUserId}</if>
+            <if test="reportTime != null"> and report_time = #{reportTime}</if>
+            <if test="taskSource != null and taskSource != ''"> and task_source = #{taskSource}</if>
+            <if test="taskType != null and taskType != ''"> and task_type = #{taskType}</if>
+            <if test="assignStatus != null and assignStatus != ''"> and assign_status = #{assignStatus}</if>
+            <if test="finishStatus != null and finishStatus != ''"> and finish_status = #{finishStatus}</if>
+            <if test="exceptionStatus != null and exceptionStatus != ''"> and exception_status = #{exceptionStatus}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmTaskDroneTransportByTaskId" parameterType="String" resultMap="XmTaskDroneTransportResult">
+        <include refid="selectXmTaskDroneTransportVo"/>
+        where task_id = #{taskId}
+    </select>
+
+    <insert id="insertXmTaskDroneTransport" parameterType="com.domain.XmTaskDroneTransport">
+        insert into xm_task_drone_transport
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="taskId != null">task_id,</if>
+            <if test="planId != null and planId != ''">plan_id,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="takeoffLandAddr != null and takeoffLandAddr != ''">takeoff_land_addr,</if>
+            <if test="flightRoute != null">flight_route,</if>
+            <if test="droneId != null and droneId != ''">drone_id,</if>
+            <if test="operatorId != null and operatorId != ''">operator_id,</if>
+            <if test="salaryStandard != null">salary_standard,</if>
+            <if test="laborFee != null">labor_fee,</if>
+            <if test="taskStatus != null">task_status,</if>
+            <if test="reportUserId != null and reportUserId != ''">report_user_id,</if>
+            <if test="reportTime != null">report_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="taskSource != null">task_source,</if>
+            <if test="taskType != null">task_type,</if>
+            <if test="assignStatus != null">assign_status,</if>
+            <if test="rejectReason != null">reject_reason,</if>
+            <if test="preflightStatus != null">preflight_status,</if>
+            <if test="flightLog != null">flight_log,</if>
+            <if test="exceptionDescription != null">exception_description,</if>
+            <if test="exceptionType != null">exception_type,</if>
+            <if test="completeTime != null">complete_time,</if>
+            <if test="loadRequirement != null">load_requirement,</if>
+            <if test="takeoffWindowStart != null">takeoff_window_start,</if>
+            <if test="takeoffWindowEnd != null">takeoff_window_end,</if>
+            <if test="estimatedDuration != null">estimated_duration,</if>
+            <if test="actualDuration != null">actual_duration,</if>
+            <if test="flightDistance != null">flight_distance,</if>
+            <if test="startPoint != null">start_point,</if>
+            <if test="endPoint != null">end_point,</if>
+            <if test="checklistJson != null">checklist_json,</if>
+            <if test="deviceRecommendation != null">device_recommendation,</if>
+            <if test="checkTime != null">check_time,</if>
+            <if test="checkOperatorId != null">check_operator_id,</if>
+            <if test="actualTakeoffTime != null">actual_takeoff_time,</if>
+            <if test="actualLandingTime != null">actual_landing_time,</if>
+            <if test="arrivalCollectionTime != null">arrival_collection_time,</if>
+            <if test="departureTransportTime != null">departure_transport_time,</if>
+            <if test="arrivalFactoryTime != null">arrival_factory_time,</if>
+            <if test="flightTrajectoryJson != null">flight_trajectory_json,</if>
+            <if test="batteryLogJson != null">battery_log_json,</if>
+            <if test="signalLogJson != null">signal_log_json,</if>
+            <if test="finishStatus != null">finish_status,</if>
+            <if test="actualLoad != null">actual_load,</if>
+            <if test="batteryConsumeFrom != null">battery_consume_from,</if>
+            <if test="batteryConsumeTo != null">battery_consume_to,</if>
+            <if test="completionChecklistJson != null">completion_checklist_json,</if>
+            <if test="exceptionMeasure != null">exception_measure,</if>
+            <if test="exceptionLocation != null">exception_location,</if>
+            <if test="exceptionPhotoUrl != null">exception_photo_url,</if>
+            <if test="exceptionStatus != null">exception_status,</if>
+            <if test="exceptionHandlerId != null">exception_handler_id,</if>
+            <if test="exceptionHandleTime != null">exception_handle_time,</if>
+            <if test="exceptionHandleRemark != null">exception_handle_remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="taskId != null">#{taskId},</if>
+            <if test="planId != null and planId != ''">#{planId},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="takeoffLandAddr != null and takeoffLandAddr != ''">#{takeoffLandAddr},</if>
+            <if test="flightRoute != null">#{flightRoute},</if>
+            <if test="droneId != null and droneId != ''">#{droneId},</if>
+            <if test="operatorId != null and operatorId != ''">#{operatorId},</if>
+            <if test="salaryStandard != null">#{salaryStandard},</if>
+            <if test="laborFee != null">#{laborFee},</if>
+            <if test="taskStatus != null">#{taskStatus},</if>
+            <if test="reportUserId != null and reportUserId != ''">#{reportUserId},</if>
+            <if test="reportTime != null">#{reportTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="taskSource != null">#{taskSource},</if>
+            <if test="taskType != null">#{taskType},</if>
+            <if test="assignStatus != null">#{assignStatus},</if>
+            <if test="rejectReason != null">#{rejectReason},</if>
+            <if test="preflightStatus != null">#{preflightStatus},</if>
+            <if test="flightLog != null">#{flightLog},</if>
+            <if test="exceptionDescription != null">#{exceptionDescription},</if>
+            <if test="exceptionType != null">#{exceptionType},</if>
+            <if test="completeTime != null">#{completeTime},</if>
+            <if test="loadRequirement != null">#{loadRequirement},</if>
+            <if test="takeoffWindowStart != null">#{takeoffWindowStart},</if>
+            <if test="takeoffWindowEnd != null">#{takeoffWindowEnd},</if>
+            <if test="estimatedDuration != null">#{estimatedDuration},</if>
+            <if test="actualDuration != null">#{actualDuration},</if>
+            <if test="flightDistance != null">#{flightDistance},</if>
+            <if test="startPoint != null">#{startPoint},</if>
+            <if test="endPoint != null">#{endPoint},</if>
+            <if test="checklistJson != null">#{checklistJson},</if>
+            <if test="deviceRecommendation != null">#{deviceRecommendation},</if>
+            <if test="checkTime != null">#{checkTime},</if>
+            <if test="checkOperatorId != null">#{checkOperatorId},</if>
+            <if test="actualTakeoffTime != null">#{actualTakeoffTime},</if>
+            <if test="actualLandingTime != null">#{actualLandingTime},</if>
+            <if test="arrivalCollectionTime != null">#{arrivalCollectionTime},</if>
+            <if test="departureTransportTime != null">#{departureTransportTime},</if>
+            <if test="arrivalFactoryTime != null">#{arrivalFactoryTime},</if>
+            <if test="flightTrajectoryJson != null">#{flightTrajectoryJson},</if>
+            <if test="batteryLogJson != null">#{batteryLogJson},</if>
+            <if test="signalLogJson != null">#{signalLogJson},</if>
+            <if test="finishStatus != null">#{finishStatus},</if>
+            <if test="actualLoad != null">#{actualLoad},</if>
+            <if test="batteryConsumeFrom != null">#{batteryConsumeFrom},</if>
+            <if test="batteryConsumeTo != null">#{batteryConsumeTo},</if>
+            <if test="completionChecklistJson != null">#{completionChecklistJson},</if>
+            <if test="exceptionMeasure != null">#{exceptionMeasure},</if>
+            <if test="exceptionLocation != null">#{exceptionLocation},</if>
+            <if test="exceptionPhotoUrl != null">#{exceptionPhotoUrl},</if>
+            <if test="exceptionStatus != null">#{exceptionStatus},</if>
+            <if test="exceptionHandlerId != null">#{exceptionHandlerId},</if>
+            <if test="exceptionHandleTime != null">#{exceptionHandleTime},</if>
+            <if test="exceptionHandleRemark != null">#{exceptionHandleRemark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmTaskDroneTransport" parameterType="com.domain.XmTaskDroneTransport">
+        update xm_task_drone_transport
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="planId != null and planId != ''">plan_id = #{planId},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="takeoffLandAddr != null and takeoffLandAddr != ''">takeoff_land_addr = #{takeoffLandAddr},</if>
+            <if test="flightRoute != null">flight_route = #{flightRoute},</if>
+            <if test="droneId != null and droneId != ''">drone_id = #{droneId},</if>
+            <if test="operatorId != null and operatorId != ''">operator_id = #{operatorId},</if>
+            <if test="salaryStandard != null">salary_standard = #{salaryStandard},</if>
+            <if test="laborFee != null">labor_fee = #{laborFee},</if>
+            <if test="taskStatus != null">task_status = #{taskStatus},</if>
+            <if test="reportUserId != null and reportUserId != ''">report_user_id = #{reportUserId},</if>
+            <if test="reportTime != null">report_time = #{reportTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="taskSource != null">task_source = #{taskSource},</if>
+            <if test="taskType != null">task_type = #{taskType},</if>
+            <if test="assignStatus != null">assign_status = #{assignStatus},</if>
+            <if test="rejectReason != null">reject_reason = #{rejectReason},</if>
+            <if test="preflightStatus != null">preflight_status = #{preflightStatus},</if>
+            <if test="flightLog != null">flight_log = #{flightLog},</if>
+            <if test="exceptionDescription != null">exception_description = #{exceptionDescription},</if>
+            <if test="exceptionType != null">exception_type = #{exceptionType},</if>
+            <if test="completeTime != null">complete_time = #{completeTime},</if>
+            <if test="loadRequirement != null">load_requirement = #{loadRequirement},</if>
+            <if test="takeoffWindowStart != null">takeoff_window_start = #{takeoffWindowStart},</if>
+            <if test="takeoffWindowEnd != null">takeoff_window_end = #{takeoffWindowEnd},</if>
+            <if test="estimatedDuration != null">estimated_duration = #{estimatedDuration},</if>
+            <if test="actualDuration != null">actual_duration = #{actualDuration},</if>
+            <if test="flightDistance != null">flight_distance = #{flightDistance},</if>
+            <if test="startPoint != null">start_point = #{startPoint},</if>
+            <if test="endPoint != null">end_point = #{endPoint},</if>
+            <if test="checklistJson != null">checklist_json = #{checklistJson},</if>
+            <if test="deviceRecommendation != null">device_recommendation = #{deviceRecommendation},</if>
+            <if test="checkTime != null">check_time = #{checkTime},</if>
+            <if test="checkOperatorId != null">check_operator_id = #{checkOperatorId},</if>
+            <if test="actualTakeoffTime != null">actual_takeoff_time = #{actualTakeoffTime},</if>
+            <if test="actualLandingTime != null">actual_landing_time = #{actualLandingTime},</if>
+            <if test="arrivalCollectionTime != null">arrival_collection_time = #{arrivalCollectionTime},</if>
+            <if test="departureTransportTime != null">departure_transport_time = #{departureTransportTime},</if>
+            <if test="arrivalFactoryTime != null">arrival_factory_time = #{arrivalFactoryTime},</if>
+            <if test="flightTrajectoryJson != null">flight_trajectory_json = #{flightTrajectoryJson},</if>
+            <if test="batteryLogJson != null">battery_log_json = #{batteryLogJson},</if>
+            <if test="signalLogJson != null">signal_log_json = #{signalLogJson},</if>
+            <if test="finishStatus != null">finish_status = #{finishStatus},</if>
+            <if test="actualLoad != null">actual_load = #{actualLoad},</if>
+            <if test="batteryConsumeFrom != null">battery_consume_from = #{batteryConsumeFrom},</if>
+            <if test="batteryConsumeTo != null">battery_consume_to = #{batteryConsumeTo},</if>
+            <if test="completionChecklistJson != null">completion_checklist_json = #{completionChecklistJson},</if>
+            <if test="exceptionMeasure != null">exception_measure = #{exceptionMeasure},</if>
+            <if test="exceptionLocation != null">exception_location = #{exceptionLocation},</if>
+            <if test="exceptionPhotoUrl != null">exception_photo_url = #{exceptionPhotoUrl},</if>
+            <if test="exceptionStatus != null">exception_status = #{exceptionStatus},</if>
+            <if test="exceptionHandlerId != null">exception_handler_id = #{exceptionHandlerId},</if>
+            <if test="exceptionHandleTime != null">exception_handle_time = #{exceptionHandleTime},</if>
+            <if test="exceptionHandleRemark != null">exception_handle_remark = #{exceptionHandleRemark},</if>
+        </trim>
+        where task_id = #{taskId}
+    </update>
+
+    <delete id="deleteXmTaskDroneTransportByTaskId" parameterType="String">
+        delete from xm_task_drone_transport where task_id = #{taskId}
+    </delete>
+
+    <delete id="deleteXmTaskDroneTransportByTaskIds" parameterType="String">
+        delete from xm_task_drone_transport where task_id in 
+        <foreach item="taskId" collection="array" open="(" separator="," close=")">
+            #{taskId}
+        </foreach>
+    </delete>
+
+    <select id="selectPendingTasksByOperatorId" parameterType="String" resultMap="XmTaskDroneTransportResult">
+        <include refid="selectXmTaskDroneTransportVo"/>
+        where operator_id = #{operatorId} and task_status in ('0', '1')
+    </select>
+</mapper>

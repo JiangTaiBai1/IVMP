@@ -1,0 +1,20 @@
+/node_modules
+
+# 环境变量（含敏感密钥，禁止提交）
+.env
+.env.development
+.env.production
+!.env.example
+
+# UMI 本地配置
+/.env.local
+/.umirc.local.ts
+/config/config.local.ts
+/src/.umi
+/src/.umi-production
+/src/.umi-test
+
+# 构建产物
+/dist
+.swc
+.turbopack

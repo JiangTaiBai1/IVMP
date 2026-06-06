@@ -1,0 +1,40 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*.pyc
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# === 环境变量（含数据库密码等敏感信息） ===
+.env
+!.env.example
+
+# === 模型文件（大文件） ===
+py/models/*.json
+py/models/*.pkl
+py/models/*.pt
+py/models/*.onnx
+
+# === 数据集 ===
+data/
+
+# === IDE ===
+.idea/
+.vscode/
+
+# === 日志 ===
+*.log
+
+# === 前端构建产物 ===
+prediction-frontend/dist/
+prediction-frontend/node_modules/
+prediction-frontend/.umi/
+prediction-frontend/.umi-production/
+prediction-frontend/pnpm-lock.yaml
+prediction-frontend/package-lock.json
+
+# === 安装脚本（因人而异） ===
+install_*.bat
+install_*.sh

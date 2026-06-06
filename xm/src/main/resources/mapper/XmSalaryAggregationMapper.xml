@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmSalaryAggregationMapper">
+
+    <!-- 单个员工按 taskType 统计完成数 -->
+    <select id="selectTaskTypeCountsByUserInRange" resultType="com.domain.vo.XmKeyValueCountVo">
+        select ifnull(t.task_type, '') as `key`, count(1) as `count`
+        from xm_user_task_relation utr
+        inner join xm_task t on t.task_id = utr.task_id
+        where utr.user_id = #{userId}
+          and utr.complete_time is not null
+          and utr.complete_time &gt;= #{startTime}
+          and utr.complete_time &lt; #{endTime}
+        group by t.task_type
+        order by count(1) desc
+    </select>
+
+    <!-- 全量员工按 userId + taskType 统计完成数 -->
+    <select id="selectUserTaskTypeCountsInRange" resultType="com.domain.vo.XmUserTaskTypeCountVo">
+        select utr.user_id as userId,
+               ifnull(t.task_type, '') as taskType,
+               count(1) as `count`
+        from xm_user_task_relation utr
+        inner join xm_task t on t.task_id = utr.task_id
+        where utr.complete_time is not null
+          and utr.complete_time &gt;= #{startTime}
+          and utr.complete_time &lt; #{endTime}
+        group by utr.user_id, t.task_type
+        order by utr.user_id asc
+    </select>
+
+</mapper>

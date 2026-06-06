@@ -1,0 +1,9 @@
+# 最小化依赖 - 只安装运行必需的包
+fastapi
+uvicorn
+pydantic
+mysql-connector-python
+pandas
+numpy
+scikit-learn
+python-dotenv

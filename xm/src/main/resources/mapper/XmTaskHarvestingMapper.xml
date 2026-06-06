@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmTaskHarvestingMapper">
+    
+    <resultMap type="com.domain.XmTaskHarvesting" id="XmTaskHarvestingResult">
+        <result property="taskId"    column="task_id"    />
+        <result property="planId"    column="plan_id"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="harvestArea"    column="harvest_area"    />
+        <result property="harvestRoute"    column="harvest_route"    />
+        <result property="droneId"    column="drone_id"    />
+        <result property="operatorId"    column="operator_id"    />
+        <result property="salaryStandard"    column="salary_standard"    />
+        <result property="laborFee"    column="labor_fee"    />
+        <result property="taskStatus"    column="task_status"    />
+        <result property="reportUserId"    column="report_user_id"    />
+        <result property="reportTime"    column="report_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectXmTaskHarvestingVo">
+        select task_id, plan_id, start_time, end_time, harvest_area, harvest_route, drone_id, operator_id, salary_standard, labor_fee, task_status, report_user_id, report_time, remark from xm_task_harvesting
+    </sql>
+
+    <select id="selectXmTaskHarvestingList" parameterType="com.domain.XmTaskHarvesting" resultMap="XmTaskHarvestingResult">
+        <include refid="selectXmTaskHarvestingVo"/>
+        <where>  
+            <if test="planId != null  and planId != ''"> and plan_id = #{planId}</if>
+            <if test="startTime != null "> and start_time = #{startTime}</if>
+            <if test="endTime != null "> and end_time = #{endTime}</if>
+            <if test="harvestArea != null  and harvestArea != ''"> and harvest_area = #{harvestArea}</if>
+            <if test="harvestRoute != null  and harvestRoute != ''"> and harvest_route = #{harvestRoute}</if>
+            <if test="droneId != null  and droneId != ''"> and drone_id = #{droneId}</if>
+            <if test="operatorId != null  and operatorId != ''"> and operator_id = #{operatorId}</if>
+            <if test="salaryStandard != null "> and salary_standard = #{salaryStandard}</if>
+            <if test="laborFee != null "> and labor_fee = #{laborFee}</if>
+            <if test="taskStatus != null  and taskStatus != ''"> and task_status = #{taskStatus}</if>
+            <if test="reportUserId != null  and reportUserId != ''"> and report_user_id = #{reportUserId}</if>
+            <if test="reportTime != null "> and report_time = #{reportTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmTaskHarvestingByTaskId" parameterType="String" resultMap="XmTaskHarvestingResult">
+        <include refid="selectXmTaskHarvestingVo"/>
+        where task_id = #{taskId}
+    </select>
+
+    <insert id="insertXmTaskHarvesting" parameterType="com.domain.XmTaskHarvesting">
+        insert into xm_task_harvesting
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="taskId != null">task_id,</if>
+            <if test="planId != null and planId != ''">plan_id,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="harvestArea != null and harvestArea != ''">harvest_area,</if>
+            <if test="harvestRoute != null">harvest_route,</if>
+            <if test="droneId != null">drone_id,</if>
+            <if test="operatorId != null">operator_id,</if>
+            <if test="salaryStandard != null">salary_standard,</if>
+            <if test="laborFee != null">labor_fee,</if>
+            <if test="taskStatus != null">task_status,</if>
+            <if test="reportUserId != null and reportUserId != ''">report_user_id,</if>
+            <if test="reportTime != null">report_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="taskId != null">#{taskId},</if>
+            <if test="planId != null and planId != ''">#{planId},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="harvestArea != null and harvestArea != ''">#{harvestArea},</if>
+            <if test="harvestRoute != null">#{harvestRoute},</if>
+            <if test="droneId != null">#{droneId},</if>
+            <if test="operatorId != null">#{operatorId},</if>
+            <if test="salaryStandard != null">#{salaryStandard},</if>
+            <if test="laborFee != null">#{laborFee},</if>
+            <if test="taskStatus != null">#{taskStatus},</if>
+            <if test="reportUserId != null and reportUserId != ''">#{reportUserId},</if>
+            <if test="reportTime != null">#{reportTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmTaskHarvesting" parameterType="com.domain.XmTaskHarvesting">
+        update xm_task_harvesting
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="planId != null and planId != ''">plan_id = #{planId},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="harvestArea != null and harvestArea != ''">harvest_area = #{harvestArea},</if>
+            <if test="harvestRoute != null">harvest_route = #{harvestRoute},</if>
+            <if test="droneId != null">drone_id = #{droneId},</if>
+            <if test="operatorId != null">operator_id = #{operatorId},</if>
+            <if test="salaryStandard != null">salary_standard = #{salaryStandard},</if>
+            <if test="laborFee != null">labor_fee = #{laborFee},</if>
+            <if test="taskStatus != null">task_status = #{taskStatus},</if>
+            <if test="reportUserId != null and reportUserId != ''">report_user_id = #{reportUserId},</if>
+            <if test="reportTime != null">report_time = #{reportTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where task_id = #{taskId}
+    </update>
+
+    <delete id="deleteXmTaskHarvestingByTaskId" parameterType="String">
+        delete from xm_task_harvesting where task_id = #{taskId}
+    </delete>
+
+    <delete id="deleteXmTaskHarvestingByTaskIds" parameterType="String">
+        delete from xm_task_harvesting where task_id in 
+        <foreach item="taskId" collection="array" open="(" separator="," close=")">
+            #{taskId}
+        </foreach>
+    </delete>
+</mapper>

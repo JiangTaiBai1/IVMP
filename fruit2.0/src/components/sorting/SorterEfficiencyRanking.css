@@ -1,0 +1,221 @@
+.sorter-efficiency-ranking {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 24px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e7eb 100%);
+}
+
+.ranking-list {
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.ranking-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+.ranking-item:last-child {
+  border-bottom: none;
+}
+
+.ranking-item:hover {
+  background: rgba(255, 255, 255, 0.6);
+  padding-left: 8px;
+  border-radius: 4px;
+}
+
+.rank-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.rank-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.sorter-info {
+  margin-left: 8px;
+  flex: 1;
+}
+
+.progress-container {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 120px;
+}
+
+.progress-container .ant-progress {
+  flex: 1;
+}
+
+/* 当前用户高亮 */
+.current-user {
+  background: rgba(250, 140, 22, 0.1);
+  border-left: 3px solid #fa8c16;
+  padding-left: 8px;
+  border-radius: 0 4px 4px 0;
+}
+
+.current-user:hover {
+  background: rgba(250, 140, 22, 0.2);
+}
+
+/* 前三名样式 */
+.top-ranker {
+  font-weight: bold;
+}
+
+.top-ranker:nth-child(1) {
+  background: rgba(255, 215, 0, 0.1);
+}
+
+.top-ranker:nth-child(1):hover {
+  background: rgba(255, 215, 0, 0.2);
+}
+
+.top-ranker:nth-child(2) {
+  background: rgba(192, 192, 192, 0.1);
+}
+
+.top-ranker:nth-child(2):hover {
+  background: rgba(192, 192, 192, 0.2);
+}
+
+.top-ranker:nth-child(3) {
+  background: rgba(205, 127, 50, 0.1);
+}
+
+.top-ranker:nth-child(3):hover {
+  background: rgba(205, 127, 50, 0.2);
+}
+
+.ranking-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+  text-align: center;
+}
+
+/* 滚动条样式 */
+.ranking-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ranking-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.ranking-list::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.ranking-list::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .sorter-efficiency-ranking {
+    position: static;
+    margin-top: 20px;
+  }
+  
+  .ranking-list {
+    max-height: 300px;
+  }
+  
+  .progress-container {
+    max-width: 100px;
+  }
+  
+  .ranking-item {
+    padding: 10px 0;
+  }
+}
+
+/* 按钮样式 */
+.sorter-efficiency-ranking .ant-card-extra {
+  padding: 0;
+}
+
+.sorter-efficiency-ranking .ant-btn {
+  font-size: 12px;
+  padding: 2px 8px;
+}
+
+/* 加载动画 */
+.sorter-efficiency-ranking.loading {
+  position: relative;
+}
+
+.sorter-efficiency-ranking.loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.sorter-efficiency-ranking.loading::before {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #1890ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  z-index: 11;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 动画效果 */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ranking-item {
+  animation: slideIn 0.3s ease forwards;
+}
+
+.ranking-item:nth-child(1) { animation-delay: 0.1s; }
+.ranking-item:nth-child(2) { animation-delay: 0.2s; }
+.ranking-item:nth-child(3) { animation-delay: 0.3s; }
+.ranking-item:nth-child(4) { animation-delay: 0.4s; }
+.ranking-item:nth-child(5) { animation-delay: 0.5s; }

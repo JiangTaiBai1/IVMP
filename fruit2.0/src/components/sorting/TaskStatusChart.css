@@ -1,0 +1,21 @@
+.task-status-chart {
+  margin-bottom: 16px;
+}
+
+.task-status-chart .ant-card-head {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.task-status-chart .ant-card-head-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.task-status-chart .recharts-legend-item {
+  margin-right: 24px;
+}
+
+.task-status-chart .recharts-legend-item-text {
+  font-size: 14px;
+  color: #333;
+}

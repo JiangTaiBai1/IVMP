@@ -1,0 +1,29 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*.pyc
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# === 环境变量（含 API Key、Token 等敏感信息） ===
+.env
+!.env.example
+
+# === 音频/模型/数据文件（大文件） ===
+*.wav
+*.pcm
+*.pt
+*.pkl
+*.onnx
+*.bin
+models/
+node/file/
+
+# === IDE ===
+.idea/
+.vscode/
+
+# === 日志 ===
+*.log

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmOrderMainMapper">
+    
+    <resultMap type="com.domain.XmOrderMain" id="XmOrderMainResult">
+        <result property="orderId"    column="order_id"    />
+        <result property="orderTime"    column="order_time"    />
+        <result property="payStatus"    column="pay_status"    />
+        <result property="payMethod"    column="pay_method"    />
+        <result property="orderStatus"    column="order_status"    />
+        <result property="totalAmount"    column="total_amount"    />
+        <result property="channel"    column="channel"    />
+        <result property="createUserId"    column="create_user_id"    />
+        <result property="customerName"    column="customer_name"    />
+    </resultMap>
+
+    <sql id="selectXmOrderMainVo">
+        select order_id, order_time, pay_status, pay_method, order_status, total_amount, channel, create_user_id, customer_name from xm_order_main
+    </sql>
+
+    <select id="selectXmOrderMainList" parameterType="com.domain.XmOrderMain" resultMap="XmOrderMainResult">
+        <include refid="selectXmOrderMainVo"/>
+        <where>  
+            <if test="orderTime != null "> and order_time = #{orderTime}</if>
+            <if test="payStatus != null  and payStatus != ''"> and pay_status = #{payStatus}</if>
+            <if test="payMethod != null  and payMethod != ''"> and pay_method = #{payMethod}</if>
+            <if test="orderStatus != null  and orderStatus != ''"> and order_status = #{orderStatus}</if>
+            <if test="totalAmount != null "> and total_amount = #{totalAmount}</if>
+            <if test="createUserId != null  and createUserId != ''"> and create_user_id = #{createUserId}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmOrderMainByOrderId" parameterType="String" resultMap="XmOrderMainResult">
+        <include refid="selectXmOrderMainVo"/>
+        where order_id = #{orderId}
+    </select>
+
+    <insert id="insertXmOrderMain" parameterType="com.domain.XmOrderMain">
+        insert into xm_order_main
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="orderId != null">order_id,</if>
+            <if test="orderTime != null">order_time,</if>
+            <if test="payStatus != null">pay_status,</if>
+            <if test="payMethod != null">pay_method,</if>
+            <if test="orderStatus != null">order_status,</if>
+            <if test="totalAmount != null">total_amount,</if>
+            <if test="channel != null and channel != ''">channel,</if>
+            <if test="createUserId != null and createUserId != ''">create_user_id,</if>
+            <if test="customerName != null and customerName != ''">customer_name,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="orderId != null">#{orderId},</if>
+            <if test="orderTime != null">#{orderTime},</if>
+            <if test="payStatus != null">#{payStatus},</if>
+            <if test="payMethod != null">#{payMethod},</if>
+            <if test="orderStatus != null">#{orderStatus},</if>
+            <if test="totalAmount != null">#{totalAmount},</if>
+            <if test="channel != null and channel != ''">#{channel},</if>
+            <if test="createUserId != null and createUserId != ''">#{createUserId},</if>
+            <if test="customerName != null and customerName != ''">#{customerName},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmOrderMain" parameterType="com.domain.XmOrderMain">
+        update xm_order_main
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="orderTime != null">order_time = #{orderTime},</if>
+            <if test="payStatus != null">pay_status = #{payStatus},</if>
+            <if test="payMethod != null">pay_method = #{payMethod},</if>
+            <if test="orderStatus != null">order_status = #{orderStatus},</if>
+            <if test="totalAmount != null">total_amount = #{totalAmount},</if>
+            <if test="channel != null and channel != ''">channel = #{channel},</if>
+            <if test="createUserId != null and createUserId != ''">create_user_id = #{createUserId},</if>
+            <if test="customerName != null and customerName != ''">customer_name = #{customerName},</if>
+        </trim>
+        where order_id = #{orderId}
+    </update>
+
+    <delete id="deleteXmOrderMainByOrderId" parameterType="String">
+        delete from xm_order_main where order_id = #{orderId}
+    </delete>
+
+    <delete id="deleteXmOrderMainByOrderIds" parameterType="String">
+        delete from xm_order_main where order_id in 
+        <foreach item="orderId" collection="array" open="(" separator="," close=")">
+            #{orderId}
+        </foreach>
+    </delete>
+
+    <select id="getOrderStatistics" resultType="java.util.Map">
+        SELECT
+            (SELECT COUNT(*) FROM xm_order_main WHERE DATE(order_time) = CURDATE()) AS todayOrders,
+            (SELECT COALESCE(SUM(total_amount), 0) FROM xm_order_main WHERE DATE(order_time) = CURDATE()) AS todayAmount,
+            (SELECT COUNT(*) FROM xm_order_main WHERE order_status NOT IN ('已完成', '已取消')) AS pendingOrders,
+            (SELECT COUNT(*) FROM xm_order_main WHERE YEAR(order_time) = YEAR(NOW()) AND MONTH(order_time) = MONTH(NOW())) AS monthlyOrders,
+            (SELECT COALESCE(SUM(total_amount), 0) FROM xm_order_main WHERE YEAR(order_time) = YEAR(NOW()) AND MONTH(order_time) = MONTH(NOW())) AS monthlyAmount,
+            CASE
+                WHEN (SELECT COUNT(*) FROM xm_order_main) > 0
+                THEN ROUND((SELECT COUNT(*) FROM xm_order_main WHERE order_status = '已完成') * 100.0 / (SELECT COUNT(*) FROM xm_order_main), 1)
+                ELSE 0
+            END AS completionRate
+    </select>
+</mapper>

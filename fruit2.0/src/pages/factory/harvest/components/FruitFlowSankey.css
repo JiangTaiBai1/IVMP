@@ -1,0 +1,79 @@
+.sankey-container {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.sankey-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 150px;
+}
+
+.column-title {
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sankey-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: white;
+  border-radius: 8px;
+  border-left: 4px solid;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sankey-node:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.node-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.node-value {
+  font-size: 12px;
+  color: #999;
+}
+
+.sankey-flow {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  min-width: 80px;
+  padding: 40px 0;
+}
+
+.flow-line {
+  height: 4px;
+  border-radius: 2px;
+  position: relative;
+  margin: 20px 0;
+}
+
+.flow-value {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: #666;
+  background: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmTaskProgressMapper">
+
+    <resultMap type="com.domain.XmTaskProgress" id="XmTaskProgressResult">
+        <result property="progressId"      column="progress_id"      />
+        <result property="allocationId"    column="allocation_id"    />
+        <result property="userId"          column="user_id"          />
+        <result property="userName"        column="user_name"        />
+        <result property="reportTime"      column="report_time"      />
+        <result property="stageProgress"   column="stage_progress"   />
+        <result property="totalProgress"   column="total_progress"   />
+        <result property="completionRate"  column="completion_rate"  />
+        <result property="workArea"        column="work_area"        />
+        <result property="remark"          column="remark"           />
+        <result property="badFruitRate"    column="bad_fruit_rate"   />
+        <result property="badFruitCount"   column="bad_fruit_count"  />
+        <result property="photoUrl"        column="photo_url"        />
+        <result property="taskId"          column="task_id"          />
+        <result property="plotCode"        column="plot_code"        />
+        <result property="taskStatus"      column="task_status"      />
+        <result property="sizeCategory"    column="size_category"    />
+        <result property="qualityGrade"    column="quality_grade"    />
+        <result property="badFruitCause"   column="bad_fruit_cause"  />
+        <result property="createTime"      column="create_time"      />
+        <result property="updateTime"      column="update_time"      />
+    </resultMap>
+
+    <sql id="selectXmTaskProgressVo">
+        select progress_id, allocation_id, user_id, user_name, report_time,
+               stage_progress, total_progress, completion_rate, work_area,
+               remark, bad_fruit_rate, bad_fruit_count, photo_url,
+               task_id, plot_code, task_status, size_category, quality_grade, bad_fruit_cause, create_time, update_time
+        from xm_task_progress
+    </sql>
+
+    <select id="selectXmTaskProgressList" parameterType="com.domain.XmTaskProgress" resultMap="XmTaskProgressResult">
+        <include refid="selectXmTaskProgressVo"/>
+        <where>
+            <if test="allocationId != null and allocationId != ''"> and allocation_id = #{allocationId}</if>
+            <if test="userId != null and userId != ''"> and user_id = #{userId}</if>
+            <if test="taskStatus != null and taskStatus != ''"> and task_status = #{taskStatus}</if>
+            <if test="workArea != null and workArea != ''"> and work_area = #{workArea}</if>
+        </where>
+    </select>
+
+    <select id="selectXmTaskProgressByProgressId" parameterType="String" resultMap="XmTaskProgressResult">
+        <include refid="selectXmTaskProgressVo"/>
+        where progress_id = #{progressId}
+    </select>
+
+    <insert id="insertXmTaskProgress" parameterType="com.domain.XmTaskProgress">
+        insert into xm_task_progress
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="progressId != null">progress_id,</if>
+            <if test="allocationId != null and allocationId != ''">allocation_id,</if>
+            <if test="userId != null and userId != ''">user_id,</if>
+            <if test="userName != null and userName != ''">user_name,</if>
+            <if test="reportTime != null">report_time,</if>
+            <if test="stageProgress != null">stage_progress,</if>
+            <if test="totalProgress != null">total_progress,</if>
+            <if test="completionRate != null">completion_rate,</if>
+            <if test="workArea != null and workArea != ''">work_area,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="badFruitRate != null">bad_fruit_rate,</if>
+            <if test="badFruitCount != null">bad_fruit_count,</if>
+            <if test="photoUrl != null and photoUrl != ''">photo_url,</if>
+            <if test="taskId != null and taskId != ''">task_id,</if>
+            <if test="plotCode != null and plotCode != ''">plot_code,</if>
+            <if test="taskStatus != null and taskStatus != ''">task_status,</if>
+            <if test="sizeCategory != null and sizeCategory != ''">size_category,</if>
+            <if test="qualityGrade != null and qualityGrade != ''">quality_grade,</if>
+            <if test="badFruitCause != null and badFruitCause != ''">bad_fruit_cause,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="progressId != null">#{progressId},</if>
+            <if test="allocationId != null and allocationId != ''">#{allocationId},</if>
+            <if test="userId != null and userId != ''">#{userId},</if>
+            <if test="userName != null and userName != ''">#{userName},</if>
+            <if test="reportTime != null">#{reportTime},</if>
+            <if test="stageProgress != null">#{stageProgress},</if>
+            <if test="totalProgress != null">#{totalProgress},</if>
+            <if test="completionRate != null">#{completionRate},</if>
+            <if test="workArea != null and workArea != ''">#{workArea},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="badFruitRate != null">#{badFruitRate},</if>
+            <if test="badFruitCount != null">#{badFruitCount},</if>
+            <if test="photoUrl != null and photoUrl != ''">#{photoUrl},</if>
+            <if test="taskId != null and taskId != ''">#{taskId},</if>
+            <if test="plotCode != null and plotCode != ''">#{plotCode},</if>
+            <if test="taskStatus != null and taskStatus != ''">#{taskStatus},</if>
+            <if test="sizeCategory != null and sizeCategory != ''">#{sizeCategory},</if>
+            <if test="qualityGrade != null and qualityGrade != ''">#{qualityGrade},</if>
+            <if test="badFruitCause != null and badFruitCause != ''">#{badFruitCause},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmTaskProgress" parameterType="com.domain.XmTaskProgress">
+        update xm_task_progress
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="allocationId != null and allocationId != ''">allocation_id = #{allocationId},</if>
+            <if test="userId != null and userId != ''">user_id = #{userId},</if>
+            <if test="userName != null and userName != ''">user_name = #{userName},</if>
+            <if test="reportTime != null">report_time = #{reportTime},</if>
+            <if test="stageProgress != null">stage_progress = #{stageProgress},</if>
+            <if test="totalProgress != null">total_progress = #{totalProgress},</if>
+            <if test="completionRate != null">completion_rate = #{completionRate},</if>
+            <if test="workArea != null and workArea != ''">work_area = #{workArea},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+            <if test="badFruitRate != null">bad_fruit_rate = #{badFruitRate},</if>
+            <if test="badFruitCount != null">bad_fruit_count = #{badFruitCount},</if>
+            <if test="photoUrl != null and photoUrl != ''">photo_url = #{photoUrl},</if>
+            <if test="taskId != null and taskId != ''">task_id = #{taskId},</if>
+            <if test="plotCode != null and plotCode != ''">plot_code = #{plotCode},</if>
+            <if test="taskStatus != null and taskStatus != ''">task_status = #{taskStatus},</if>
+            <if test="sizeCategory != null and sizeCategory != ''">size_category = #{sizeCategory},</if>
+            <if test="qualityGrade != null and qualityGrade != ''">quality_grade = #{qualityGrade},</if>
+            <if test="badFruitCause != null and badFruitCause != ''">bad_fruit_cause = #{badFruitCause},</if>
+        </trim>
+        where progress_id = #{progressId}
+    </update>
+
+    <delete id="deleteXmTaskProgressByProgressId" parameterType="String">
+        delete from xm_task_progress where progress_id = #{progressId}
+    </delete>
+
+    <delete id="deleteXmTaskProgressByProgressIds" parameterType="String">
+        delete from xm_task_progress where progress_id in
+        <foreach item="progressId" collection="array" open="(" separator="," close=")">
+            #{progressId}
+        </foreach>
+    </delete>
+</mapper>

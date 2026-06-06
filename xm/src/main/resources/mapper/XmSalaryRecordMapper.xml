@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmSalaryRecordMapper">
+    
+    <resultMap type="com.domain.XmSalaryRecord" id="XmSalaryRecordResult">
+        <result property="salaryId"    column="salary_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="salaryMonth"    column="salary_month"    />
+        <result property="taskCount"    column="task_count"    />
+        <result property="baseSalary"    column="base_salary"    />
+        <result property="taskBonus"    column="task_bonus"    />
+        <result property="totalSalary"    column="total_salary"    />
+        <result property="deductionAmount"    column="deduction_amount"    />
+        <result property="actualSalary"    column="actual_salary"    />
+        <result property="workStatJson"    column="work_stat_json"    />
+        <result property="salaryCompJson"    column="salary_comp_json"    />
+        <result property="salaryStatus"    column="salary_status"    />
+        <result property="checkUserId"    column="check_user_id"    />
+        <result property="checkTime"    column="check_time"    />
+        <result property="checkRemark"    column="check_remark"    />
+        <result property="rejectReason"    column="reject_reason"    />
+        <result property="payTime"    column="pay_time"    />
+    </resultMap>
+
+    <sql id="selectXmSalaryRecordVo">
+        select salary_id, user_id, salary_month, task_count, base_salary, task_bonus, total_salary, deduction_amount, actual_salary, work_stat_json, salary_comp_json, salary_status, check_user_id, check_time, check_remark, reject_reason, pay_time from xm_salary_record
+    </sql>
+
+    <select id="selectXmSalaryRecordList" parameterType="com.domain.XmSalaryRecord" resultMap="XmSalaryRecordResult">
+        <include refid="selectXmSalaryRecordVo"/>
+        <where>  
+            <if test="userId != null  and userId != ''"> and user_id = #{userId}</if>
+            <if test="salaryMonth != null  and salaryMonth != ''"> and salary_month = #{salaryMonth}</if>
+            <if test="taskCount != null "> and task_count = #{taskCount}</if>
+            <if test="baseSalary != null "> and base_salary = #{baseSalary}</if>
+            <if test="taskBonus != null "> and task_bonus = #{taskBonus}</if>
+            <if test="totalSalary != null "> and total_salary = #{totalSalary}</if>
+            <if test="deductionAmount != null "> and deduction_amount = #{deductionAmount}</if>
+            <if test="actualSalary != null "> and actual_salary = #{actualSalary}</if>
+            <if test="salaryStatus != null  and salaryStatus != ''"> and salary_status = #{salaryStatus}</if>
+            <if test="checkUserId != null  and checkUserId != ''"> and check_user_id = #{checkUserId}</if>
+            <if test="checkTime != null "> and check_time = #{checkTime}</if>
+            <if test="checkRemark != null and checkRemark != ''"> and check_remark like concat('%', #{checkRemark}, '%')</if>
+            <if test="rejectReason != null and rejectReason != ''"> and reject_reason like concat('%', #{rejectReason}, '%')</if>
+            <if test="payTime != null "> and pay_time = #{payTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmSalaryRecordBySalaryId" parameterType="String" resultMap="XmSalaryRecordResult">
+        <include refid="selectXmSalaryRecordVo"/>
+        where salary_id = #{salaryId}
+    </select>
+
+    <select id="selectXmSalaryRecordByUserIdAndMonth" resultMap="XmSalaryRecordResult">
+        <include refid="selectXmSalaryRecordVo"/>
+        where user_id = #{userId}
+          and salary_month = #{salaryMonth}
+        limit 1
+    </select>
+
+    <insert id="insertXmSalaryRecord" parameterType="com.domain.XmSalaryRecord">
+        insert into xm_salary_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="salaryId != null">salary_id,</if>
+            <if test="userId != null and userId != ''">user_id,</if>
+            <if test="salaryMonth != null and salaryMonth != ''">salary_month,</if>
+            <if test="taskCount != null">task_count,</if>
+            <if test="baseSalary != null">base_salary,</if>
+            <if test="taskBonus != null">task_bonus,</if>
+            <if test="totalSalary != null">total_salary,</if>
+            <if test="deductionAmount != null">deduction_amount,</if>
+            <if test="actualSalary != null">actual_salary,</if>
+            <if test="workStatJson != null">work_stat_json,</if>
+            <if test="salaryCompJson != null">salary_comp_json,</if>
+            <if test="salaryStatus != null">salary_status,</if>
+            <if test="checkUserId != null">check_user_id,</if>
+            <if test="checkTime != null">check_time,</if>
+            <if test="checkRemark != null">check_remark,</if>
+            <if test="rejectReason != null">reject_reason,</if>
+            <if test="payTime != null">pay_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="salaryId != null">#{salaryId},</if>
+            <if test="userId != null and userId != ''">#{userId},</if>
+            <if test="salaryMonth != null and salaryMonth != ''">#{salaryMonth},</if>
+            <if test="taskCount != null">#{taskCount},</if>
+            <if test="baseSalary != null">#{baseSalary},</if>
+            <if test="taskBonus != null">#{taskBonus},</if>
+            <if test="totalSalary != null">#{totalSalary},</if>
+            <if test="deductionAmount != null">#{deductionAmount},</if>
+            <if test="actualSalary != null">#{actualSalary},</if>
+            <if test="workStatJson != null">#{workStatJson},</if>
+            <if test="salaryCompJson != null">#{salaryCompJson},</if>
+            <if test="salaryStatus != null">#{salaryStatus},</if>
+            <if test="checkUserId != null">#{checkUserId},</if>
+            <if test="checkTime != null">#{checkTime},</if>
+            <if test="checkRemark != null">#{checkRemark},</if>
+            <if test="rejectReason != null">#{rejectReason},</if>
+            <if test="payTime != null">#{payTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmSalaryRecord" parameterType="com.domain.XmSalaryRecord">
+        update xm_salary_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null and userId != ''">user_id = #{userId},</if>
+            <if test="salaryMonth != null and salaryMonth != ''">salary_month = #{salaryMonth},</if>
+            <if test="taskCount != null">task_count = #{taskCount},</if>
+            <if test="baseSalary != null">base_salary = #{baseSalary},</if>
+            <if test="taskBonus != null">task_bonus = #{taskBonus},</if>
+            <if test="totalSalary != null">total_salary = #{totalSalary},</if>
+            <if test="deductionAmount != null">deduction_amount = #{deductionAmount},</if>
+            <if test="actualSalary != null">actual_salary = #{actualSalary},</if>
+            <if test="workStatJson != null">work_stat_json = #{workStatJson},</if>
+            <if test="salaryCompJson != null">salary_comp_json = #{salaryCompJson},</if>
+            <if test="salaryStatus != null">salary_status = #{salaryStatus},</if>
+            <if test="checkUserId != null">check_user_id = #{checkUserId},</if>
+            <if test="checkTime != null">check_time = #{checkTime},</if>
+            <if test="checkRemark != null">check_remark = #{checkRemark},</if>
+            <if test="rejectReason != null">reject_reason = #{rejectReason},</if>
+            <if test="payTime != null">pay_time = #{payTime},</if>
+        </trim>
+        where salary_id = #{salaryId}
+    </update>
+
+    <delete id="deleteXmSalaryRecordBySalaryId" parameterType="String">
+        delete from xm_salary_record where salary_id = #{salaryId}
+    </delete>
+
+    <delete id="deleteXmSalaryRecordBySalaryIds" parameterType="String">
+        delete from xm_salary_record where salary_id in 
+        <foreach item="salaryId" collection="array" open="(" separator="," close=")">
+            #{salaryId}
+        </foreach>
+    </delete>
+</mapper>

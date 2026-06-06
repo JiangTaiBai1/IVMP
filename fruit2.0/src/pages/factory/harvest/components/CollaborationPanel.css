@@ -1,0 +1,23 @@
+.collaboration-panel .ant-tabs-nav {
+  margin-bottom: 12px;
+}
+
+.collaboration-panel .ant-list-item {
+  padding: 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.collaboration-panel .ant-list-item:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.quick-message-input {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.quick-message-input .ant-input {
+  border-radius: 20px;
+}

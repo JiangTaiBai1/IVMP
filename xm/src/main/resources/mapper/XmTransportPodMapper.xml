@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmTransportPodMapper">
+
+    <resultMap type="com.domain.XmTransportPod" id="XmTransportPodResult">
+        <result property="podId" column="pod_id"/>
+        <result property="transportTaskId" column="transport_task_id"/>
+        <result property="podStatus" column="pod_status"/>
+        <result property="signName" column="sign_name"/>
+        <result property="signPhone" column="sign_phone"/>
+        <result property="signTime" column="sign_time"/>
+        <result property="podImages" column="pod_images"/>
+        <result property="submitUserId" column="submit_user_id"/>
+        <result property="submitTime" column="submit_time"/>
+        <result property="remark" column="remark"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectXmTransportPodVo">
+        select pod_id, transport_task_id, pod_status, sign_name, sign_phone, sign_time,
+               pod_images, submit_user_id, submit_time,
+               remark, create_time, update_time
+        from xm_transport_pod
+    </sql>
+
+    <select id="selectXmTransportPodByPodId" parameterType="String" resultMap="XmTransportPodResult">
+        <include refid="selectXmTransportPodVo"/>
+        where pod_id = #{podId}
+    </select>
+
+    <select id="selectXmTransportPodByTransportTaskId" parameterType="String" resultMap="XmTransportPodResult">
+        <include refid="selectXmTransportPodVo"/>
+        where transport_task_id = #{transportTaskId}
+        limit 1
+    </select>
+
+    <select id="selectXmTransportPodList" parameterType="com.domain.XmTransportPod" resultMap="XmTransportPodResult">
+        <include refid="selectXmTransportPodVo"/>
+        <where>
+            <if test="podId != null and podId != ''"> and pod_id = #{podId}</if>
+            <if test="transportTaskId != null and transportTaskId != ''"> and transport_task_id = #{transportTaskId}</if>
+            <if test="podStatus != null and podStatus != ''"> and pod_status = #{podStatus}</if>
+            <if test="submitUserId != null and submitUserId != ''"> and submit_user_id = #{submitUserId}</if>
+        </where>
+        order by sign_time desc, create_time desc
+    </select>
+
+    <insert id="insertXmTransportPod" parameterType="com.domain.XmTransportPod">
+        insert into xm_transport_pod
+        (pod_id, transport_task_id, pod_status, sign_name, sign_phone, sign_time,
+         pod_images, submit_user_id, submit_time,
+         remark, create_time, update_time)
+        values
+        (#{podId}, #{transportTaskId}, #{podStatus}, #{signName}, #{signPhone}, #{signTime},
+         #{podImages}, #{submitUserId}, #{submitTime},
+         #{remark}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="updateXmTransportPod" parameterType="com.domain.XmTransportPod">
+        update xm_transport_pod
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="transportTaskId != null">transport_task_id = #{transportTaskId},</if>
+            <if test="podStatus != null">pod_status = #{podStatus},</if>
+            <if test="signName != null">sign_name = #{signName},</if>
+            <if test="signPhone != null">sign_phone = #{signPhone},</if>
+            <if test="signTime != null">sign_time = #{signTime},</if>
+            <if test="podImages != null">pod_images = #{podImages},</if>
+            <if test="submitUserId != null">submit_user_id = #{submitUserId},</if>
+            <if test="submitTime != null">submit_time = #{submitTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where pod_id = #{podId}
+    </update>
+
+    <delete id="deleteXmTransportPodByPodId" parameterType="String">
+        delete from xm_transport_pod where pod_id = #{podId}
+    </delete>
+
+    <delete id="deleteXmTransportPodByPodIds" parameterType="String">
+        delete from xm_transport_pod where pod_id in
+        <foreach item="podId" collection="array" open="(" separator="," close=")">
+            #{podId}
+        </foreach>
+    </delete>
+
+</mapper>

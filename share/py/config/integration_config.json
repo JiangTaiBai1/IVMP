@@ -1,0 +1,42 @@
+{
+  "unified_prediction": {
+    "enable_model_selection": true,
+    "enable_ensemble_prediction": true,
+    "enable_explanation": true,
+    "enable_performance_monitoring": true
+  },
+  "model_selection": {
+    "sgd_threshold_data_points": 100,
+    "gnn_threshold_fields": 10,
+    "ensemble_weight_sgd": 0.6,
+    "ensemble_weight_gnn": 0.4,
+    "response_time_threshold_ms": 500,
+    "complexity_threshold": 2
+  },
+  "sgd_service": {
+    "enable_adwin_drift_detection": true,
+    "enable_adam_optimizer": true,
+    "enable_adaptive_regularization": true,
+    "enable_bayesian_confidence": true
+  },
+  "gnn_service": {
+    "enable_early_stopping": true,
+    "enable_field_grouped_gru": true,
+    "fix_double_normalization": true,
+    "fix_hardcoded_mappings": true
+  },
+  "performance_monitoring": {
+    "track_model_selection": true,
+    "track_prediction_time": true,
+    "track_accuracy_by_model": true,
+    "enable_alerts": true
+  },
+  "bug_fixes": {
+    "sgd_class_duplication": "fixed",
+    "gru_time_sequence_grouping": "fixed",
+    "double_normalization": "fixed",
+    "hardcoded_field_mapping": "fixed",
+    "early_stopping": "added",
+    "residual_connection": "fixed"
+  }
+}

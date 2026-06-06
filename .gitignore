@@ -1,0 +1,84 @@
+# ============================================================
+# 项目根目录 .gitignore — 果蔬产销管理系统
+# ============================================================
+
+# === Node.js ===
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.pyc
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+.pytest_cache/
+.mypy_cache/
+*.so
+
+# === 环境变量（敏感信息，禁止提交） ===
+.env
+.env.development
+.env.production
+!.env.example
+
+# === IDE 配置文件 ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# === 操作系统 ===
+.DS_Store
+Thumbs.db
+
+# === Java (xm) ===
+target/
+*.class
+*.jar
+*.war
+# Spring 配置（含数据库密码），仅允许 example 模板
+application*.yml
+application*.properties
+spring-devtools.properties
+!application-example.yml
+!application-example.properties
+
+# === HarmonyOS ===
+.hvigor/
+.cxx/
+.clangd
+.clang-format
+.clang-tidy
+.appanalyzer
+
+# === 数据库文件（含敏感数据） ===
+数据库/
+*.sql
+!init.sql
+
+# === 日志文件 ===
+*.log
+
+# === 项目文档（按需提交） ===
+docs/
+
+# === 临时文件 / 测试脚本 / 调试工具 ===
+tmp/
+temp/
+*.tmp
+check_current_password.py
+TableSupport.java
+test_salary_api.js
+chat.html
+sql.txt
+
+# === 音频文件（大文件） ===
+*.wav
+*.pcm

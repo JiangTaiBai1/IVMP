@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmSysUserMapper">
+    
+    <resultMap type="com.domain.XmSysUser" id="XmSysUserResult">
+        <result property="userId"    column="user_id"    />
+        <result property="userName"    column="user_name"    />
+        <result property="roleId"    column="role_id"    />
+        <result property="account"    column="account"    />
+        <result property="password"    column="password"    />
+        <result property="phone"    column="phone"    />
+        <result property="userStatus"    column="user_status"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <resultMap type="com.domain.vo.XmSysUserVo" id="XmSysUserDetailResult">
+        <result property="userId"    column="user_id"    />
+        <result property="userName"    column="user_name"    />
+        <result property="roleId"    column="role_id"    />
+        <result property="account"    column="account"    />
+        <result property="password"    column="password"    />
+        <result property="phone"    column="phone"    />
+        <result property="userStatus"    column="user_status"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+
+        <result property="roleName"    column="role_name"    />
+        <result property="roleIntro"    column="role_intro"    />
+
+        <result property="permissionIds"    column="permission_ids"    />
+        <result property="permissionNames"    column="permission_names"    />
+    </resultMap>
+
+    <sql id="selectXmSysUserVo">
+        select user_id, user_name, role_id, account, password, phone, user_status, create_time, update_time from xm_sys_user
+    </sql>
+
+    <sql id="selectXmSysUserDetailVo">
+        select
+            u.user_id,
+            u.user_name,
+            u.role_id,
+            u.account,
+            u.password,
+            u.phone,
+            u.user_status,
+            u.create_time,
+            u.update_time,
+            r.role_name,
+            r.role_intro,
+            group_concat(distinct p.permission_id order by p.permission_id separator ',') as permission_ids,
+            group_concat(distinct p.permission_name order by p.permission_id separator ',') as permission_names
+        from xm_sys_user u
+        left join xm_sys_role r on r.role_id = u.role_id
+        left join xm_sys_role_permission rp on rp.role_id = u.role_id
+        left join xm_sys_permission p on p.permission_id = rp.permission_id
+    </sql>
+
+    <select id="selectXmSysUserList" parameterType="com.domain.XmSysUser" resultMap="XmSysUserResult">
+        <include refid="selectXmSysUserVo"/>
+        <where>  
+            <if test="userName != null  and userName != ''"> and user_name like concat('%', #{userName}, '%')</if>
+            <if test="roleId != null  and roleId != ''"> and role_id = #{roleId}</if>
+            <if test="account != null  and account != ''"> and account like concat('%', #{account}, '%')</if>
+            <if test="password != null  and password != ''"> and password = #{password}</if>
+            <if test="phone != null  and phone != ''"> and phone like concat('%', #{phone}, '%')</if>
+            <if test="userStatus != null "> and user_status = #{userStatus}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmSysUserByUserId" parameterType="String" resultMap="XmSysUserResult">
+        <include refid="selectXmSysUserVo"/>
+        where user_id = #{userId}
+    </select>
+
+    <select id="selectXmSysUserDetailList" parameterType="com.domain.vo.XmSysUserVo" resultMap="XmSysUserDetailResult">
+        <include refid="selectXmSysUserDetailVo"/>
+        <where>
+            <if test="principalId != null and principalId != ''">
+                and exists (
+                    select 1
+                    from xm_user_task_relation utr
+                    inner join xm_task t on t.task_id = utr.task_id
+                    where utr.user_id = u.user_id
+                      and t.principal_id = #{principalId}
+                )
+            </if>
+
+            <if test="principalId != null and principalId != '' and excludeSelf != null and excludeSelf">
+                and u.user_id != #{principalId}
+            </if>
+
+            <if test="keyword != null and keyword != ''">
+                and (
+                    u.user_name like concat('%', #{keyword}, '%')
+                    or u.account like concat('%', #{keyword}, '%')
+                    or u.phone like concat('%', #{keyword}, '%')
+                    or r.role_name like concat('%', #{keyword}, '%')
+                )
+            </if>
+
+            <if test="userId != null and userId != ''"> and u.user_id = #{userId}</if>
+            <if test="userName != null and userName != ''"> and u.user_name like concat('%', #{userName}, '%')</if>
+            <if test="roleId != null and roleId != ''"> and u.role_id = #{roleId}</if>
+            <if test="account != null and account != ''"> and u.account like concat('%', #{account}, '%')</if>
+            <if test="phone != null and phone != ''"> and u.phone like concat('%', #{phone}, '%')</if>
+            <if test="userStatus != null"> and u.user_status = #{userStatus}</if>
+
+            <if test="roleName != null and roleName != ''"> and r.role_name like concat('%', #{roleName}, '%')</if>
+
+            <if test="permissionId != null and permissionId != ''">
+                and exists (
+                    select 1
+                    from xm_sys_role_permission rp2
+                    where rp2.role_id = u.role_id
+                      and rp2.permission_id = #{permissionId}
+                )
+            </if>
+        </where>
+        group by
+            u.user_id,
+            u.user_name,
+            u.role_id,
+            u.account,
+            u.password,
+            u.phone,
+            u.user_status,
+            u.create_time,
+            u.update_time,
+            r.role_name,
+            r.role_intro
+        order by u.create_time desc
+    </select>
+
+    <select id="selectXmSysUserByAccount" parameterType="String" resultMap="XmSysUserResult">
+        <include refid="selectXmSysUserVo"/>
+        where account = #{account}
+        limit 1
+    </select>
+
+    <select id="selectXmSysUserDetailByUserId" parameterType="String" resultMap="XmSysUserDetailResult">
+        <include refid="selectXmSysUserDetailVo"/>
+        where u.user_id = #{userId}
+        group by
+            u.user_id,
+            u.user_name,
+            u.role_id,
+            u.account,
+            u.password,
+            u.phone,
+            u.user_status,
+            u.create_time,
+            u.update_time,
+            r.role_name,
+            r.role_intro
+    </select>
+
+    <insert id="insertXmSysUser" parameterType="com.domain.XmSysUser">
+        insert into xm_sys_user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="userName != null and userName != ''">user_name,</if>
+            <if test="roleId != null and roleId != ''">role_id,</if>
+            <if test="account != null and account != ''">account,</if>
+            <if test="password != null and password != ''">password,</if>
+            <if test="phone != null and phone != ''">phone,</if>
+            <if test="userStatus != null">user_status,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="userName != null and userName != ''">#{userName},</if>
+            <if test="roleId != null and roleId != ''">#{roleId},</if>
+            <if test="account != null and account != ''">#{account},</if>
+            <if test="password != null and password != ''">#{password},</if>
+            <if test="phone != null and phone != ''">#{phone},</if>
+            <if test="userStatus != null">#{userStatus},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmSysUser" parameterType="com.domain.XmSysUser">
+        update xm_sys_user
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userName != null and userName != ''">user_name = #{userName},</if>
+            <if test="roleId != null and roleId != ''">role_id = #{roleId},</if>
+            <if test="account != null and account != ''">account = #{account},</if>
+            <if test="password != null and password != ''">password = #{password},</if>
+            <if test="phone != null and phone != ''">phone = #{phone},</if>
+            <if test="userStatus != null">user_status = #{userStatus},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where user_id = #{userId}
+    </update>
+
+    <delete id="deleteXmSysUserByUserId" parameterType="String">
+        delete from xm_sys_user where user_id = #{userId}
+    </delete>
+
+    <delete id="deleteXmSysUserByUserIds" parameterType="String">
+        delete from xm_sys_user where user_id in 
+        <foreach item="userId" collection="array" open="(" separator="," close=")">
+            #{userId}
+        </foreach>
+    </delete>
+</mapper>

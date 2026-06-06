@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmTaskMapper">
+    
+    <resultMap type="com.domain.XmTask" id="XmTaskResult">
+        <result property="taskId"    column="task_id"    />
+        <result property="taskName"    column="task_name"    />
+        <result property="taskType"    column="task_type"    />
+        <result property="taskQuantity"    column="task_quantity"    />
+        <result property="taskDetailId"    column="task_detail_id"    />
+        <result property="taskStatus"    column="task_status"    />
+        <result property="principalId"    column="principal_id"    />
+        <result property="planId"    column="plan_id"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="assignUserId"    column="assign_user_id"    />
+        <result property="assignTime"    column="assign_time"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="startLocation"    column="start_location"    />
+        <result property="endLocation"    column="end_location"    />
+        <result property="actualWeight"    column="actual_weight"    />
+        <result property="handoverUserId"    column="handover_user_id"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectXmTaskVo">
+        select task_id, task_name, task_type, task_quantity, task_detail_id, task_status, 
+               principal_id, plan_id, create_time, update_time, assign_user_id, assign_time,
+               start_time, end_time, start_location, end_location, actual_weight, handover_user_id, remark
+        from xm_task
+    </sql>
+
+    <select id="selectXmTaskList" parameterType="com.domain.XmTask" resultMap="XmTaskResult">
+        <include refid="selectXmTaskVo"/>
+        <where>  
+            <if test="taskName != null  and taskName != ''"> and task_name like concat('%', #{taskName}, '%')</if>
+            <if test="taskType != null  and taskType != ''"> and task_type = #{taskType}</if>
+            <if test="taskQuantity != null "> and task_quantity = #{taskQuantity}</if>
+            <if test="taskDetailId != null  and taskDetailId != ''"> and task_detail_id = #{taskDetailId}</if>
+            <if test="taskStatus != null  and taskStatus != ''"> and task_status = #{taskStatus}</if>
+            <if test="principalId != null  and principalId != ''"> and principal_id = #{principalId}</if>
+            <if test="planId != null  and planId != ''"> and plan_id = #{planId}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmTaskByTaskId" parameterType="String" resultMap="XmTaskResult">
+        <include refid="selectXmTaskVo"/>
+        where task_id = #{taskId}
+    </select>
+
+    <insert id="insertXmTask" parameterType="com.domain.XmTask">
+        insert into xm_task
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="taskId != null">task_id,</if>
+            <if test="taskName != null and taskName != ''">task_name,</if>
+            <if test="taskType != null and taskType != ''">task_type,</if>
+            <if test="taskQuantity != null">task_quantity,</if>
+            <if test="taskDetailId != null">task_detail_id,</if>
+            <if test="taskStatus != null">task_status,</if>
+            <if test="principalId != null">principal_id,</if>
+            <if test="planId != null">plan_id,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="assignUserId != null">assign_user_id,</if>
+            <if test="assignTime != null">assign_time,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="startLocation != null">start_location,</if>
+            <if test="endLocation != null">end_location,</if>
+            <if test="actualWeight != null">actual_weight,</if>
+            <if test="handoverUserId != null">handover_user_id,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="taskId != null">#{taskId},</if>
+            <if test="taskName != null and taskName != ''">#{taskName},</if>
+            <if test="taskType != null and taskType != ''">#{taskType},</if>
+            <if test="taskQuantity != null">#{taskQuantity},</if>
+            <if test="taskDetailId != null">#{taskDetailId},</if>
+            <if test="taskStatus != null">#{taskStatus},</if>
+            <if test="principalId != null">#{principalId},</if>
+            <if test="planId != null">#{planId},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="assignUserId != null">#{assignUserId},</if>
+            <if test="assignTime != null">#{assignTime},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="startLocation != null">#{startLocation},</if>
+            <if test="endLocation != null">#{endLocation},</if>
+            <if test="actualWeight != null">#{actualWeight},</if>
+            <if test="handoverUserId != null">#{handoverUserId},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmTask" parameterType="com.domain.XmTask">
+        update xm_task
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="taskName != null and taskName != ''">task_name = #{taskName},</if>
+            <if test="taskType != null and taskType != ''">task_type = #{taskType},</if>
+            <if test="taskQuantity != null">task_quantity = #{taskQuantity},</if>
+            <if test="taskDetailId != null">task_detail_id = #{taskDetailId},</if>
+            <if test="taskStatus != null">task_status = #{taskStatus},</if>
+            <if test="principalId != null">principal_id = #{principalId},</if>
+            <if test="planId != null">plan_id = #{planId},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="assignUserId != null">assign_user_id = #{assignUserId},</if>
+            <if test="assignTime != null">assign_time = #{assignTime},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="startLocation != null">start_location = #{startLocation},</if>
+            <if test="endLocation != null">end_location = #{endLocation},</if>
+            <if test="actualWeight != null">actual_weight = #{actualWeight},</if>
+            <if test="handoverUserId != null">handover_user_id = #{handoverUserId},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where task_id = #{taskId}
+    </update>
+
+    <delete id="deleteXmTaskByTaskId" parameterType="String">
+        delete from xm_task where task_id = #{taskId}
+    </delete>
+
+    <delete id="deleteXmTaskByTaskIds" parameterType="String">
+        delete from xm_task where task_id in 
+        <foreach item="taskId" collection="array" open="(" separator="," close=")">
+            #{taskId}
+        </foreach>
+    </delete>
+</mapper>

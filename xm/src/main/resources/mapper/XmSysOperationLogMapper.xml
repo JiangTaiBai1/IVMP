@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmSysOperationLogMapper">
+    
+    <resultMap type="com.domain.XmSysOperationLog" id="XmSysOperationLogResult">
+        <result property="logId"    column="log_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="operationType"    column="operation_type"    />
+        <result property="moduleName"    column="module_name"    />
+        <result property="operationContent"    column="operation_content"    />
+        <result property="requestParams"    column="request_params"    />
+        <result property="ipAddress"    column="ip_address"    />
+        <result property="operationStatus"    column="operation_status"    />
+        <result property="errorMsg"    column="error_msg"    />
+        <result property="operationTime"    column="operation_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectXmSysOperationLogVo">
+        select log_id, user_id, operation_type, module_name, operation_content, request_params, ip_address, operation_status, error_msg, operation_time, remark from xm_sys_operation_log
+    </sql>
+
+    <select id="selectXmSysOperationLogList" parameterType="com.domain.XmSysOperationLog" resultMap="XmSysOperationLogResult">
+        <include refid="selectXmSysOperationLogVo"/>
+        <where>  
+            <if test="userId != null  and userId != ''"> and user_id = #{userId}</if>
+            <if test="operationType != null  and operationType != ''"> and operation_type = #{operationType}</if>
+            <if test="moduleName != null  and moduleName != ''"> and module_name like concat('%', #{moduleName}, '%')</if>
+            <if test="operationContent != null  and operationContent != ''"> and operation_content = #{operationContent}</if>
+            <if test="requestParams != null  and requestParams != ''"> and request_params = #{requestParams}</if>
+            <if test="ipAddress != null  and ipAddress != ''"> and ip_address = #{ipAddress}</if>
+            <if test="operationStatus != null  and operationStatus != ''"> and operation_status = #{operationStatus}</if>
+            <if test="errorMsg != null  and errorMsg != ''"> and error_msg = #{errorMsg}</if>
+            <if test="operationTime != null "> and operation_time = #{operationTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmSysOperationLogByLogId" parameterType="String" resultMap="XmSysOperationLogResult">
+        <include refid="selectXmSysOperationLogVo"/>
+        where log_id = #{logId}
+    </select>
+
+    <insert id="insertXmSysOperationLog" parameterType="com.domain.XmSysOperationLog">
+        <selectKey keyProperty="logId" resultType="String" order="BEFORE">
+            SELECT REPLACE(UUID(),'-','')
+        </selectKey>
+        insert into xm_sys_operation_log
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="logId != null">log_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="operationType != null and operationType != ''">operation_type,</if>
+            <if test="moduleName != null and moduleName != ''">module_name,</if>
+            <if test="operationContent != null and operationContent != ''">operation_content,</if>
+            <if test="requestParams != null">request_params,</if>
+            <if test="ipAddress != null">ip_address,</if>
+            <if test="operationStatus != null and operationStatus != ''">operation_status,</if>
+            <if test="errorMsg != null">error_msg,</if>
+            <if test="operationTime != null">operation_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="logId != null">#{logId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="operationType != null and operationType != ''">#{operationType},</if>
+            <if test="moduleName != null and moduleName != ''">#{moduleName},</if>
+            <if test="operationContent != null and operationContent != ''">#{operationContent},</if>
+            <if test="requestParams != null">#{requestParams},</if>
+            <if test="ipAddress != null">#{ipAddress},</if>
+            <if test="operationStatus != null and operationStatus != ''">#{operationStatus},</if>
+            <if test="errorMsg != null">#{errorMsg},</if>
+            <if test="operationTime != null">#{operationTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmSysOperationLog" parameterType="com.domain.XmSysOperationLog">
+        update xm_sys_operation_log
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="operationType != null and operationType != ''">operation_type = #{operationType},</if>
+            <if test="moduleName != null and moduleName != ''">module_name = #{moduleName},</if>
+            <if test="operationContent != null and operationContent != ''">operation_content = #{operationContent},</if>
+            <if test="requestParams != null">request_params = #{requestParams},</if>
+            <if test="ipAddress != null">ip_address = #{ipAddress},</if>
+            <if test="operationStatus != null and operationStatus != ''">operation_status = #{operationStatus},</if>
+            <if test="errorMsg != null">error_msg = #{errorMsg},</if>
+            <if test="operationTime != null">operation_time = #{operationTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where log_id = #{logId}
+    </update>
+
+    <delete id="deleteXmSysOperationLogByLogId" parameterType="String">
+        delete from xm_sys_operation_log where log_id = #{logId}
+    </delete>
+
+    <delete id="deleteXmSysOperationLogByLogIds" parameterType="String">
+        delete from xm_sys_operation_log where log_id in 
+        <foreach item="logId" collection="array" open="(" separator="," close=")">
+            #{logId}
+        </foreach>
+    </delete>
+</mapper>

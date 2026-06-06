@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmTaskAllocationMapper">
+
+    <resultMap type="com.domain.XmTaskAllocation" id="XmTaskAllocationResult">
+        <result property="allocationId"          column="allocation_id"           />
+        <result property="planId"                column="plan_id"                 />
+        <result property="allocationArea"        column="allocation_area"         />
+        <result property="plotCode"              column="plot_code"               />
+        <result property="harvestQuantity"       column="harvest_quantity"        />
+        <result property="harvesterCount"        column="harvester_count"         />
+        <result property="porterCount"           column="porter_count"            />
+        <result property="droneOperatorCount"    column="drone_operator_count"    />
+        <result property="driverCount"           column="driver_count"            />
+        <result property="droneCount"            column="drone_count"             />
+        <result property="vehicleCount"          column="vehicle_count"           />
+        <result property="startTime"             column="start_time"              />
+        <result property="endTime"               column="end_time"                />
+        <result property="estimatedCompleteTime" column="estimated_complete_time" />
+        <result property="allocationStatus"      column="allocation_status"       />
+        <result property="remark"                column="remark"                  />
+        <result property="createTime"            column="create_time"             />
+        <result property="updateTime"            column="update_time"             />
+        <result property="harvesterList"         column="harvester_list"          />
+        <result property="porterList"            column="porter_list"             />
+        <result property="droneOperatorList"     column="drone_operator_list"     />
+        <result property="driverList"            column="driver_list"             />
+        <result property="droneCodes"            column="drone_codes"             />
+        <result property="vehicleCodes"          column="vehicle_codes"           />
+        <result property="actualProgress"       column="actual_progress"        />
+        <result property="completionRate"       column="completion_rate"        />
+        <result property="badFruitRate"         column="bad_fruit_rate"         />
+        <result property="equipmentStatus"      column="equipment_status"       />
+    </resultMap>
+
+    <sql id="selectXmTaskAllocationVo">
+        select allocation_id, plan_id, allocation_area, plot_code,
+               harvest_quantity, harvester_count, porter_count, drone_operator_count,
+               driver_count, drone_count, vehicle_count, start_time, end_time,
+               estimated_complete_time, allocation_status, remark,
+               create_time, update_time,
+               harvester_list, porter_list, drone_operator_list, driver_list,
+               drone_codes, vehicle_codes,
+               actual_progress, completion_rate, bad_fruit_rate, equipment_status
+        from xm_task_allocation
+    </sql>
+
+    <select id="selectXmTaskAllocationList" parameterType="com.domain.XmTaskAllocation" resultMap="XmTaskAllocationResult">
+        <include refid="selectXmTaskAllocationVo"/>
+        <where>
+            <if test="planId != null and planId != ''"> and plan_id = #{planId}</if>
+            <if test="allocationArea != null and allocationArea != ''"> and allocation_area = #{allocationArea}</if>
+            <if test="plotCode != null and plotCode != ''"> and plot_code = #{plotCode}</if>
+            <if test="allocationStatus != null and allocationStatus != ''"> and allocation_status = #{allocationStatus}</if>
+        </where>
+    </select>
+
+    <select id="selectXmTaskAllocationByAllocationId" parameterType="String" resultMap="XmTaskAllocationResult">
+        <include refid="selectXmTaskAllocationVo"/>
+        where allocation_id = #{allocationId}
+    </select>
+
+    <select id="selectByPlanId" parameterType="String" resultMap="XmTaskAllocationResult">
+        <include refid="selectXmTaskAllocationVo"/>
+        where plan_id = #{planId}
+    </select>
+
+    <insert id="insertXmTaskAllocation" parameterType="com.domain.XmTaskAllocation">
+        insert into xm_task_allocation
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="allocationId != null">allocation_id,</if>
+            <if test="planId != null and planId != ''">plan_id,</if>
+            <if test="allocationArea != null and allocationArea != ''">allocation_area,</if>
+            <if test="plotCode != null and plotCode != ''">plot_code,</if>
+            <if test="harvestQuantity != null">harvest_quantity,</if>
+            <if test="harvesterCount != null">harvester_count,</if>
+            <if test="porterCount != null">porter_count,</if>
+            <if test="droneOperatorCount != null">drone_operator_count,</if>
+            <if test="driverCount != null">driver_count,</if>
+            <if test="droneCount != null">drone_count,</if>
+            <if test="vehicleCount != null">vehicle_count,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="estimatedCompleteTime != null">estimated_complete_time,</if>
+            <if test="allocationStatus != null and allocationStatus != ''">allocation_status,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="harvesterList != null and harvesterList != ''">harvester_list,</if>
+            <if test="porterList != null and porterList != ''">porter_list,</if>
+            <if test="droneOperatorList != null and droneOperatorList != ''">drone_operator_list,</if>
+            <if test="driverList != null and driverList != ''">driver_list,</if>
+            <if test="droneCodes != null and droneCodes != ''">drone_codes,</if>
+            <if test="vehicleCodes != null and vehicleCodes != ''">vehicle_codes,</if>
+            <if test="actualProgress != null">actual_progress,</if>
+            <if test="completionRate != null">completion_rate,</if>
+            <if test="badFruitRate != null">bad_fruit_rate,</if>
+            <if test="equipmentStatus != null and equipmentStatus != ''">equipment_status,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="allocationId != null">#{allocationId},</if>
+            <if test="planId != null and planId != ''">#{planId},</if>
+            <if test="allocationArea != null and allocationArea != ''">#{allocationArea},</if>
+            <if test="plotCode != null and plotCode != ''">#{plotCode},</if>
+            <if test="harvestQuantity != null">#{harvestQuantity},</if>
+            <if test="harvesterCount != null">#{harvesterCount},</if>
+            <if test="porterCount != null">#{porterCount},</if>
+            <if test="droneOperatorCount != null">#{droneOperatorCount},</if>
+            <if test="driverCount != null">#{driverCount},</if>
+            <if test="droneCount != null">#{droneCount},</if>
+            <if test="vehicleCount != null">#{vehicleCount},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="estimatedCompleteTime != null">#{estimatedCompleteTime},</if>
+            <if test="allocationStatus != null and allocationStatus != ''">#{allocationStatus},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="harvesterList != null and harvesterList != ''">#{harvesterList},</if>
+            <if test="porterList != null and porterList != ''">#{porterList},</if>
+            <if test="droneOperatorList != null and droneOperatorList != ''">#{droneOperatorList},</if>
+            <if test="driverList != null and driverList != ''">#{driverList},</if>
+            <if test="droneCodes != null and droneCodes != ''">#{droneCodes},</if>
+            <if test="vehicleCodes != null and vehicleCodes != ''">#{vehicleCodes},</if>
+            <if test="actualProgress != null">#{actualProgress},</if>
+            <if test="completionRate != null">#{completionRate},</if>
+            <if test="badFruitRate != null">#{badFruitRate},</if>
+            <if test="equipmentStatus != null and equipmentStatus != ''">#{equipmentStatus},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmTaskAllocation" parameterType="com.domain.XmTaskAllocation">
+        update xm_task_allocation
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="planId != null and planId != ''">plan_id = #{planId},</if>
+            <if test="allocationArea != null and allocationArea != ''">allocation_area = #{allocationArea},</if>
+            <if test="plotCode != null and plotCode != ''">plot_code = #{plotCode},</if>
+            <if test="harvestQuantity != null">harvest_quantity = #{harvestQuantity},</if>
+            <if test="harvesterCount != null">harvester_count = #{harvesterCount},</if>
+            <if test="porterCount != null">porter_count = #{porterCount},</if>
+            <if test="droneOperatorCount != null">drone_operator_count = #{droneOperatorCount},</if>
+            <if test="driverCount != null">driver_count = #{driverCount},</if>
+            <if test="droneCount != null">drone_count = #{droneCount},</if>
+            <if test="vehicleCount != null">vehicle_count = #{vehicleCount},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="estimatedCompleteTime != null">estimated_complete_time = #{estimatedCompleteTime},</if>
+            <if test="allocationStatus != null and allocationStatus != ''">allocation_status = #{allocationStatus},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+            <if test="harvesterList != null and harvesterList != ''">harvester_list = #{harvesterList},</if>
+            <if test="porterList != null and porterList != ''">porter_list = #{porterList},</if>
+            <if test="droneOperatorList != null and droneOperatorList != ''">drone_operator_list = #{droneOperatorList},</if>
+            <if test="driverList != null and driverList != ''">driver_list = #{driverList},</if>
+            <if test="droneCodes != null and droneCodes != ''">drone_codes = #{droneCodes},</if>
+            <if test="vehicleCodes != null and vehicleCodes != ''">vehicle_codes = #{vehicleCodes},</if>
+            <if test="actualProgress != null">actual_progress = #{actualProgress},</if>
+            <if test="completionRate != null">completion_rate = #{completionRate},</if>
+            <if test="badFruitRate != null">bad_fruit_rate = #{badFruitRate},</if>
+            <if test="equipmentStatus != null and equipmentStatus != ''">equipment_status = #{equipmentStatus},</if>
+        </trim>
+        where allocation_id = #{allocationId}
+    </update>
+
+    <delete id="deleteXmTaskAllocationByAllocationId" parameterType="String">
+        delete from xm_task_allocation where allocation_id = #{allocationId}
+    </delete>
+
+    <delete id="deleteXmTaskAllocationByAllocationIds" parameterType="String">
+        delete from xm_task_allocation where allocation_id in
+        <foreach item="allocationId" collection="array" open="(" separator="," close=")">
+            #{allocationId}
+        </foreach>
+    </delete>
+</mapper>

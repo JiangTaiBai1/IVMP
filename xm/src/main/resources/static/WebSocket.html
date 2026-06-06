@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>任务通知 WebSocket 测试</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1000px; margin: 20px auto; padding: 20px; background: #f5f5f5; }
+        .container { background: white; border: 1px solid #ddd; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 4px; }
+        .connected { background-color: #d4edda; color: #155724; }
+        .disconnected { background-color: #f8d7da; color: #721c24; }
+        .message { background-color: #e2e3e5; padding: 10px; margin: 5px 0; border-radius: 4px; font-family: monospace; }
+        .notification { background-color: #cce5ff; border: 1px solid #b8daff; padding: 15px; margin: 10px 0; border-radius: 4px; }
+        .test-panel { background: #fff3cd; border: 1px solid #ffc107; padding: 15px; margin: 10px 0; border-radius: 4px; }
+        input, button, select { padding: 8px; margin: 5px 0; }
+        button { cursor: pointer; background-color: #007bff; color: white; border: none; border-radius: 4px; padding: 8px 16px; }
+        button:hover { background-color: #0056b3; }
+        button.secondary { background-color: #6c757d; }
+        button.secondary:hover { background-color: #545b62; }
+        button.success { background-color: #28a745; }
+        button.success:hover { background-color: #218838; }
+        #userId { width: 150px; }
+        #messages { max-height: 400px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; }
+        #logs { max-height: 200px; overflow-y: auto; background: #1e1e1e; color: #0f0; padding: 10px; font-family: monospace; font-size: 12px; }
+        .log-info { color: #0f0; }
+        .log-error { color: #f00; }
+        .log-warn { color: #ff0; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        .highlight { background-color: #ffff00; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.5.1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+</head>
+<body>
+<h1>🍎 水果供应链管理系统 - WebSocket 测试</h1>
+
+<div class="container" style="border-left: 4px solid #28a745;">
+    <h2>🔐 登录认证</h2>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <div>
+            <label>账号：</label><br>
+            <input type="text" id="loginAccount" placeholder="账号" value="admin" style="width: 150px;">
+        </div>
+        <div>
+            <label>密码：</label><br>
+            <input type="password" id="loginPassword" placeholder="密码" value="123456" style="width: 150px;">
+        </div>
+        <div style="align-self: flex-end;">
+            <button onclick="login()">登录</button>
+        </div>
+    </div>
+    <div id="loginStatus" style="margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 4px;">
+        状态: 未登录
+    </div>
+    <div id="tokenDisplay" style="margin-top: 10px; display: none;">
+        <strong>Token:</strong> <span id="tokenValue" style="font-family: monospace; word-break: break-all;"></span>
+    </div>
+</div>
+
+<div class="container">
+    <h2>📡 连接管理</h2>
+    <div>
+        <label>用户ID：</label>
+        <input type="text" id="userId" placeholder="输入用户ID" value="1">
+        <button onclick="connect()">连接</button>
+        <button onclick="disconnect()" class="secondary">断开</button>
+    </div>
+    <div id="status" class="status disconnected">状态: 未连接</div>
+</div>
+
+<div class="container">
+    <h2>🔔 订阅主题管理</h2>
+    <div>
+        <label>订阅主题：</label>
+        <input type="text" id="topic" placeholder="/topic/task/1" value="/topic/task/1" style="width: 300px;">
+        <button onclick="subscribeTopic()" class="success">订阅</button>
+        <button onclick="unsubscribeTopic()" class="secondary">取消订阅</button>
+    </div>
+    <div id="subscriptions"></div>
+</div>
+
+<div class="test-panel">
+    <h2>🧪 触发通知测试</h2>
+    <p><strong>说明：</strong>点击下方按钮模拟分配任务，系统将通过WebSocket推送通知到对应用户</p>
+    <table>
+        <tr>
+            <th>功能</th>
+            <th>说明</th>
+            <th>操作</th>
+        </tr>
+        <tr>
+            <td>分果任务分配</td>
+            <td>模拟分配分果任务给当前用户</td>
+            <td><button onclick="testFruitSortingTask()">测试分配分果任务</button></td>
+        </tr>
+        <tr>
+            <td>采摘任务分配</td>
+            <td>模拟分配采摘任务给当前用户</td>
+            <td><button onclick="testHarvestingTask()">测试分配采摘任务</button></td>
+        </tr>
+        <tr>
+            <td>自定义通知</td>
+            <td>发送自定义消息给当前用户</td>
+            <td><button onclick="testCustomNotification()">发送自定义通知</button></td>
+        </tr>
+        <tr>
+            <td>库存预警</td>
+            <td>模拟库存低于安全库存预警</td>
+            <td><button onclick="testInventoryWarning()">测试库存预警</button></td>
+        </tr>
+        <tr>
+            <td>任务超时提醒</td>
+            <td>模拟任务超过预计完成时间但未逾期</td>
+            <td><button onclick="testTaskTimeoutReminder()">测试超时提醒</button></td>
+        </tr>
+        <tr>
+            <td>任务逾期通知</td>
+            <td>模拟任务逾期超过24小时</td>
+            <td><button onclick="testTaskOverdue()">测试逾期通知</button></td>
+        </tr>
+    </table>
+    <p style="color: #666; font-size: 12px;">
+        <strong>提示：</strong>确保先使用相同的用户ID连接WebSocket，然后点击测试按钮。<br>
+        测试接口: POST /xm/sorting/task/assign
+    </p>
+</div>
+
+<div class="container">
+    <h3>📥 收到的通知：</h3>
+    <button onclick="clearMessages()" class="secondary" style="padding: 5px 10px; font-size: 12px;">清空</button>
+    <div id="messages"></div>
+</div>
+
+<div class="container">
+    <h3>📝 连接日志：</h3>
+    <button onclick="clearLogs()" class="secondary" style="padding: 5px 10px; font-size: 12px;">清空日志</button>
+    <div id="logs"></div>
+</div>
+
+<div class="container">
+    <h2>📖 WebSocket 消息格式说明</h2>
+    <table>
+        <tr>
+            <th>字段</th>
+            <th>类型</th>
+            <th>说明</th>
+        </tr>
+        <tr>
+            <td>taskId</td>
+            <td>String</td>
+            <td>任务ID</td>
+        </tr>
+        <tr>
+            <td>taskType</td>
+            <td>String</td>
+            <td>任务类型: harvesting(采摘), sorting(分果), packing(打包), transport(运输)</td>
+        </tr>
+        <tr>
+            <td>taskName</td>
+            <td>String</td>
+            <td>任务名称</td>
+        </tr>
+        <tr>
+            <td>taskContent</td>
+            <td>String</td>
+            <td>任务内容描述</td>
+        </tr>
+        <tr>
+            <td>assignUserId</td>
+            <td>String</td>
+            <td>被分配用户ID</td>
+        </tr>
+        <tr>
+            <td>assignUserName</td>
+            <td>String</td>
+            <td>被分配用户名称</td>
+        </tr>
+        <tr>
+            <td>assignTime</td>
+            <td>Date</td>
+            <td>分配时间</td>
+        </tr>
+        <tr>
+            <td>message</td>
+            <td>String</td>
+            <td>通知消息内容</td>
+        </tr>
+    </table>
+</div>
+
+<script>
+    let stompClient = null;
+    let connected = false;
+    let currentSubscriptions = [];
+    let currentUserId = '';
+    let authToken = localStorage.getItem('xm_token') || '';
+
+    // ============ 登录功能 ============
+    async function login() {
+        const account = document.getElementById('loginAccount').value;
+        const password = document.getElementById('loginPassword').value;
+
+        if (!account || !password) {
+            alert('请输入账号和密码');
+            return;
+        }
+
+        log('正在登录...', 'info');
+
+        try {
+            const response = await fetch('http://localhost:8080/xm/user/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    account: account,
+                    password: password
+                })
+            });
+
+            const result = await response.json();
+
+            if (result.code === 200 && result.data && result.data.token) {
+                authToken = result.data.token;
+                localStorage.setItem('xm_token', authToken);
+                localStorage.setItem('xm_userId', result.data.userId);
+                localStorage.setItem('xm_userName', result.data.userName);
+
+                document.getElementById('loginStatus').innerHTML =
+                    '<span style="color: green;">✅ 登录成功! 用户: ' + result.data.userName + '</span>';
+                document.getElementById('loginStatus').style.background = '#d4edda';
+
+                document.getElementById('tokenDisplay').style.display = 'block';
+                document.getElementById('tokenValue').textContent = authToken.substring(0, 50) + '...';
+
+                document.getElementById('userId').value = result.data.userId;
+
+                log('登录成功! Token已保存', 'info');
+                alert('登录成功！Token已保存，现在可以测试接口了');
+            } else {
+                log('登录失败: ' + (result.msg || '未知错误'), 'error');
+                alert('登录失败: ' + (result.msg || '请检查账号密码'));
+            }
+        } catch (e) {
+            log('登录请求失败: ' + e.message, 'error');
+            alert('无法连接到服务器，请确保后端已启动');
+        }
+    }
+
+    function getAuthHeaders() {
+        return {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + authToken
+        };
+    }
+
+    // 页面加载时检查Token
+    window.onload = function() {
+        if (authToken) {
+            const savedUserName = localStorage.getItem('xm_userName');
+            const savedUserId = localStorage.getItem('xm_userId');
+            document.getElementById('loginStatus').innerHTML =
+                '<span style="color: green;">✅ 已自动登录! 用户: ' + savedUserName + '</span>';
+            document.getElementById('loginStatus').style.background = '#d4edda';
+            document.getElementById('tokenDisplay').style.display = 'block';
+            document.getElementById('tokenValue').textContent = authToken.substring(0, 50) + '...';
+            document.getElementById('userId').value = savedUserId || '';
+            log('已自动加载Token', 'info');
+        }
+        log('页面已加载，请先登录', 'info');
+    };
+
+    function log(message, type = 'info') {
+        const logs = document.getElementById('logs');
+        const div = document.createElement('div');
+        const time = new Date().toLocaleTimeString();
+        div.className = 'log-' + type;
+        div.textContent = '[' + time + '] ' + message;
+        logs.insertBefore(div, logs.firstChild);
+    }
+
+    function clearLogs() {
+        document.getElementById('logs').innerHTML = '';
+    }
+
+    function setStatus(message, isConnected) {
+        const status = document.getElementById('status');
+        status.textContent = '状态: ' + message;
+        status.className = 'status ' + (isConnected ? 'connected' : 'disconnected');
+        connected = isConnected;
+    }
+
+    function connect() {
+        const userId = document.getElementById('userId').value;
+        if (!userId) {
+            alert('请输入用户ID');
+            return;
+        }
+        currentUserId = userId;
+
+        log('正在连接 WebSocket...');
+        
+        const wsUrl = 'ws://localhost:8080/ws';
+        log('连接地址: ' + wsUrl);
+        
+        try {
+            const ws = new WebSocket(wsUrl);
+            
+            ws.onopen = function() {
+                log('WebSocket连接已建立，等待STOMP握手...', 'info');
+            };
+            
+            ws.onmessage = function(event) {
+                const message = event.data;
+                log('收到: ' + message.substring(0, 150), 'info');
+                
+                if (message.includes('CONNECTED')) {
+                    setStatus('已连接 (用户: ' + userId + ')', true);
+                    connected = true;
+                    log('✅ STOMP连接成功!', 'info');
+                    
+                    const topic = '/topic/task/' + userId;
+                    const subscribeFrame = 'SUBSCRIBE\nid:sub-0\ndestination:' + topic + '\n\n\x00';
+                    ws.send(subscribeFrame);
+                    log('已订阅: ' + topic, 'info');
+                    document.getElementById('topic').value = topic;
+                    updateSubscriptionsList();
+                }
+                else if (message.includes('MESSAGE')) {
+                    try {
+                        const bodyStart = message.indexOf('\n\n');
+                        if (bodyStart > -1) {
+                            const body = message.substring(bodyStart + 2).trim();
+                            const jsonBody = body.replace(/\x00$/, '');
+                            const notification = JSON.parse(jsonBody);
+                            showNotification(notification);
+                            log('收到任务通知: ' + notification.taskName, 'info');
+                        }
+                    } catch (e) {
+                        log('解析消息失败: ' + e.message, 'error');
+                    }
+                }
+            };
+            
+            ws.onerror = function(error) {
+                log('WebSocket错误: ' + JSON.stringify(error), 'error');
+                setStatus('连接失败', false);
+            };
+            
+            ws.onclose = function(event) {
+                log('WebSocket连接关闭 - code: ' + event.code + ', reason: ' + event.reason, 'warn');
+                setStatus('已断开', false);
+                connected = false;
+                
+                // 尝试重新连接
+                if (event.code !== 1000) {
+                    log('连接异常断开，3秒后自动重试...', 'warn');
+                    setTimeout(() => {
+                        if (!connected) connect();
+                    }, 3000);
+                }
+            };
+            
+            // 定时发送CONNECT帧（如果onopen延迟）
+            setTimeout(() => {
+                if (ws.readyState === WebSocket.OPEN) {
+                    log('发送STOMP CONNECT帧...', 'info');
+                    ws.send('CONNECT\naccept-version:1.2\nhost:localhost\n\n\x00');
+                }
+            }, 500);
+            
+            window.stompWs = ws;
+            
+        } catch (e) {
+            log('创建WebSocket失败: ' + e.message, 'error');
+            alert('无法创建WebSocket: ' + e.message);
+        }
+    }
+    
+    function disconnect() {
+        if (window.stompWs) {
+            window.stompWs.send('DISCONNECT\n\n\x00');
+            window.stompWs.close();
+            window.stompWs = null;
+        }
+        setStatus('已断开', false);
+        connected = false;
+        log('已断开连接', 'warn');
+    }
+
+    function disconnect() {
+        if (stompClient) {
+            currentSubscriptions.forEach(sub => sub.unsubscribe());
+            currentSubscriptions = [];
+            stompClient.disconnect();
+            stompClient = null;
+        }
+        setStatus('已断开', false);
+        connected = false;
+        document.getElementById('subscriptions').innerHTML = '';
+        log('已断开连接', 'warn');
+    }
+
+    function subscribeTopic() {
+        const topic = document.getElementById('topic').value;
+        if (!topic) {
+            alert('请输入主题');
+            return;
+        }
+        if (!connected) {
+            alert('请先连接 WebSocket');
+            return;
+        }
+        subscribeToTopic(topic);
+    }
+
+    function subscribeToTopic(topic) {
+        if (currentSubscriptions.some(sub => sub.topic === topic)) {
+            log('已订阅主题: ' + topic, 'warn');
+            return;
+        }
+
+        const subscription = stompClient.subscribe(topic, function(message) {
+            try {
+                const notification = JSON.parse(message.body);
+                showNotification(notification);
+                log('收到消息: ' + notification.taskName, 'info');
+            } catch (e) {
+                showRawMessage(message.body);
+                log('收到原始消息: ' + message.body, 'info');
+            }
+        });
+
+        subscription.topic = topic;
+        currentSubscriptions.push(subscription);
+        log('订阅成功: ' + topic, 'info');
+        updateSubscriptionsList();
+    }
+
+    function unsubscribeTopic() {
+        const topic = document.getElementById('topic').value;
+        const index = currentSubscriptions.findIndex(sub => sub.topic === topic);
+        if (index > -1) {
+            currentSubscriptions[index].unsubscribe();
+            currentSubscriptions.splice(index, 1);
+            log('取消订阅: ' + topic, 'warn');
+            updateSubscriptionsList();
+        }
+    }
+
+    function updateSubscriptionsList() {
+        const container = document.getElementById('subscriptions');
+        if (currentSubscriptions.length === 0) {
+            container.innerHTML = '<p style="color: #666;">暂无订阅</p>';
+            return;
+        }
+        container.innerHTML = currentSubscriptions.map(sub =>
+            '<span style="background: #28a745; color: white; padding: 5px 10px; margin: 5px; display: inline-block; border-radius: 4px;">' +
+            sub.topic + '</span>'
+        ).join('');
+    }
+
+    function showNotification(notification) {
+        const div = document.createElement('div');
+        div.className = 'notification';
+        div.innerHTML = `
+            <strong>🎉 新任务通知!</strong><br>
+            <table>
+                <tr><td><strong>任务ID:</strong></td><td>${notification.taskId || '-'}</td></tr>
+                <tr><td><strong>任务名称:</strong></td><td>${notification.taskName || '-'}</td></tr>
+                <tr><td><strong>任务类型:</strong></td><td>${notification.taskType || '-'}</td></tr>
+                <tr><td><strong>任务内容:</strong></td><td>${notification.taskContent || '-'}</td></tr>
+                <tr><td><strong>分配人:</strong></td><td>${notification.assignUserName || '-'}</td></tr>
+                <tr><td><strong>分配时间:</strong></td><td>${notification.assignTime ? new Date(notification.assignTime).toLocaleString() : '-'}</td></tr>
+                <tr><td colspan="2"><em>${notification.message || ''}</em></td></tr>
+            </table>
+        `;
+
+        const messages = document.getElementById('messages');
+        messages.insertBefore(div, messages.firstChild);
+        playNotificationSound();
+    }
+
+    function showRawMessage(msg) {
+        const div = document.createElement('div');
+        div.className = 'message';
+        div.textContent = msg;
+        document.getElementById('messages').appendChild(div);
+    }
+
+    function clearMessages() {
+        document.getElementById('messages').innerHTML = '';
+    }
+
+    function playNotificationSound() {
+        try {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            oscillator.frequency.value = 800;
+            oscillator.type = 'sine';
+            gainNode.gain.value = 0.3;
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + 0.2);
+        } catch (e) {}
+    }
+
+    // ============ 测试函数 ============
+
+    async function testFruitSortingTask() {
+        if (!authToken) {
+            alert('请先登录获取Token');
+            return;
+        }
+
+        const userId = document.getElementById('userId').value;
+        if (!userId) {
+            alert('请输入用户ID');
+            return;
+        }
+
+        log('正在测试分果任务分配...', 'info');
+
+        try {
+            const response = await fetch('http://localhost:8080/xm/sorting/task/assign', {
+                method: 'PUT',
+                headers: getAuthHeaders(),
+                body: JSON.stringify({
+                    taskId: 'TEST_SORT_' + Date.now(),
+                    assignUserId: userId
+                })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                log('分果任务分配请求已发送: ' + JSON.stringify(result), 'info');
+                alert('测试请求已发送! 请查看通知区域是否收到WebSocket推送');
+            } else {
+                log('请求失败: ' + (result.msg || response.status), 'error');
+                alert('请求失败: ' + (result.msg || '任务ID不存在'));
+            }
+        } catch (e) {
+            log('请求失败: ' + e.message, 'error');
+            alert('无法连接到服务器，请确保后端已启动');
+        }
+    }
+
+    async function testHarvestingTask() {
+        if (!authToken) {
+            alert('请先登录获取Token');
+            return;
+        }
+
+        const userId = document.getElementById('userId').value;
+        if (!userId) {
+            alert('请输入用户ID');
+            return;
+        }
+
+        log('正在测试采摘任务分配...', 'info');
+
+        try {
+            const response = await fetch('http://localhost:8080/xm/task/allocation/allocate', {
+                method: 'POST',
+                headers: getAuthHeaders(),
+                body: JSON.stringify({
+                    allocationId: 'TEST_HARVEST_' + Date.now(),
+                    taskId: 'TASK001',
+                    assignUserId: userId,
+                    workArea: 'A区',
+                    estimatedHours: 8
+                })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                log('采摘任务分配请求已发送: ' + JSON.stringify(result), 'info');
+                alert('测试请求已发送! 请查看通知区域');
+            } else {
+                log('请求失败: ' + (result.msg || response.status), 'error');
+                alert('请求失败: ' + (result.msg || '请检查参数'));
+            }
+        } catch (e) {
+            log('请求失败: ' + e.message, 'error');
+            alert('无法连接到服务器');
+        }
+    }
+
+    function testCustomNotification() {
+        if (!connected) {
+            alert('请先连接 WebSocket');
+            return;
+        }
+
+        const userId = document.getElementById('userId').value;
+
+        const mockNotification = {
+            taskId: 'TEST_' + Date.now(),
+            taskType: 'test',
+            taskName: '测试任务',
+            taskContent: '这是一个测试通知',
+            assignUserId: userId,
+            assignUserName: '系统管理员',
+            assignTime: new Date().toISOString(),
+            message: '🔔 这是一条测试消息，用于验证WebSocket连接是否正常'
+        };
+
+        showNotification(mockNotification);
+        log('已显示模拟通知', 'info');
+    }
+    
+    function testInventoryWarning() {
+        if (!authToken) {
+            alert('请先登录获取Token');
+            return;
+        }
+        
+        log('正在测试库存预警...', 'info');
+        
+        try {
+            // 调用库存预警接口（如果存在的话），或者模拟发送
+            // 这里我们直接模拟推送一条库存预警
+            const mockWarning = {
+                notificationType: 'inventory_warning',
+                inventoryId: 'INV001',
+                fruitName: '红富士苹果',
+                currentQuantity: 50,
+                safeStock: 100,
+                warehouseName: 'A仓库',
+                message: '⚠️ 库存预警: 红富士苹果 当前库存50低于安全库存100',
+                assignTime: new Date().toISOString(),
+                assignUserId: document.getElementById('userId').value
+            };
+            
+            showInventoryWarning(mockWarning);
+            log('已显示模拟库存预警', 'info');
+            alert('库存预警已模拟推送！实际使用时，当库存低于安全库存时会自动推送');
+        } catch (e) {
+            log('测试失败: ' + e.message, 'error');
+        }
+    }
+    
+    function showInventoryWarning(notification) {
+        const div = document.createElement('div');
+        div.style.background = '#fff3cd';
+        div.style.border = '1px solid #ffc107';
+        div.style.padding = '15px';
+        div.style.margin = '10px 0';
+        div.style.borderRadius = '4px';
+        div.innerHTML = `
+            <strong>⚠️ 库存预警!</strong><br>
+            <table style="width: 100%;">
+                <tr><td><strong>水果名称:</strong></td><td>${notification.fruitName || '-'}</td></tr>
+                <tr><td><strong>当前库存:</strong></td><td style="color: red;">${notification.currentQuantity || '-'}</td></tr>
+                <tr><td><strong>安全库存:</strong></td><td>${notification.safeStock || '-'}</td></tr>
+                <tr><td><strong>仓库:</strong></td><td>${notification.warehouseName || '-'}</td></tr>
+                <tr><td colspan="2"><em>${notification.message || ''}</em></td></tr>
+            </table>
+        `;
+        
+        const messages = document.getElementById('messages');
+        messages.insertBefore(div, messages.firstChild);
+        playNotificationSound();
+    }
+    
+    function subscribeInventoryWarning() {
+        if (!connected) {
+            alert('请先连接 WebSocket');
+            return;
+        }
+        
+        const userId = document.getElementById('userId').value;
+        const ws = window.stompWs;
+        
+        if (ws && ws.readyState === WebSocket.OPEN) {
+            // 订阅个人库存预警
+            ws.send('SUBSCRIBE\nid:sub-inventory-' + userId + '\ndestination:/topic/inventory/' + userId + '\n\n\x00');
+            log('已订阅库存预警: /topic/inventory/' + userId, 'info');
+            
+            // 订阅全员库存预警
+            ws.send('SUBSCRIBE\nid:sub-inventory-all\ndestination:/topic/inventory/all\n\n\x00');
+            log('已订阅全员库存预警: /topic/inventory/all', 'info');
+        }
+    }
+    
+    function testTaskTimeoutReminder() {
+        if (!authToken) {
+            alert('请先登录获取Token');
+            return;
+        }
+        
+        log('正在模拟任务超时提醒...', 'info');
+        
+        const mockReminder = {
+            notificationType: 'timeout_reminder',
+            notifyType: 'reminder',
+            taskId: 'TASK001',
+            taskType: 'fruit_sorting',
+            taskName: '红富士苹果分果任务',
+            taskContent: '任务预计完成时间已到，请尽快完成',
+            assignUserId: document.getElementById('userId').value,
+            estimatedCompletionTime: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+            assignTime: new Date().toISOString(),
+            message: '⏰ 任务超时提醒: 您的分果任务已超过预计完成时间2小时，请尽快处理！',
+            directorId: 'director001',
+            directorName: '张厂长'
+        };
+        
+        showTaskTimeoutReminder(mockReminder);
+        log('已显示模拟超时提醒', 'info');
+        alert('任务超时提醒已模拟推送！实际使用时，当任务超过预计完成时间时会自动推送');
+    }
+    
+    function testTaskOverdue() {
+        if (!authToken) {
+            alert('请先登录获取Token');
+            return;
+        }
+        
+        log('正在模拟任务逾期通知...', 'info');
+        
+        const mockOverdue = {
+            notificationType: 'task_overdue',
+            notifyType: 'overdue',
+            taskId: 'TASK002',
+            taskType: 'fruit_sorting',
+            taskName: '香蕉分果任务',
+            taskContent: '任务已逾期超过24小时',
+            assignUserId: document.getElementById('userId').value,
+            estimatedCompletionTime: new Date(Date.now() - 25 * 60 * 60 * 1000).toISOString(),
+            assignTime: new Date(Date.now() - 25 * 60 * 60 * 1000).toISOString(),
+            message: '⚠️ 任务逾期通知: 香蕉分果任务已逾期超过24小时，需要人工介入处理！',
+            directorId: 'director001',
+            directorName: '张厂长'
+        };
+        
+        showTaskOverdue(mockOverdue);
+        log('已显示模拟逾期通知', 'info');
+        alert('任务逾期通知已模拟推送！实际使用时，当任务逾期超过24小时会自动推送并升级给厂长');
+    }
+    
+    function showTaskTimeoutReminder(notification) {
+        const div = document.createElement('div');
+        div.style.background = '#fff3cd';
+        div.style.border = '1px solid #ffc107';
+        div.style.padding = '15px';
+        div.style.margin = '10px 0';
+        div.style.borderRadius = '4px';
+        div.innerHTML = `
+            <strong>⏰ 任务超时提醒!</strong><br>
+            <table style="width: 100%;">
+                <tr><td><strong>任务名称:</strong></td><td>${notification.taskName || '-'}</td></tr>
+                <tr><td><strong>预计完成时间:</strong></td><td>${notification.estimatedCompletionTime || '-'}</td></tr>
+                <tr><td><strong>负责人:</strong></td><td>${notification.assignUserId || '-'}</td></tr>
+                <tr><td colspan="2"><em>${notification.message || ''}</em></td></tr>
+            </table>
+        `;
+        
+        const messages = document.getElementById('messages');
+        messages.insertBefore(div, messages.firstChild);
+        playNotificationSound();
+    }
+    
+    function showTaskOverdue(notification) {
+        const div = document.createElement('div');
+        div.style.background = '#f8d7da';
+        div.style.border = '1px solid #f5c6cb';
+        div.style.padding = '15px';
+        div.style.margin = '10px 0';
+        div.style.borderRadius = '4px';
+        div.innerHTML = `
+            <strong>⚠️ 任务逾期通知 (强制闭环)!</strong><br>
+            <table style="width: 100%;">
+                <tr><td><strong>任务名称:</strong></td><td style="color: red;">${notification.taskName || '-'}</td></tr>
+                <tr><td><strong>预计完成时间:</strong></td><td>${notification.estimatedCompletionTime || '-'}</td></tr>
+                <tr><td><strong>负责人:</strong></td><td>${notification.assignUserId || '-'}</td></tr>
+                <tr><td><strong>抄送厂长:</strong></td><td>${notification.directorName || '-'} (${notification.directorId || '-'})</td></tr>
+                <tr><td colspan="2"><em>${notification.message || ''}</em></td></tr>
+            </table>
+        `;
+        
+        const messages = document.getElementById('messages');
+        messages.insertBefore(div, messages.firstChild);
+        playNotificationSound();
+    }
+</script>
+</body>
+</html>

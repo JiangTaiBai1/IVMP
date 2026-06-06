@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmBoxHandoverScanMapper">
+
+    <resultMap type="com.domain.XmBoxHandoverScan" id="XmBoxHandoverScanResult">
+        <result property="scanId" column="scan_id"/>
+        <result property="boxId" column="box_id"/>
+        <result property="boxCode" column="box_code"/>
+        <result property="taskId" column="task_id"/>
+        <result property="transportTaskId" column="transport_task_id"/>
+        <result property="scanType" column="scan_type"/>
+        <result property="fromUserId" column="from_user_id"/>
+        <result property="toUserId" column="to_user_id"/>
+        <result property="scanUserId" column="scan_user_id"/>
+        <result property="scanTime" column="scan_time"/>
+        <result property="location" column="location"/>
+        <result property="version" column="version"/>
+        <result property="remark" column="remark"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectXmBoxHandoverScanVo">
+        select scan_id, box_id, box_code, task_id, transport_task_id, scan_type,
+               from_user_id, to_user_id, scan_user_id, scan_time, location, version,
+               remark, create_time, update_time
+        from xm_box_handover_scan
+    </sql>
+
+    <select id="selectXmBoxHandoverScanByScanId" parameterType="String" resultMap="XmBoxHandoverScanResult">
+        <include refid="selectXmBoxHandoverScanVo"/>
+        where scan_id = #{scanId}
+    </select>
+
+    <select id="selectXmBoxHandoverScanList" parameterType="com.domain.XmBoxHandoverScan" resultMap="XmBoxHandoverScanResult">
+        <include refid="selectXmBoxHandoverScanVo"/>
+        <where>
+            <if test="scanId != null and scanId != ''"> and scan_id = #{scanId}</if>
+            <if test="boxId != null and boxId != ''"> and box_id = #{boxId}</if>
+            <if test="boxCode != null and boxCode != ''"> and box_code = #{boxCode}</if>
+            <if test="taskId != null and taskId != ''"> and task_id = #{taskId}</if>
+            <if test="transportTaskId != null and transportTaskId != ''"> and transport_task_id = #{transportTaskId}</if>
+            <if test="scanType != null and scanType != ''"> and scan_type = #{scanType}</if>
+            <if test="fromUserId != null and fromUserId != ''"> and from_user_id = #{fromUserId}</if>
+            <if test="toUserId != null and toUserId != ''"> and to_user_id = #{toUserId}</if>
+            <if test="scanUserId != null and scanUserId != ''"> and scan_user_id = #{scanUserId}</if>
+        </where>
+        order by scan_time desc, create_time desc
+    </select>
+
+    <insert id="insertXmBoxHandoverScan" parameterType="com.domain.XmBoxHandoverScan">
+        insert into xm_box_handover_scan
+        (scan_id, box_id, box_code, task_id, transport_task_id, scan_type,
+         from_user_id, to_user_id, scan_user_id, scan_time, location, version,
+         remark, create_time, update_time)
+        values
+        (#{scanId}, #{boxId}, #{boxCode}, #{taskId}, #{transportTaskId}, #{scanType},
+         #{fromUserId}, #{toUserId}, #{scanUserId}, #{scanTime}, #{location}, 0,
+         #{remark}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="updateXmBoxHandoverScan" parameterType="com.domain.XmBoxHandoverScan">
+        update xm_box_handover_scan
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="boxId != null">box_id = #{boxId},</if>
+            <if test="boxCode != null">box_code = #{boxCode},</if>
+            <if test="taskId != null">task_id = #{taskId},</if>
+            <if test="transportTaskId != null">transport_task_id = #{transportTaskId},</if>
+            <if test="scanType != null">scan_type = #{scanType},</if>
+            <if test="fromUserId != null">from_user_id = #{fromUserId},</if>
+            <if test="toUserId != null">to_user_id = #{toUserId},</if>
+            <if test="scanUserId != null">scan_user_id = #{scanUserId},</if>
+            <if test="scanTime != null">scan_time = #{scanTime},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            version = version + 1,
+        </trim>
+        where scan_id = #{scanId}
+        and version = #{version}
+    </update>
+
+    <delete id="deleteXmBoxHandoverScanByScanId" parameterType="String">
+        delete from xm_box_handover_scan where scan_id = #{scanId}
+    </delete>
+
+    <delete id="deleteXmBoxHandoverScanByScanIds" parameterType="String">
+        delete from xm_box_handover_scan where scan_id in
+        <foreach item="scanId" collection="array" open="(" separator="," close=")">
+            #{scanId}
+        </foreach>
+    </delete>
+
+</mapper>

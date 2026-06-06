@@ -1,0 +1,25 @@
+{
+  "name": "prediction-frontend",
+  "version": "1.0.0",
+  "description": "Harvest prediction frontend",
+  "private": true,
+  "scripts": {
+    "dev": "max dev --port 8001",
+    "build": "max build",
+    "start": "max start --port 8001",
+    "test": "max test"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.2.2",
+    "@umijs/max": "^4.1.0",
+    "antd": "^5.12.0",
+    "axios": "^1.6.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "typescript": "^5.0.0"
+  }
+}

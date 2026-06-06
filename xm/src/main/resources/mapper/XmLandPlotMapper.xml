@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmLandPlotMapper">
+
+    <resultMap type="com.domain.XmLandPlot" id="XmLandPlotResult">
+        <result property="plotId"              column="plot_id"               />
+        <result property="plotName"            column="plot_name"             />
+        <result property="plotArea"            column="plot_area"             />
+        <result property="location"            column="location"              />
+        <result property="remark"              column="remark"                />
+        <result property="createTime"          column="create_time"           />
+        <result property="updateTime"          column="update_time"           />
+    </resultMap>
+
+    <sql id="selectXmLandPlotVo">
+        select plot_id, plot_name, plot_area, location, remark, create_time, update_time
+        from xm_land_plot
+    </sql>
+
+    <select id="selectXmLandPlotList" parameterType="com.domain.XmLandPlot" resultMap="XmLandPlotResult">
+        <include refid="selectXmLandPlotVo"/>
+        <where>
+            <if test="plotName != null and plotName != ''"> and plot_name like concat('%', #{plotName}, '%')</if>
+            <if test="location != null and location != ''"> and location like concat('%', #{location}, '%')</if>
+            <if test="keyword != null and keyword != ''">
+                and (plot_name like concat('%', #{keyword}, '%')
+                    or location like concat('%', #{keyword}, '%'))
+            </if>
+        </where>
+    </select>
+
+    <select id="selectXmLandPlotByPlotId" parameterType="String" resultMap="XmLandPlotResult">
+        <include refid="selectXmLandPlotVo"/>
+        where plot_id = #{plotId}
+    </select>
+
+    <insert id="insertXmLandPlot" parameterType="com.domain.XmLandPlot">
+        insert into xm_land_plot
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="plotId != null">plot_id,</if>
+            <if test="plotName != null and plotName != ''">plot_name,</if>
+            <if test="plotArea != null">plot_area,</if>
+            <if test="location != null">location,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="plotId != null">#{plotId},</if>
+            <if test="plotName != null and plotName != ''">#{plotName},</if>
+            <if test="plotArea != null">#{plotArea},</if>
+            <if test="location != null">#{location},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmLandPlot" parameterType="com.domain.XmLandPlot">
+        update xm_land_plot
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="plotName != null and plotName != ''">plot_name = #{plotName},</if>
+            <if test="plotArea != null">plot_area = #{plotArea},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where plot_id = #{plotId}
+    </update>
+
+    <delete id="deleteXmLandPlotByPlotId" parameterType="String">
+        delete from xm_land_plot where plot_id = #{plotId}
+    </delete>
+
+    <delete id="deleteXmLandPlotByPlotIds" parameterType="String">
+        delete from xm_land_plot where plot_id in
+        <foreach item="plotId" collection="array" open="(" separator="," close=")">
+            #{plotId}
+        </foreach>
+    </delete>
+
+</mapper>

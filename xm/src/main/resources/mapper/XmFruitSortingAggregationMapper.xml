@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmFruitSortingAggregationMapper">
+
+    <select id="selectSortingTaskDetailByTaskId" parameterType="String" resultType="com.domain.vo.XmFruitSortingTaskDetailVo">
+        select st.task_id as taskId,
+               t.task_name as taskName,
+               t.task_status as taskStatus,
+               st.fruit_type as fruitType,
+               st.batch_no as batchNo,
+               st.sort_status as sortStatus,
+               st.assign_user_id as assignUserId,
+               u.user_name as assignUserName,
+               st.start_time as startTime,
+               st.end_time as endTime
+        from xm_fruit_sorting_task st
+        left join xm_task t on t.task_id = st.task_id
+        left join xm_sys_user u on u.user_id = st.assign_user_id
+        where st.task_id = #{taskId}
+    </select>
+
+    <select id="selectSortingResultDetailByTaskId" parameterType="String" resultType="com.domain.vo.XmFruitSortingResultDetailVo">
+        select r.result_id as resultId,
+               r.task_id as taskId,
+               r.grade_id as gradeId,
+               g.grade_name as gradeName,
+               r.quantity as quantity,
+               r.weight as weight,
+               r.bad_weight as badWeight,
+               r.record_user_id as recordUserId,
+               u.user_name as recordUserName,
+               r.record_time as recordTime,
+               r.remark as remark
+        from xm_fruit_sorting_result r
+        left join xm_fruit_grade_config g on g.grade_id = r.grade_id
+        left join xm_sys_user u on u.user_id = r.record_user_id
+        where r.task_id = #{taskId}
+        order by r.record_time desc
+    </select>
+
+    <select id="selectSortingGradeSummaryByTaskId" parameterType="String" resultType="com.domain.vo.XmFruitSortingGradeSummaryVo">
+        select r.grade_id as gradeId,
+               g.grade_name as gradeName,
+               sum(ifnull(r.quantity, 0)) as quantity,
+               sum(ifnull(r.weight, 0)) as weight,
+               sum(ifnull(r.bad_weight, 0)) as badWeight,
+               case when sum(ifnull(r.weight, 0)) > 0
+                    then round(sum(ifnull(r.bad_weight, 0)) / sum(ifnull(r.weight, 0)), 4)
+                    else 0 end as badRate
+        from xm_fruit_sorting_result r
+        left join xm_fruit_grade_config g on g.grade_id = r.grade_id
+        where r.task_id = #{taskId}
+        group by r.grade_id, g.grade_name
+        order by ifnull(g.sort_order, 9999) asc
+    </select>
+
+    <select id="selectQualityReviewDetailByTaskId" parameterType="String" resultType="com.domain.vo.XmFruitQualityReviewDetailVo">
+        select q.review_id as reviewId,
+               q.task_id as taskId,
+               q.grade_id as gradeId,
+               g.grade_name as gradeName,
+               q.reviewer_user_id as reviewerUserId,
+               u.user_name as reviewerUserName,
+               q.review_result as reviewResult,
+               q.review_time as reviewTime,
+               q.issue_desc as issueDesc,
+               q.remark as remark
+        from xm_fruit_quality_review q
+        left join xm_fruit_grade_config g on g.grade_id = q.grade_id
+        left join xm_sys_user u on u.user_id = q.reviewer_user_id
+        where q.task_id = #{taskId}
+        order by q.review_time desc
+    </select>
+
+</mapper>

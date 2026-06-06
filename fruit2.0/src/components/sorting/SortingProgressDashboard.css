@@ -1,0 +1,157 @@
+.sorting-progress-dashboard {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.progress-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.progress-ring {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.progress-ring-svg {
+  transform: rotate(-90deg);
+  transition: all 0.3s ease;
+}
+
+.progress-ring-circle {
+  transition: stroke-dashoffset 1s ease;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(24, 144, 255, 0.3));
+}
+
+.progress-text {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-subtext {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #666;
+}
+
+.main-chart {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.grade-chart {
+  transition: all 0.3s ease;
+}
+
+.grade-chart:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .main-chart {
+    margin-bottom: 20px;
+  }
+  
+  .progress-ring-svg {
+    width: 160px;
+    height: 160px;
+  }
+  
+  .progress-ring-circle {
+    r: 60;
+    stroke-width: 10;
+  }
+  
+  .progress-text {
+    font-size: 14px;
+  }
+  
+  .progress-text > span {
+    font-size: 24px !important;
+  }
+}
+
+/* 动画效果 */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.progress-ring:hover {
+  animation: pulse 2s infinite;
+}
+
+/* 渐变背景效果 */
+.sorting-progress-dashboard {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e7eb 100%);
+}
+
+/* 统计信息卡片效果 */
+.sorting-progress-dashboard .ant-col {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  padding: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.sorting-progress-dashboard .ant-col:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* 加载动画 */
+.sorting-progress-dashboard.loading {
+  position: relative;
+}
+
+.sorting-progress-dashboard.loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+}
+
+.sorting-progress-dashboard.loading::before {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #1890ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  z-index: 10;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

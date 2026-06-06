@@ -1,0 +1,106 @@
+.fruit-tabs {
+  width: 100%;
+}
+
+.fruit-tabs-nav {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.fruit-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 8px 16px;
+}
+
+.fruit-tab:hover {
+  transform: translateY(-2px);
+}
+
+.tab-fruit {
+  position: relative;
+  margin-bottom: 4px;
+}
+
+.fruit-body {
+  width: 32px;
+  height: 32px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s ease;
+  font-size: 16px;
+}
+
+.fruit-body.unripe {
+  background: linear-gradient(135deg, #a8e6cf 0%, #7fcdcd 100%);
+  transform: scale(0.9);
+}
+
+.fruit-body.ripe {
+  background: linear-gradient(135deg, #ffd93d 0%, #ff6b6b 100%);
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+  animation: fruit-ripen 0.5s ease;
+}
+
+@keyframes fruit-ripen {
+  0% {
+    background: linear-gradient(135deg, #a8e6cf 0%, #7fcdcd 100%);
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    background: linear-gradient(135deg, #ffd93d 0%, #ff6b6b 100%);
+    transform: scale(1.1);
+  }
+}
+
+.fruit-stem {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 6px;
+  background: #8b4513;
+  border-radius: 2px;
+}
+
+.tab-label {
+  font-size: 12px;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.fruit-tab.active .tab-label {
+  color: #ff6b6b;
+  font-weight: 500;
+}
+
+.fruit-tabs-content {
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  animation: content-fade 0.3s ease;
+}
+
+@keyframes content-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

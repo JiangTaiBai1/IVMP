@@ -1,0 +1,2107 @@
+{
+  "cwd": "E:\\SCIW\\prediction-frontend",
+  "pkg": {
+    "name": "prediction-frontend",
+    "version": "1.0.0",
+    "description": "Harvest prediction frontend",
+    "private": true,
+    "scripts": {
+      "dev": "umi dev --port 8001",
+      "build": "umi build",
+      "start": "umi start --port 8001",
+      "test": "umi test"
+    },
+    "dependencies": {
+      "@umijs/max": "^4.1.0",
+      "react": "^18.2.0",
+      "react-dom": "^18.2.0",
+      "antd": "^5.12.0",
+      "axios": "^1.6.0"
+    },
+    "devDependencies": {
+      "@types/react": "^18.2.0",
+      "@types/react-dom": "^18.2.0",
+      "typescript": "^5.0.0"
+    }
+  },
+  "pkgPath": "E:\\SCIW\\prediction-frontend\\package.json",
+  "plugins": {
+    "./node_modules/@umijs/core/dist/service/servicePlugin": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "preset",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/core/dist/service/servicePlugin.js",
+      "id": "./node_modules/@umijs/core/dist/service/servicePlugin",
+      "key": "servicePlugin",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "preset",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/index.js",
+      "id": "@umijs/preset-umi",
+      "key": "umi",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 5
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/registerMethods": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/registerMethods.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/registerMethods",
+      "key": "registerMethods",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onStart": [
+            0
+          ]
+        },
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/did-you-know": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/did-you-know/dist/plugin.js",
+      "id": "@umijs/did-you-know",
+      "key": "umijsDidYouKnow",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onStart": [
+            2
+          ]
+        },
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/404/404": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/404/404.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/404/404",
+      "key": "404",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyRoutes": [
+            0
+          ]
+        },
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/aiDev/aiDev": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/aiDev/aiDev.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/aiDev/aiDev",
+      "key": "aiDev",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/appData/appData": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/appData/appData.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/appData/appData",
+      "key": "appData",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyAppData": [
+            13
+          ]
+        },
+        "register": 21
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/appData/umiInfo": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/appData/umiInfo.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/appData/umiInfo",
+      "key": "umiInfo",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/check/check": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/check/check.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/check/check",
+      "key": "check",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onCheckConfig": [
+            0
+          ],
+          "onCheck": [
+            0
+          ]
+        },
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/check/babel722": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/check/babel722.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/check/babel722",
+      "key": "babel722",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onCheck": [
+            0
+          ]
+        },
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/codeSplitting/codeSplitting": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/codeSplitting/codeSplitting.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/codeSplitting/codeSplitting",
+      "key": "codeSplitting",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/configPlugins/configPlugins": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/configPlugins/configPlugins.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/configPlugins/configPlugins",
+      "key": "configPlugins",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyConfig": [
+            0
+          ]
+        },
+        "register": 6
+      },
+      "enableBy": "register"
+    },
+    "virtual: config-title": {
+      "id": "virtual: config-title",
+      "key": "title",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-styles": {
+      "id": "virtual: config-styles",
+      "key": "styles",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-scripts": {
+      "id": "virtual: config-scripts",
+      "key": "scripts",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-routes": {
+      "id": "virtual: config-routes",
+      "key": "routes",
+      "config": {
+        "onChange": "regenerateTmpFiles"
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-routeLoader": {
+      "id": "virtual: config-routeLoader",
+      "key": "routeLoader",
+      "config": {
+        "default": {
+          "moduleType": "esm"
+        }
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-reactRouter5Compat": {
+      "id": "virtual: config-reactRouter5Compat",
+      "key": "reactRouter5Compat",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-presets": {
+      "id": "virtual: config-presets",
+      "key": "presets",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-plugins": {
+      "id": "virtual: config-plugins",
+      "key": "plugins",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-npmClient": {
+      "id": "virtual: config-npmClient",
+      "key": "npmClient",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-mountElementId": {
+      "id": "virtual: config-mountElementId",
+      "key": "mountElementId",
+      "config": {
+        "default": "root"
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-metas": {
+      "id": "virtual: config-metas",
+      "key": "metas",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-links": {
+      "id": "virtual: config-links",
+      "key": "links",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-historyWithQuery": {
+      "id": "virtual: config-historyWithQuery",
+      "key": "historyWithQuery",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-history": {
+      "id": "virtual: config-history",
+      "key": "history",
+      "config": {
+        "default": {
+          "type": "browser"
+        }
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-headScripts": {
+      "id": "virtual: config-headScripts",
+      "key": "headScripts",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-esbuildMinifyIIFE": {
+      "id": "virtual: config-esbuildMinifyIIFE",
+      "key": "esbuildMinifyIIFE",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-conventionRoutes": {
+      "id": "virtual: config-conventionRoutes",
+      "key": "conventionRoutes",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-conventionLayout": {
+      "id": "virtual: config-conventionLayout",
+      "key": "conventionLayout",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-base": {
+      "id": "virtual: config-base",
+      "key": "base",
+      "config": {
+        "default": "/"
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-analyze": {
+      "id": "virtual: config-analyze",
+      "key": "analyze",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-writeToDisk": {
+      "id": "virtual: config-writeToDisk",
+      "key": "writeToDisk",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-transformRuntime": {
+      "id": "virtual: config-transformRuntime",
+      "key": "transformRuntime",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-theme": {
+      "id": "virtual: config-theme",
+      "key": "theme",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-targets": {
+      "id": "virtual: config-targets",
+      "key": "targets",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-svgr": {
+      "id": "virtual: config-svgr",
+      "key": "svgr",
+      "config": {
+        "default": {}
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-svgo": {
+      "id": "virtual: config-svgo",
+      "key": "svgo",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-stylusLoader": {
+      "id": "virtual: config-stylusLoader",
+      "key": "stylusLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-styleLoader": {
+      "id": "virtual: config-styleLoader",
+      "key": "styleLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-srcTranspilerOptions": {
+      "id": "virtual: config-srcTranspilerOptions",
+      "key": "srcTranspilerOptions",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-srcTranspiler": {
+      "id": "virtual: config-srcTranspiler",
+      "key": "srcTranspiler",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-sassLoader": {
+      "id": "virtual: config-sassLoader",
+      "key": "sassLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-runtimePublicPath": {
+      "id": "virtual: config-runtimePublicPath",
+      "key": "runtimePublicPath",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-purgeCSS": {
+      "id": "virtual: config-purgeCSS",
+      "key": "purgeCSS",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-publicPath": {
+      "id": "virtual: config-publicPath",
+      "key": "publicPath",
+      "config": {
+        "default": "/"
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-proxy": {
+      "id": "virtual: config-proxy",
+      "key": "proxy",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-postcssLoader": {
+      "id": "virtual: config-postcssLoader",
+      "key": "postcssLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-outputPath": {
+      "id": "virtual: config-outputPath",
+      "key": "outputPath",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-normalCSSLoaderModules": {
+      "id": "virtual: config-normalCSSLoaderModules",
+      "key": "normalCSSLoaderModules",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-mfsu": {
+      "id": "virtual: config-mfsu",
+      "key": "mfsu",
+      "config": {
+        "default": {
+          "strategy": "eager"
+        }
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-mdx": {
+      "id": "virtual: config-mdx",
+      "key": "mdx",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-manifest": {
+      "id": "virtual: config-manifest",
+      "key": "manifest",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-lessLoader": {
+      "id": "virtual: config-lessLoader",
+      "key": "lessLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-jsMinifierOptions": {
+      "id": "virtual: config-jsMinifierOptions",
+      "key": "jsMinifierOptions",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-jsMinifier": {
+      "id": "virtual: config-jsMinifier",
+      "key": "jsMinifier",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-inlineLimit": {
+      "id": "virtual: config-inlineLimit",
+      "key": "inlineLimit",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-ignoreMomentLocale": {
+      "id": "virtual: config-ignoreMomentLocale",
+      "key": "ignoreMomentLocale",
+      "config": {
+        "default": true
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-https": {
+      "id": "virtual: config-https",
+      "key": "https",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-hash": {
+      "id": "virtual: config-hash",
+      "key": "hash",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-forkTSChecker": {
+      "id": "virtual: config-forkTSChecker",
+      "key": "forkTSChecker",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-fastRefresh": {
+      "id": "virtual: config-fastRefresh",
+      "key": "fastRefresh",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-extraPostCSSPlugins": {
+      "id": "virtual: config-extraPostCSSPlugins",
+      "key": "extraPostCSSPlugins",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-extraBabelPresets": {
+      "id": "virtual: config-extraBabelPresets",
+      "key": "extraBabelPresets",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-extraBabelPlugins": {
+      "id": "virtual: config-extraBabelPlugins",
+      "key": "extraBabelPlugins",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-extraBabelIncludes": {
+      "id": "virtual: config-extraBabelIncludes",
+      "key": "extraBabelIncludes",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-externals": {
+      "id": "virtual: config-externals",
+      "key": "externals",
+      "config": {
+        "default": {}
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-esm": {
+      "id": "virtual: config-esm",
+      "key": "esm",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-devtool": {
+      "id": "virtual: config-devtool",
+      "key": "devtool",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-depTranspiler": {
+      "id": "virtual: config-depTranspiler",
+      "key": "depTranspiler",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-define": {
+      "id": "virtual: config-define",
+      "key": "define",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-deadCode": {
+      "id": "virtual: config-deadCode",
+      "key": "deadCode",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssPublicPath": {
+      "id": "virtual: config-cssPublicPath",
+      "key": "cssPublicPath",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssMinifierOptions": {
+      "id": "virtual: config-cssMinifierOptions",
+      "key": "cssMinifierOptions",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssMinifier": {
+      "id": "virtual: config-cssMinifier",
+      "key": "cssMinifier",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssLoaderModules": {
+      "id": "virtual: config-cssLoaderModules",
+      "key": "cssLoaderModules",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssLoader": {
+      "id": "virtual: config-cssLoader",
+      "key": "cssLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-copy": {
+      "id": "virtual: config-copy",
+      "key": "copy",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-checkDepCssModules": {
+      "id": "virtual: config-checkDepCssModules",
+      "key": "checkDepCssModules",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-chainWebpack": {
+      "id": "virtual: config-chainWebpack",
+      "key": "chainWebpack",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cacheDirectoryPath": {
+      "id": "virtual: config-cacheDirectoryPath",
+      "key": "cacheDirectoryPath",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-babelLoaderCustomize": {
+      "id": "virtual: config-babelLoaderCustomize",
+      "key": "babelLoaderCustomize",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-autoprefixer": {
+      "id": "virtual: config-autoprefixer",
+      "key": "autoprefixer",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-autoCSSModules": {
+      "id": "virtual: config-autoCSSModules",
+      "key": "autoCSSModules",
+      "config": {
+        "default": true
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-alias": {
+      "id": "virtual: config-alias",
+      "key": "alias",
+      "config": {
+        "default": {
+          "umi": "@@/exports",
+          "react": "E:\\SCIW\\prediction-frontend\\node_modules\\react",
+          "react-dom": "E:\\SCIW\\prediction-frontend\\node_modules\\react-dom",
+          "react-router": "E:\\SCIW\\prediction-frontend\\node_modules\\react-router",
+          "react-router-dom": "E:\\SCIW\\prediction-frontend\\node_modules\\react-router-dom"
+        }
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/crossorigin/crossorigin": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/crossorigin/crossorigin.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/crossorigin/crossorigin",
+      "key": "crossorigin",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/depsOnDemand/depsOnDemand": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/depsOnDemand/depsOnDemand.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/depsOnDemand/depsOnDemand",
+      "key": "depsOnDemand",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onStart": [
+            0
+          ]
+        },
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/devTool/devTool": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/devTool/devTool.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/devTool/devTool",
+      "key": "devTool",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/esbuildHelperChecker/esbuildHelperChecker": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/esbuildHelperChecker/esbuildHelperChecker.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/esbuildHelperChecker/esbuildHelperChecker",
+      "key": "esbuildHelperChecker",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 83
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/esmi/esmi": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/esmi/esmi.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/esmi/esmi",
+      "key": "esmi",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 39
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/exportStatic/exportStatic": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/exportStatic/exportStatic.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/exportStatic/exportStatic",
+      "key": "exportStatic",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 12
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/favicons/favicons": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/favicons/favicons.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/favicons/favicons",
+      "key": "favicons",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyAppData": [
+            0
+          ]
+        },
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/helmet/helmet": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/helmet/helmet.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/helmet/helmet",
+      "key": "helmet",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/icons/icons": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/icons/icons.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/icons/icons",
+      "key": "icons",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/mock/mock": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/mock/mock.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/mock/mock",
+      "key": "mock",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 36
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/mpa/mpa": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/mpa/mpa.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/mpa/mpa",
+      "key": "mpa",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/okam/okam": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/okam/okam.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/okam/okam",
+      "key": "okam",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/overrides/overrides": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/overrides/overrides.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/overrides/overrides",
+      "key": "overrides",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/phantomDependency/phantomDependency": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/phantomDependency/phantomDependency.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/phantomDependency/phantomDependency",
+      "key": "phantomDependency",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/polyfill/polyfill": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/polyfill/polyfill.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/polyfill/polyfill",
+      "key": "polyfill",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyConfig": [
+            1
+          ]
+        },
+        "register": 2
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/polyfill/publicPathPolyfill": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/polyfill/publicPathPolyfill.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/polyfill/publicPathPolyfill",
+      "key": "publicPathPolyfill",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/prepare/prepare": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/prepare/prepare.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/prepare/prepare",
+      "key": "prepare",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/routePrefetch/routePrefetch": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/routePrefetch/routePrefetch.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/routePrefetch/routePrefetch",
+      "key": "routePrefetch",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/stagewise/stagewise": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/stagewise/stagewise.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/stagewise/stagewise",
+      "key": "stagewise",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/terminal/terminal": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/terminal/terminal.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/terminal/terminal",
+      "key": "terminal",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/tmpFiles/tmpFiles": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/tmpFiles/tmpFiles.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/tmpFiles/tmpFiles",
+      "key": "tmpFiles",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 4
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/clientLoader/clientLoader": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/clientLoader/clientLoader.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/clientLoader/clientLoader",
+      "key": "clientLoader",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/routeProps/routeProps": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/routeProps/routeProps.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/routeProps/routeProps",
+      "key": "routeProps",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/ssr/ssr": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/ssr/ssr.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/ssr/ssr",
+      "key": "ssr",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 4
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/tmpFiles/configTypes": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/tmpFiles/configTypes.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/tmpFiles/configTypes",
+      "key": "configTypes",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/transform/transform": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/transform/transform.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/transform/transform",
+      "key": "transform",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 3
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/lowImport/lowImport": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/lowImport/lowImport.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/lowImport/lowImport",
+      "key": "lowImport",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 3
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/vite/vite": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/vite/vite.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/vite/vite",
+      "key": "vite",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/apiRoute/apiRoute": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/apiRoute/apiRoute.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/apiRoute/apiRoute",
+      "key": "apiRoute",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 9
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/monorepo/redirect": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/monorepo/redirect.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/monorepo/redirect",
+      "key": "monorepoRedirect",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 22
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/test/test": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/test/test.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/test/test",
+      "key": "test",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/clickToComponent/clickToComponent": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/clickToComponent/clickToComponent.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/clickToComponent/clickToComponent",
+      "key": "clickToComponent",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/legacy/legacy": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/legacy/legacy.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/legacy/legacy",
+      "key": "legacy",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/classPropertiesLoose/classPropertiesLoose": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/classPropertiesLoose/classPropertiesLoose.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/classPropertiesLoose/classPropertiesLoose",
+      "key": "classPropertiesLoose",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/webpack/webpack": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/webpack/webpack.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/webpack/webpack",
+      "key": "preset-umi:webpack",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/swc/swc": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/swc/swc.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/swc/swc",
+      "key": "swc",
+      "config": {},
+      "time": {
+        "hooks": {
+          "addOnDemandDeps": [
+            0
+          ]
+        },
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/ui/ui": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/ui/ui.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/ui/ui",
+      "key": "ui",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 5
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/mako/mako": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/mako/mako.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/mako/mako",
+      "key": "mako",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/utoopack/utoopack": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/utoopack/utoopack.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/utoopack/utoopack",
+      "key": "utoopack",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/hmrGuardian/hmrGuardian": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/hmrGuardian/hmrGuardian.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/hmrGuardian/hmrGuardian",
+      "key": "hmrGuardian",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/routePreloadOnLoad/routePreloadOnLoad": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/routePreloadOnLoad/routePreloadOnLoad.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/routePreloadOnLoad/routePreloadOnLoad",
+      "key": "routePreloadOnLoad",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 34
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/forget/forget": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/forget/forget.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/forget/forget",
+      "key": "forget",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/bundler/bundler": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/features/bundler/bundler.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/bundler/bundler",
+      "key": "preset-umi:bundler",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/build": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/build.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/build",
+      "key": "build",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 3
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/config/config": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/config/config.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/config/config",
+      "key": "config",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 37
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/dev/dev": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/dev/dev.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/dev/dev",
+      "key": "dev",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 24
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/help": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/help.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/help",
+      "key": "help",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/lint": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/lint.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/lint",
+      "key": "lint",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/setup": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/setup.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/setup",
+      "key": "setup",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/deadcode": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/deadcode.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/deadcode",
+      "key": "deadcode",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/version": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/version.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/version",
+      "key": "version",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/page": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/generators/page.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/page",
+      "key": "generator:page",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/prettier": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/generators/prettier.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/prettier",
+      "key": "generator:prettier",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/tsconfig": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/generators/tsconfig.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/tsconfig",
+      "key": "generator:tsconfig",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/jest": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/generators/jest.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/jest",
+      "key": "generator:jest",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/tailwindcss": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/generators/tailwindcss.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/tailwindcss",
+      "key": "generator:tailwindcss",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/dva": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/generators/dva.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/dva",
+      "key": "generator:dva",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/component": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/generators/component.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/component",
+      "key": "generator:component",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/mock": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/generators/mock.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/mock",
+      "key": "generator:mock",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/cypress": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/generators/cypress.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/cypress",
+      "key": "generator:cypress",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/api": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/generators/api.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/api",
+      "key": "generator:api",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/precommit": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/generators/precommit.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/precommit",
+      "key": "generator:precommit",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/plugin": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/plugin.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/plugin",
+      "key": "command:plugin",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/verify-commit": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/verify-commit.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/verify-commit",
+      "key": "verifyCommit",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/preview": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/preview.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/preview",
+      "key": "preview",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 20
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/mfsu/mfsu": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/preset-umi/dist/commands/mfsu/mfsu.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/mfsu/mfsu",
+      "key": "mfsu-cli",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "@umijs/plugin-run": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/plugin-run/dist/index.js",
+      "id": "@umijs/plugin-run",
+      "key": "run",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/core/dist/service/generatePlugin": {
+      "cwd": "E:\\SCIW\\prediction-frontend",
+      "type": "plugin",
+      "path": "E:/SCIW/prediction-frontend/node_modules/@umijs/core/dist/service/generatePlugin.js",
+      "id": "./node_modules/@umijs/core/dist/service/generatePlugin",
+      "key": "generatePlugin",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    }
+  },
+  "presets": [],
+  "name": "build",
+  "args": {
+    "_": []
+  },
+  "userConfig": {
+    "title": "Harvest Prediction System",
+    "routes": [
+      {
+        "path": "/",
+        "component": "@/pages/index",
+        "name": "Home"
+      },
+      {
+        "path": "/prediction",
+        "component": "@/pages/prediction",
+        "name": "Predictions"
+      },
+      {
+        "path": "/model",
+        "component": "@/pages/model",
+        "name": "Models"
+      }
+    ],
+    "proxy": {
+      "/api": {
+        "target": "http://127.0.0.1:8000",
+        "changeOrigin": true
+      }
+    },
+    "theme": {
+      "token": {
+        "colorPrimary": "#1f7a5c"
+      }
+    }
+  },
+  "mainConfigFile": "E:\\SCIW\\prediction-frontend\\.umirc.ts",
+  "config": {
+    "routeLoader": {
+      "moduleType": "esm"
+    },
+    "mountElementId": "root",
+    "history": {
+      "type": "browser"
+    },
+    "base": "/",
+    "svgr": {},
+    "publicPath": "/",
+    "mfsu": {
+      "strategy": "eager"
+    },
+    "ignoreMomentLocale": true,
+    "externals": {},
+    "autoCSSModules": true,
+    "alias": {
+      "umi": "@@/exports",
+      "react": "E:\\SCIW\\prediction-frontend\\node_modules\\react",
+      "react-dom": "E:\\SCIW\\prediction-frontend\\node_modules\\react-dom",
+      "react-router": "E:\\SCIW\\prediction-frontend\\node_modules\\react-router",
+      "react-router-dom": "E:\\SCIW\\prediction-frontend\\node_modules\\react-router-dom",
+      "@": "E:/SCIW/prediction-frontend/src",
+      "@@": "E:/SCIW/prediction-frontend/src/.umi-production",
+      "regenerator-runtime": "E:\\SCIW\\prediction-frontend\\node_modules\\@umijs\\preset-umi\\node_modules\\regenerator-runtime"
+    },
+    "title": "Harvest Prediction System",
+    "routes": [
+      {
+        "path": "/",
+        "component": "@/pages/index",
+        "name": "Home"
+      },
+      {
+        "path": "/prediction",
+        "component": "@/pages/prediction",
+        "name": "Predictions"
+      },
+      {
+        "path": "/model",
+        "component": "@/pages/model",
+        "name": "Models"
+      }
+    ],
+    "proxy": {
+      "/api": {
+        "target": "http://127.0.0.1:8000",
+        "changeOrigin": true
+      }
+    },
+    "theme": {
+      "token": {
+        "colorPrimary": "#1f7a5c"
+      }
+    },
+    "targets": {
+      "chrome": 80
+    }
+  },
+  "routes": {
+    "1": {
+      "path": "/",
+      "name": "Home",
+      "file": "@/pages/index.tsx",
+      "id": "1",
+      "absPath": "/",
+      "__content": "import React from 'react';\nimport { Button, Card, Row, Col, Typography, Space, Divider } from 'antd';\nimport { BarChartOutlined, LineChartOutlined, SettingOutlined, ArrowRightOutlined } from '@ant-design/icons';\nimport { Link } from 'umi';\n\nconst { Title, Paragraph, Text } = Typography;\n\nconst IndexPage: React.FC = () => {\n  return (\n    <div style={{ padding: '40px 20px', background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', minHeight: '100vh' }}>\n      {/* 顶部标题区域 */}\n      <div style={{ textAlign: 'center', marginBottom: 60, color: '#fff' }}>\n        <Title level={1} style={{ color: '#fff', marginBottom: 8 }}>\n          🌾 采摘预测系统\n        </Title>\n        <Paragraph style={{ color: 'rgba(255,255,255,0.8)', fontSize: 16 }}>\n          基于增量加权的概念漂移数据流分类算法，为您提供精准的采摘预测服务\n        </Paragraph>\n      </div>\n\n      {/* 功能卡片 */}\n      <Row gutter={[24, 24]} style={{ marginBottom: 60, maxWidth: 1200, margin: '0 auto 60px' }}>\n        <Col xs={24} sm={12} lg={8}>\n          <Card \n            style={{\n              borderRadius: '12px',\n              border: 'none',\n              boxShadow: '0 8px 24px rgba(0,0,0,0.12)',\n              height: '100%',\n              transition: 'all 0.3s ease',\n              cursor: 'pointer',\n              background: '#fff'\n            }}\n            onMouseEnter={(e) => {\n              e.currentTarget.style.transform = 'translateY(-8px)';\n              e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.15)';\n            }}\n            onMouseLeave={(e) => {\n              e.currentTarget.style.transform = 'translateY(0)';\n              e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.12)';\n            }}\n          >\n            <div style={{ textAlign: 'center', padding: '30px 20px' }}>\n              <div style={{ fontSize: 56, marginBottom: 16 }}>📊</div>\n              <Title level={4} style={{ marginBottom: 12 }}>预测管理</Title>\n              <Paragraph style={{ color: '#666', marginBottom: 24 }}>\n                创建和管理预测任务，支持多种预测模式\n              </Paragraph>\n              <Link to=\"/prediction\">\n                <Button \n                  type=\"primary\" \n                  size=\"large\"\n                  style={{ borderRadius: '8px', height: 40 }}\n                  icon={<ArrowRightOutlined />}\n                >\n                  进入预测\n                </Button>\n              </Link>\n            </div>\n          </Card>\n        </Col>\n        \n        <Col xs={24} sm={12} lg={8}>\n          <Card \n            style={{\n              borderRadius: '12px',\n              border: 'none',\n              boxShadow: '0 8px 24px rgba(0,0,0,0.12)',\n              height: '100%',\n              transition: 'all 0.3s ease',\n              cursor: 'pointer',\n              background: '#fff'\n            }}\n            onMouseEnter={(e) => {\n              e.currentTarget.style.transform = 'translateY(-8px)';\n              e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.15)';\n            }}\n            onMouseLeave={(e) => {\n              e.currentTarget.style.transform = 'translateY(0)';\n              e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.12)';\n            }}\n          >\n            <div style={{ textAlign: 'center', padding: '30px 20px' }}>\n              <div style={{ fontSize: 56, marginBottom: 16 }}>🤖</div>\n              <Title level={4} style={{ marginBottom: 12 }}>模型管理</Title>\n              <Paragraph style={{ color: '#666', marginBottom: 24 }}>\n                训练和管理预测模型，提高预测准确性\n              </Paragraph>\n              <Link to=\"/model\">\n                <Button \n                  type=\"primary\" \n                  size=\"large\"\n                  style={{ borderRadius: '8px', height: 40 }}\n                  icon={<ArrowRightOutlined />}\n                >\n                  进入模型\n                </Button>\n              </Link>\n            </div>\n          </Card>\n        </Col>\n        \n        <Col xs={24} sm={12} lg={8}>\n          <Card \n            style={{\n              borderRadius: '12px',\n              border: 'none',\n              boxShadow: '0 8px 24px rgba(0,0,0,0.12)',\n              height: '100%',\n              background: '#f5f7fa',\n              opacity: 0.7\n            }}\n          >\n            <div style={{ textAlign: 'center', padding: '30px 20px' }}>\n              <div style={{ fontSize: 56, marginBottom: 16 }}>⚙️</div>\n              <Title level={4} style={{ marginBottom: 12 }}>系统设置</Title>\n              <Paragraph style={{ color: '#999', marginBottom: 24 }}>\n                系统配置和参数设置（敬请期待）\n              </Paragraph>\n              <Button \n                disabled\n                size=\"large\"\n                style={{ borderRadius: '8px', height: 40 }}\n              >\n                即将上线\n              </Button>\n            </div>\n          </Card>\n        </Col>\n      </Row>\n\n      {/* 预测模式说明 */}\n      <div style={{ maxWidth: 1200, margin: '0 auto', background: '#fff', borderRadius: '12px', padding: '40px', boxShadow: '0 8px 24px rgba(0,0,0,0.12)' }}>\n        <Title level={3} style={{ textAlign: 'center', marginBottom: 40 }}>\n          📋 预测模式说明\n        </Title>\n        <Row gutter={[24, 24]}>\n          <Col xs={24} sm={12} lg={8}>\n            <Card style={{ borderRadius: '8px', border: '2px solid #e6f7ff', background: '#f0f5ff' }}>\n              <div style={{ textAlign: 'center' }}>\n                <div style={{ fontSize: 40, marginBottom: 12 }}>🎯</div>\n                <Title level={5}>目标产量模式</Title>\n                <Paragraph style={{ color: '#666' }}>\n                  根据目标产量，预测实际采摘量、所需人数和成本\n                </Paragraph>\n              </div>\n            </Card>\n          </Col>\n          <Col xs={24} sm={12} lg={8}>\n            <Card style={{ borderRadius: '8px', border: '2px solid #f6ffed', background: '#f6ffed' }}>\n              <div style={{ textAlign: 'center' }}>\n                <div style={{ fontSize: 40, marginBottom: 12 }}>💰</div>\n                <Title level={5}>预算模式</Title>\n                <Paragraph style={{ color: '#666' }}>\n                  根据预算，预测可采摘的产量、所需人数\n                </Paragraph>\n              </div>\n            </Card>\n          </Col>\n          <Col xs={24} sm={12} lg={8}>\n            <Card style={{ borderRadius: '8px', border: '2px solid #fff7e6', background: '#fffbe6' }}>\n              <div style={{ textAlign: 'center' }}>\n                <div style={{ fontSize: 40, marginBottom: 12 }}>📦</div>\n                <Title level={5}>品类需求模式</Title>\n                <Paragraph style={{ color: '#666' }}>\n                  根据各品类需求，预测总采摘量、所需人数和成本\n                </Paragraph>\n              </div>\n            </Card>\n          </Col>\n        </Row>\n      </div>\n    </div>\n  );\n};\n\nexport default IndexPage;\n",
+      "__isJSFile": true,
+      "__absFile": "E:/SCIW/prediction-frontend/src/pages/index.tsx"
+    },
+    "2": {
+      "path": "/prediction",
+      "name": "Predictions",
+      "file": "@/pages/prediction.tsx",
+      "id": "2",
+      "absPath": "/prediction",
+      "__content": "import React, { useEffect, useMemo, useState } from 'react';\nimport {\n  Button, Card, Form, Input, InputNumber, Select, Space, Table, Tag,\n  Typography, message, Row, Col, Empty, Divider, Tooltip, Modal,\n  Descriptions, Progress, Alert,\n} from 'antd';\nimport {\n  DeleteOutlined, PlusOutlined, HomeOutlined, EyeOutlined,\n  SaveOutlined, ReloadOutlined, SendOutlined, EditOutlined,\n  CheckCircleFilled, QuestionCircleOutlined, FormOutlined,\n  CheckOutlined, ArrowRightOutlined,\n} from '@ant-design/icons';\nimport { Link } from 'umi';\nimport request from '../utils/request';\n\nconst { Title, Text } = Typography;\n\ninterface FruitDemand { fruit_type: string; weight: number; }\n\ninterface Prediction {\n  prediction_id: string; prediction_no: string; prediction_name: string;\n  prediction_mode: 'target' | 'budget' | 'demand'; fruit_demands?: FruitDemand[];\n  fruit_type: string; predicted_harvest_weight: number; predicted_workers: number;\n  predicted_work_days: number; total_cost: number; prediction_status: string;\n  // 反馈字段\n  actual_harvest_weight?: number; actual_workers?: number;\n  actual_work_days?: number; actual_cost?: number; feedback_remark?: string;\n}\n\ninterface PreviewResult {\n  predicted_harvest_weight: number; predicted_workers: number;\n  predicted_work_days: number; total_cost: number;\n  labor_cost: number; material_cost: number; transport_cost: number;\n  confidence_lower: number; confidence_upper: number;\n}\n\nconst FRUIT_OPTIONS = [\n  { label: '🍎 苹果', value: 'apple' },\n  { label: '🍐 梨', value: 'pear' },\n  { label: '🍇 葡萄', value: 'grape' },\n  { label: '🍊 橙子', value: 'orange' },\n  { label: '🍓 草莓', value: 'strawberry' },\n];\n\nconst FRUIT_LABEL: Record<string, string> = {\n  apple: '🍎 苹果', pear: '🍐 梨', grape: '🍇 葡萄', orange: '🍊 橙子', strawberry: '🍓 草莓',\n};\n\nconst STATUS_MAP: Record<string, { text: string; color: string }> = {\n  draft: { text: '草稿', color: 'blue' },\n  published: { text: '已发布', color: 'cyan' },\n  approved: { text: '已批准', color: 'green' },\n  rejected: { text: '已拒绝', color: 'red' },\n  issued: { text: '已下达', color: 'orange' },\n  completed: { text: '已完成', color: 'green' },\n};\n\nconst MODE_MAP: Record<string, string> = {\n  target: '🎯 目标重量', budget: '💰 预算', demand: '📦 需求清单',\n};\n\n// 卡片样式\nconst cardStyle: React.CSSProperties = {\n  borderRadius: 12, border: 'none', boxShadow: '0 2px 12px rgba(0,0,0,0.08)',\n};\n\n// 结果指标卡\nconst MetricCard = ({ label, value, unit, color, bg }: any) => (\n  <div style={{\n    background: bg, borderRadius: 10, padding: '16px 20px',\n    display: 'flex', flexDirection: 'column', gap: 4,\n    border: `1px solid ${color}22`,\n  }}>\n    <Text style={{ fontSize: 12, color: '#888' }}>{label}</Text>\n    <div style={{ fontSize: 24, fontWeight: 700, color, lineHeight: 1.2 }}>\n      {value}<span style={{ fontSize: 13, fontWeight: 400, marginLeft: 4 }}>{unit}</span>\n    </div>\n  </div>\n);\n\nexport default function PredictionPage() {\n  const [predictions, setPredictions] = useState<Prediction[]>([]);\n  const [loading, setLoading] = useState(false);\n  const [submitting, setSubmitting] = useState(false);\n  const [previewing, setPreviewing] = useState(false);\n  const [current, setCurrent] = useState<Prediction | null>(null);\n  const [fruitDemands, setFruitDemands] = useState<FruitDemand[]>([]);\n  const [preview, setPreview] = useState<PreviewResult | null>(null);\n  const [form] = Form.useForm();\n  const mode = Form.useWatch('prediction_mode', form);\n  const isEdit = useMemo(() => Boolean(current), [current]);\n\n  // 反馈相关状态\n  const [feedbackTarget, setFeedbackTarget] = useState<Prediction | null>(null);\n  const [feedbackSubmitting, setFeedbackSubmitting] = useState(false);\n  const [feedbackForm] = Form.useForm();\n\n  useEffect(() => { loadList(); }, []);\n\n  const loadList = async () => {\n    setLoading(true);\n    try {\n      const res = await request.get('/api/prediction/list');\n      setPredictions(res.data.data || []);\n    } catch (e: any) {\n      message.error('加载失败');\n    } finally { setLoading(false); }\n  };\n\n  const resetForm = () => {\n    setCurrent(null); setFruitDemands([]); setPreview(null);\n    form.resetFields();\n    form.setFieldsValue({ prediction_mode: 'target', fruit_type: 'apple', season: 'autumn', terrain_type: 'plain', worker_skill_level: 'medium', urgency: 'normal' });\n  };\n\n  const handleEdit = (record: Prediction) => {\n    setCurrent(record); setFruitDemands(record.fruit_demands || []); setPreview(null);\n    form.setFieldsValue({ ...record });\n    window.scrollTo({ top: 0, behavior: 'smooth' });\n  };\n\n  const handlePreview = async () => {\n    try {\n      const values = await form.validateFields();\n      setPreviewing(true);\n      const res = await request.post('/api/prediction/preview', {\n        ...values,\n        fruit_demands: mode === 'demand' ? fruitDemands.filter(d => d.fruit_type && d.weight > 0) : [],\n      });\n      setPreview(res.data.data);\n    } catch (e: any) {\n      if (e?.errorFields) return;\n      message.error(e?.response?.data?.detail || '预览失败');\n    } finally { setPreviewing(false); }\n  };\n\n  const handleSubmit = async () => {\n    try {\n      const values = await form.validateFields();\n      const payload = { ...values, fruit_demands: mode === 'demand' ? fruitDemands.filter(d => d.fruit_type && d.weight > 0) : [] };\n      setSubmitting(true);\n      if (isEdit && current) {\n        await request.put(`/api/prediction/update/${current.prediction_id}`, payload);\n        message.success('预测已更新');\n      } else {\n        await request.post('/api/prediction/predict', payload);\n        message.success('预测已创建');\n      }\n      resetForm(); loadList();\n    } catch (e: any) {\n      if (e?.errorFields) return;\n      message.error(e?.response?.data?.detail || '提交失败');\n    } finally { setSubmitting(false); }\n  };\n\n  const handleIssue = async (record: Prediction) => {\n    try {\n      await request.post(`/api/prediction/issue/${record.prediction_id}`, { issued_to: 'harvest_manager', issued_remark: '' });\n      message.success('任务已下达');\n      loadList();\n    } catch (e: any) { message.error('下达失败'); }\n  };\n\n  // 打开反馈弹窗，预填预测值\n  const openFeedback = (record: Prediction) => {\n    setFeedbackTarget(record);\n    feedbackForm.setFieldsValue({\n      actual_harvest_weight: record.actual_harvest_weight ?? undefined,\n      actual_workers: record.actual_workers ?? undefined,\n      actual_work_days: record.actual_work_days ?? undefined,\n      actual_cost: record.actual_cost ?? undefined,\n      feedback_remark: record.feedback_remark ?? undefined,\n    });\n  };\n\n  const handleFeedbackSubmit = async () => {\n    if (!feedbackTarget) return;\n    try {\n      const values = await feedbackForm.validateFields();\n      setFeedbackSubmitting(true);\n      await request.post(`/api/prediction/feedback/${feedbackTarget.prediction_id}`, {\n        ...values,\n        prediction_id: feedbackTarget.prediction_id,\n      });\n      message.success('反馈已提交，模型将从此次数据中学习');\n      setFeedbackTarget(null);\n      feedbackForm.resetFields();\n      loadList();\n    } catch (e: any) {\n      if (e?.errorFields) return;\n      message.error(e?.response?.data?.detail || '提交反馈失败');\n    } finally {\n      setFeedbackSubmitting(false);\n    }\n  };\n\n  const columns = [\n    { title: '编号', dataIndex: 'prediction_no', width: 130, render: (v: string) => <Text code style={{ fontSize: 12 }}>{v}</Text> },\n    { title: '名称', dataIndex: 'prediction_name', width: 150 },\n    { title: '模式', dataIndex: 'prediction_mode', width: 100, render: (v: string) => MODE_MAP[v] || v },\n    { title: '水果', dataIndex: 'fruit_type', width: 80, render: (v: string) => FRUIT_LABEL[v] || v },\n    {\n      title: '预测 / 实际产量', width: 160,\n      render: (_: any, r: Prediction) => {\n        const pred = r.predicted_harvest_weight;\n        const actual = r.actual_harvest_weight;\n        if (!actual) return <span>{pred ? `${pred} kg` : '-'}</span>;\n        const errPct = Math.abs(actual - pred) / Math.max(actual, 1) * 100;\n        const color = errPct <= 10 ? '#52c41a' : errPct <= 20 ? '#faad14' : '#ff4d4f';\n        return (\n          <Space direction=\"vertical\" size={0}>\n            <Text style={{ fontSize: 12 }}>预测：{pred} kg</Text>\n            <Text style={{ fontSize: 12, color }}>实际：{actual} kg（误差 {errPct.toFixed(1)}%）</Text>\n          </Space>\n        );\n      },\n    },\n    { title: '工人数', dataIndex: 'predicted_workers', width: 70 },\n    { title: '天数', dataIndex: 'predicted_work_days', width: 60 },\n    { title: '总成本', dataIndex: 'total_cost', width: 90, render: (v: number) => v ? `¥${v}` : '-' },\n    {\n      title: '状态', dataIndex: 'prediction_status', width: 90,\n      render: (s: string) => <Tag color={STATUS_MAP[s]?.color}>{STATUS_MAP[s]?.text || s}</Tag>,\n    },\n    {\n      title: '操作', width: 180, fixed: 'right' as const,\n      render: (_: any, r: Prediction) => (\n        <Space size={4}>\n          {r.prediction_status === 'draft' && (\n            <>\n              <Button size=\"small\" icon={<EditOutlined />} onClick={() => handleEdit(r)}>编辑</Button>\n              <Button size=\"small\" type=\"primary\" icon={<SendOutlined />} onClick={() => handleIssue(r)}>下达</Button>\n            </>\n          )}\n          {r.prediction_status === 'issued' && (\n            <Button size=\"small\" type=\"primary\" icon={<FormOutlined />} onClick={() => openFeedback(r)}\n              style={{ background: '#52c41a', borderColor: '#52c41a' }}>\n              填写反馈\n            </Button>\n          )}\n          {r.prediction_status === 'completed' && (\n            <Button size=\"small\" icon={<FormOutlined />} onClick={() => openFeedback(r)}>\n              查看/修改反馈\n            </Button>\n          )}\n        </Space>\n      ),\n    },\n  ];\n\n  return (\n    <div style={{ minHeight: '100vh', background: '#f0f2f5', padding: '20px 24px' }}>\n      {/* 顶栏 */}\n      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>\n        <div>\n          <Title level={3} style={{ margin: 0 }}>📊 预测管理</Title>\n          <Text type=\"secondary\" style={{ fontSize: 13 }}>创建采摘预测，智能估算产量与成本</Text>\n        </div>\n        <Link to=\"/\"><Button icon={<HomeOutlined />}>返回首页</Button></Link>\n      </div>\n\n      {/* 流程说明 */}\n      <Card style={{ ...cardStyle, marginBottom: 20, background: 'linear-gradient(135deg, #667eea22 0%, #764ba222 100%)', border: '1px solid #d9d9ff' }}>\n        <Row gutter={[0, 0]} align=\"middle\" justify=\"center\">\n          {[\n            { icon: '📝', label: '新建预测', desc: '填写参数，AI估算产量', color: '#1890ff' },\n            { icon: '→', label: '', desc: '', color: '#ccc' },\n            { icon: '📤', label: '下达任务', desc: '发送给采摘负责人', color: '#722ed1' },\n            { icon: '→', label: '', desc: '', color: '#ccc' },\n            { icon: '🌾', label: '实际采摘', desc: '按计划执行采摘', color: '#52c41a' },\n            { icon: '→', label: '', desc: '', color: '#ccc' },\n            { icon: '📊', label: '填写反馈', desc: '录入真实产量数据', color: '#fa8c16' },\n            { icon: '→', label: '', desc: '', color: '#ccc' },\n            { icon: '🤖', label: '模型学习', desc: '重新训练，提升准确率', color: '#eb2f96' },\n          ].map((step, i) => (\n            step.icon === '→'\n              ? <Col key={i} style={{ color: '#bbb', fontSize: 18, padding: '0 4px' }}>→</Col>\n              : (\n                <Col key={i} style={{ textAlign: 'center', padding: '0 12px' }}>\n                  <div style={{ fontSize: 22 }}>{step.icon}</div>\n                  <div style={{ fontSize: 12, fontWeight: 600, color: step.color, marginTop: 2 }}>{step.label}</div>\n                  <div style={{ fontSize: 11, color: '#888', marginTop: 1 }}>{step.desc}</div>\n                </Col>\n              )\n          ))}\n        </Row>\n      </Card>\n\n      {/* 表单卡片 */}\n      <Card style={{ ...cardStyle, marginBottom: 20 }}>\n        {/* 表单标题 */}\n        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>\n          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>\n            <div style={{ width: 4, height: 20, background: '#1890ff', borderRadius: 2 }} />\n            <Title level={4} style={{ margin: 0 }}>{isEdit ? '编辑预测' : '新建预测'}</Title>\n            {isEdit && <Tag color=\"blue\">编辑中：{current?.prediction_name}</Tag>}\n          </div>\n          {isEdit && (\n            <Button icon={<ReloadOutlined />} onClick={resetForm}>新建</Button>\n          )}\n        </div>\n\n        <Form form={form} layout=\"vertical\" requiredMark={false}>\n          {/* 基本信息 */}\n          <div style={{ background: '#fafafa', borderRadius: 8, padding: '16px 20px', marginBottom: 16 }}>\n            <Text strong style={{ color: '#555', fontSize: 13, display: 'block', marginBottom: 14 }}>📋 基本信息</Text>\n            <Row gutter={[16, 0]}>\n              <Col xs={24} sm={12} lg={6}>\n                <Form.Item name=\"prediction_no\" label=\"预测编号\" rules={[{ required: true, message: '必填' }]}>\n                  <Input disabled placeholder=\"自动生成\" style={{ background: '#f5f5f5' }} />\n                </Form.Item>\n              </Col>\n              <Col xs={24} sm={12} lg={6}>\n                <Form.Item name=\"prediction_name\" label=\"预测名称\" rules={[{ required: true, message: '请输入名称' }]}>\n                  <Input placeholder=\"例：2024秋季苹果采摘\" maxLength={50} showCount />\n                </Form.Item>\n              </Col>\n              <Col xs={24} sm={12} lg={6}>\n                <Form.Item name=\"prediction_mode\" label=\"预测模式\" rules={[{ required: true }]}>\n                  <Select placeholder=\"选择模式\" options={[\n                    { label: '🎯 目标重量 — 按产量规划', value: 'target' },\n                    { label: '💰 预算模式 — 按费用规划', value: 'budget' },\n                    { label: '📦 需求清单 — 按品类规划', value: 'demand' },\n                  ]} />\n                </Form.Item>\n              </Col>\n              <Col xs={24} sm={12} lg={6}>\n                <Form.Item name=\"fruit_type\" label=\"主要水果\" rules={[{ required: true }]}>\n                  <Select placeholder=\"选择水果\" options={FRUIT_OPTIONS} />\n                </Form.Item>\n              </Col>\n            </Row>\n          </div>\n\n          {/* 目标参数 */}\n          <div style={{ background: '#fafafa', borderRadius: 8, padding: '16px 20px', marginBottom: 16 }}>\n            <Text strong style={{ color: '#555', fontSize: 13, display: 'block', marginBottom: 14 }}>🎯 目标参数</Text>\n            <Row gutter={[16, 0]}>\n              {mode === 'target' && (\n                <Col xs={24} sm={12} lg={6}>\n                  <Form.Item name=\"target_weight\" label={<span>目标重量 <Text type=\"secondary\">(kg)</Text></span>} rules={[{ required: true, message: '请输入目标重量' }]}>\n                    <InputNumber style={{ width: '100%' }} min={1} max={999999} placeholder=\"例：5000\" formatter={v => `${v}`.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',')} />\n                  </Form.Item>\n                </Col>\n              )}\n              {mode === 'budget' && (\n                <Col xs={24} sm={12} lg={6}>\n                  <Form.Item name=\"budget\" label={<span>预算金额 <Text type=\"secondary\">(¥)</Text></span>} rules={[{ required: true, message: '请输入预算' }]}>\n                    <InputNumber style={{ width: '100%' }} min={1} placeholder=\"例：50000\" prefix=\"¥\" formatter={v => `${v}`.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',')} />\n                  </Form.Item>\n                </Col>\n              )}\n              <Col xs={24} sm={12} lg={6}>\n                <Form.Item name=\"urgency\" label=\"紧急程度\">\n                  <Select options={[\n                    { label: '🟢 低 — 宽松排期', value: 'low' },\n                    { label: '🔵 正常', value: 'normal' },\n                    { label: '🟡 高 — 加快进度', value: 'high' },\n                    { label: '🔴 紧急 — 全力以赴', value: 'urgent' },\n                  ]} />\n                </Form.Item>\n              </Col>\n            </Row>\n\n            {/* 需求清单 */}\n            {mode === 'demand' && (\n              <div style={{ marginTop: 8 }}>\n                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>\n                  <Text strong style={{ fontSize: 13 }}>品类需求明细</Text>\n                  <Button size=\"small\" type=\"dashed\" icon={<PlusOutlined />} onClick={() => setFruitDemands(p => [...p, { fruit_type: 'apple', weight: 100 }])}>\n                    添加品类\n                  </Button>\n                </div>\n                {fruitDemands.length === 0\n                  ? <Empty description=\"点击「添加品类」添加需求\" image={Empty.PRESENTED_IMAGE_SIMPLE} style={{ margin: '12px 0' }} />\n                  : fruitDemands.map((item, i) => (\n                    <div key={i} style={{ display: 'flex', gap: 8, marginBottom: 8, alignItems: 'center', background: '#fff', padding: '8px 12px', borderRadius: 8, border: '1px solid #f0f0f0' }}>\n                      <Select style={{ width: 140 }} value={item.fruit_type} options={FRUIT_OPTIONS}\n                        onChange={v => setFruitDemands(p => p.map((x, j) => j === i ? { ...x, fruit_type: v } : x))} />\n                      <InputNumber style={{ flex: 1 }} min={1} value={item.weight} addonAfter=\"kg\"\n                        onChange={v => setFruitDemands(p => p.map((x, j) => j === i ? { ...x, weight: Number(v || 0) } : x))} />\n                      <Button danger type=\"text\" icon={<DeleteOutlined />} onClick={() => setFruitDemands(p => p.filter((_, j) => j !== i))} />\n                    </div>\n                  ))\n                }\n              </div>\n            )}\n          </div>\n\n          {/* 环境参数 */}\n          <div style={{ background: '#fafafa', borderRadius: 8, padding: '16px 20px', marginBottom: 20 }}>\n            <Text strong style={{ color: '#555', fontSize: 13, display: 'block', marginBottom: 14 }}>🌿 环境参数</Text>\n            <Row gutter={[16, 0]}>\n              <Col xs={24} sm={8} lg={6}>\n                <Form.Item name=\"season\" label=\"季节\">\n                  <Select options={[\n                    { label: '🌱 春季', value: 'spring' },\n                    { label: '☀️ 夏季', value: 'summer' },\n                    { label: '🍂 秋季', value: 'autumn' },\n                    { label: '❄️ 冬季', value: 'winter' },\n                  ]} />\n                </Form.Item>\n              </Col>\n              <Col xs={24} sm={8} lg={6}>\n                <Form.Item name=\"terrain_type\" label=\"地形条件\">\n                  <Select options={[\n                    { label: '🏞️ 平原 — 效率最高', value: 'plain' },\n                    { label: '⛰️ 丘陵 — 效率中等', value: 'hilly' },\n                    { label: '🏔️ 山地 — 效率较低', value: 'mountain' },\n                  ]} />\n                </Form.Item>\n              </Col>\n              <Col xs={24} sm={8} lg={6}>\n                <Form.Item name=\"worker_skill_level\" label={\n                  <span>工人技能 <Tooltip title=\"技能等级影响采摘效率\"><QuestionCircleOutlined style={{ color: '#aaa' }} /></Tooltip></span>\n                }>\n                  <Select options={[\n                    { label: '🔰 低 — 新手工人', value: 'low' },\n                    { label: '⭐ 中 — 普通工人', value: 'medium' },\n                    { label: '🌟 高 — 熟练工人', value: 'high' },\n                  ]} />\n                </Form.Item>\n              </Col>\n            </Row>\n          </div>\n\n          {/* 操作按钮 */}\n          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>\n            <Button icon={<EyeOutlined />} onClick={handlePreview} loading={previewing}>预览结果</Button>\n            <Button type=\"primary\" icon={<SaveOutlined />} onClick={handleSubmit} loading={submitting}>\n              {isEdit ? '保存更新' : '创建预测'}\n            </Button>\n          </div>\n        </Form>\n\n        {/* 预览结果 */}\n        {preview && (\n          <div style={{ marginTop: 20, padding: '20px', background: 'linear-gradient(135deg, #e6f7ff 0%, #f0f5ff 100%)', borderRadius: 10, border: '1px solid #91d5ff' }}>\n            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>\n              <CheckCircleFilled style={{ color: '#1890ff', fontSize: 16 }} />\n              <Text strong style={{ fontSize: 15, color: '#1890ff' }}>预测结果预览</Text>\n              <Text type=\"secondary\" style={{ fontSize: 12 }}>置信区间：{preview.confidence_lower} ~ {preview.confidence_upper} kg</Text>\n            </div>\n            <Row gutter={[12, 12]}>\n              <Col xs={12} sm={6}><MetricCard label=\"预测产量\" value={preview.predicted_harvest_weight} unit=\"kg\" color=\"#1890ff\" bg=\"#e6f7ff\" /></Col>\n              <Col xs={12} sm={6}><MetricCard label=\"所需工人\" value={preview.predicted_workers} unit=\"人\" color=\"#52c41a\" bg=\"#f6ffed\" /></Col>\n              <Col xs={12} sm={6}><MetricCard label=\"工作天数\" value={preview.predicted_work_days} unit=\"天\" color=\"#faad14\" bg=\"#fffbe6\" /></Col>\n              <Col xs={12} sm={6}><MetricCard label=\"总成本\" value={`¥${preview.total_cost}`} unit=\"\" color=\"#ff4d4f\" bg=\"#fff1f0\" /></Col>\n            </Row>\n            <Divider style={{ margin: '14px 0' }} />\n            <Row gutter={[12, 0]}>\n              <Col xs={8}><Text type=\"secondary\" style={{ fontSize: 12 }}>劳务费：<Text strong>¥{preview.labor_cost}</Text></Text></Col>\n              <Col xs={8}><Text type=\"secondary\" style={{ fontSize: 12 }}>物料费：<Text strong>¥{preview.material_cost}</Text></Text></Col>\n              <Col xs={8}><Text type=\"secondary\" style={{ fontSize: 12 }}>运输费：<Text strong>¥{preview.transport_cost}</Text></Text></Col>\n            </Row>\n          </div>\n        )}\n      </Card>\n\n      {/* 列表卡片 */}\n      <Card style={cardStyle}>\n        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>\n          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>\n            <div style={{ width: 4, height: 20, background: '#1890ff', borderRadius: 2 }} />\n            <Title level={4} style={{ margin: 0 }}>预测列表</Title>\n            <Tag>{predictions.length} 条</Tag>\n          </div>\n          <Button type=\"primary\" icon={<PlusOutlined />} onClick={resetForm}>新建预测</Button>\n        </div>\n        <Table\n          columns={columns} dataSource={predictions} rowKey=\"prediction_id\"\n          loading={loading} size=\"middle\" scroll={{ x: 1100 }}\n          pagination={{ pageSize: 10, showSizeChanger: true, showTotal: t => `共 ${t} 条` }}\n          rowClassName={(r) => r.prediction_id === current?.prediction_id ? 'ant-table-row-selected' : ''}\n        />\n      </Card>\n\n      {/* 反馈弹窗 */}\n      <Modal\n        title={\n          <Space>\n            <FormOutlined style={{ color: '#52c41a' }} />\n            <span>填写实际采摘反馈</span>\n            {feedbackTarget && <Tag color=\"blue\">{feedbackTarget.prediction_name}</Tag>}\n          </Space>\n        }\n        open={Boolean(feedbackTarget)}\n        onCancel={() => { setFeedbackTarget(null); feedbackForm.resetFields(); }}\n        onOk={handleFeedbackSubmit}\n        confirmLoading={feedbackSubmitting}\n        okText=\"提交反馈\"\n        cancelText=\"取消\"\n        width={680}\n        okButtonProps={{ icon: <CheckOutlined /> }}\n      >\n        {feedbackTarget && (\n          <>\n            {/* 预测值参考 */}\n            <div style={{ background: '#f0f5ff', borderRadius: 8, padding: '12px 16px', marginBottom: 20 }}>\n              <Text strong style={{ fontSize: 13, color: '#1890ff', display: 'block', marginBottom: 10 }}>\n                📊 原始预测值（供参考）\n              </Text>\n              <Row gutter={[16, 8]}>\n                <Col span={6}><Text type=\"secondary\" style={{ fontSize: 12 }}>预测产量</Text><br /><Text strong>{feedbackTarget.predicted_harvest_weight} kg</Text></Col>\n                <Col span={6}><Text type=\"secondary\" style={{ fontSize: 12 }}>预测工人</Text><br /><Text strong>{feedbackTarget.predicted_workers} 人</Text></Col>\n                <Col span={6}><Text type=\"secondary\" style={{ fontSize: 12 }}>预测天数</Text><br /><Text strong>{feedbackTarget.predicted_work_days} 天</Text></Col>\n                <Col span={6}><Text type=\"secondary\" style={{ fontSize: 12 }}>预测成本</Text><br /><Text strong>¥{feedbackTarget.total_cost}</Text></Col>\n              </Row>\n            </div>\n\n            <Alert\n              message=\"填写真实数据后，系统将自动学习并提升下次预测准确率，同时为模型训练提供有效样本\"\n              type=\"info\"\n              showIcon\n              style={{ marginBottom: 20, borderRadius: 8 }}\n            />\n\n            <Form form={feedbackForm} layout=\"vertical\" requiredMark={false}>\n              <Row gutter={16}>\n                <Col span={12}>\n                  <Form.Item\n                    name=\"actual_harvest_weight\"\n                    label={<span>实际采摘重量 <Text type=\"secondary\">(kg)</Text> <Text type=\"danger\">*</Text></span>}\n                    rules={[{ required: true, message: '请输入实际采摘重量' }, { type: 'number', min: 0.1, message: '必须大于0' }]}\n                  >\n                    <InputNumber\n                      style={{ width: '100%' }} min={0.1} step={0.1}\n                      placeholder={`参考预测值：${feedbackTarget.predicted_harvest_weight} kg`}\n                      addonAfter=\"kg\"\n                    />\n                  </Form.Item>\n                </Col>\n                <Col span={12}>\n                  <Form.Item\n                    name=\"actual_cost\"\n                    label={<span>实际总成本 <Text type=\"secondary\">(¥)</Text></span>}\n                  >\n                    <InputNumber\n                      style={{ width: '100%' }} min={0} step={1}\n                      placeholder={`参考预测值：¥${feedbackTarget.total_cost}`}\n                      prefix=\"¥\"\n                    />\n                  </Form.Item>\n                </Col>\n              </Row>\n              <Row gutter={16}>\n                <Col span={12}>\n                  <Form.Item\n                    name=\"actual_workers\"\n                    label={<span>实际使用工人数 <Text type=\"secondary\">(人)</Text></span>}\n                  >\n                    <InputNumber\n                      style={{ width: '100%' }} min={1} step={1}\n                      placeholder={`参考预测值：${feedbackTarget.predicted_workers} 人`}\n                      addonAfter=\"人\"\n                    />\n                  </Form.Item>\n                </Col>\n                <Col span={12}>\n                  <Form.Item\n                    name=\"actual_work_days\"\n                    label={<span>实际工作天数 <Text type=\"secondary\">(天)</Text></span>}\n                  >\n                    <InputNumber\n                      style={{ width: '100%' }} min={1} step={1}\n                      placeholder={`参考预测值：${feedbackTarget.predicted_work_days} 天`}\n                      addonAfter=\"天\"\n                    />\n                  </Form.Item>\n                </Col>\n              </Row>\n              <Form.Item name=\"feedback_remark\" label=\"备注说明\">\n                <Input.TextArea\n                  rows={3}\n                  placeholder=\"例：天气影响导致产量偏低；工人效率超出预期...\"\n                  maxLength={500}\n                  showCount\n                />\n              </Form.Item>\n            </Form>\n          </>\n        )}\n      </Modal>\n    </div>\n  );\n}\n",
+      "__isJSFile": true,
+      "__absFile": "E:/SCIW/prediction-frontend/src/pages/prediction.tsx"
+    },
+    "3": {
+      "path": "/model",
+      "name": "Models",
+      "file": "@/pages/model.tsx",
+      "id": "3",
+      "absPath": "/model",
+      "__content": "import React, { useEffect, useState } from 'react';\nimport {\n  Button, Card, Form, Input, Progress, Select, Table, Tag,\n  Typography, message, Row, Col, Space, Tooltip, Statistic, Divider,\n} from 'antd';\nimport {\n  CheckCircleOutlined, PlusOutlined, HomeOutlined,\n  ExperimentOutlined, DatabaseOutlined, ThunderboltOutlined,\n  InfoCircleOutlined, ReloadOutlined,\n} from '@ant-design/icons';\nimport { Link } from 'umi';\nimport request from '../utils/request';\n\nconst { Title, Text } = Typography;\n\ninterface ModelRecord {\n  version_id: string; version_code: string; version_name: string;\n  model_type: string; r2_score?: number; train_rmse?: number; test_rmse?: number;\n  train_data_count: number; test_data_count: number; is_active: boolean;\n  create_time: string; remark?: string;\n}\n\nconst cardStyle: React.CSSProperties = {\n  borderRadius: 12, border: 'none', boxShadow: '0 2px 12px rgba(0,0,0,0.08)',\n};\n\n// R² 分数颜色\nconst r2Color = (v?: number) => {\n  if (v === undefined || v === null) return '#999';\n  if (v >= 0.8) return '#52c41a';\n  if (v >= 0.6) return '#1890ff';\n  if (v >= 0.4) return '#faad14';\n  return '#ff4d4f';\n};\n\nconst r2Label = (v?: number) => {\n  if (v === undefined || v === null) return '-';\n  if (v >= 0.8) return '优秀';\n  if (v >= 0.6) return '良好';\n  if (v >= 0.4) return '一般';\n  return '较差';\n};\n\nexport default function ModelPage() {\n  const [models, setModels] = useState<ModelRecord[]>([]);\n  const [loading, setLoading] = useState(false);\n  const [showForm, setShowForm] = useState(false);\n  const [training, setTraining] = useState(false);\n  const [progress, setProgress] = useState(0);\n  const [progressText, setProgressText] = useState('');\n  const [form] = Form.useForm();\n\n  useEffect(() => { loadModels(); }, []);\n\n  const loadModels = async () => {\n    setLoading(true);\n    try {\n      const res = await request.get('/api/prediction/models');\n      setModels(res.data.data || []);\n    } catch { message.error('加载模型列表失败'); }\n    finally { setLoading(false); }\n  };\n\n  const handleTrain = async () => {\n    try {\n      const values = await form.validateFields();\n      let hyperParams: Record<string, any> = {};\n      if (values.hyper_params?.trim()) {\n        try { hyperParams = JSON.parse(values.hyper_params); }\n        catch { message.error('超参数格式错误，请输入合法的 JSON'); return; }\n      }\n\n      setTraining(true); setProgress(10); setProgressText('正在连接数据源...');\n      const steps = [\n        [30, '正在加载历史数据...'],\n        [50, '正在划分训练/测试集...'],\n        [70, '正在训练模型...'],\n        [85, '正在评估 R² 分数...'],\n      ];\n      let i = 0;\n      const timer = window.setInterval(() => {\n        if (i < steps.length) {\n          setProgress(steps[i][0] as number);\n          setProgressText(steps[i][1] as string);\n          i++;\n        }\n      }, 600);\n\n      await request.post('/api/prediction/train', {\n        data_source: values.data_source,\n        model_type: values.model_type,\n        hyper_params: hyperParams,\n      });\n\n      window.clearInterval(timer);\n      setProgress(100); setProgressText('训练完成！');\n      setTimeout(() => {\n        message.success('模型训练成功，R² 已基于真实数据计算');\n        setShowForm(false); setTraining(false); setProgress(0); setProgressText('');\n        form.resetFields(); loadModels();\n      }, 800);\n    } catch (e: any) {\n      setTraining(false); setProgress(0); setProgressText('');\n      message.error(e?.response?.data?.detail || e?.message || '训练失败');\n    }\n  };\n\n  const handleActivate = async (versionId: string) => {\n    try {\n      await request.post(`/api/prediction/models/activate/${versionId}`);\n      message.success('模型已激活，后续预测将使用此模型');\n      loadModels();\n    } catch { message.error('激活失败'); }\n  };\n\n  const activeModel = models.find(m => m.is_active);\n\n  const columns = [\n    {\n      title: '版本', dataIndex: 'version_code', width: 130,\n      render: (v: string, r: ModelRecord) => (\n        <Space direction=\"vertical\" size={2}>\n          <Text code style={{ fontSize: 11 }}>{v}</Text>\n          {r.is_active && <Tag color=\"green\" style={{ fontSize: 10, padding: '0 4px' }}>当前激活</Tag>}\n        </Space>\n      ),\n    },\n    {\n      title: '模型类型', dataIndex: 'model_type', width: 140,\n      render: (t: string) => {\n        const map: Record<string, string> = { sciw: 'SCIW 自适应', random_forest: '随机森林' };\n        return <Tag color=\"blue\">{map[t] || t}</Tag>;\n      },\n    },\n    {\n      title: <span>R² 分数 <Tooltip title=\"R²越接近1说明模型拟合越好。必须有真实反馈数据（实际产量+工人数+天数）才能计算，数据越多越准确。\"><InfoCircleOutlined style={{ color: '#aaa' }} /></Tooltip></span>,\n      dataIndex: 'r2_score', width: 150,\n      render: (v?: number) => {\n        if (v === undefined || v === null) return (\n          <Tooltip title=\"暂无真实反馈数据，完成预测后填写实际产量即可获得R²\">\n            <Tag color=\"default\">待反馈数据</Tag>\n          </Tooltip>\n        );\n        return (\n          <Space>\n            <Text strong style={{ color: r2Color(v), fontSize: 15 }}>{v.toFixed(4)}</Text>\n            <Tag color={v >= 0.6 ? 'green' : v >= 0.4 ? 'orange' : 'red'} style={{ fontSize: 10 }}>{r2Label(v)}</Tag>\n          </Space>\n        );\n      },\n    },\n    {\n      title: 'RMSE', dataIndex: 'test_rmse', width: 90,\n      render: (v?: number) => v != null ? <Text style={{ fontSize: 13 }}>{v.toFixed(2)}</Text> : '-',\n    },\n    {\n      title: '训练/测试样本', width: 120,\n      render: (_: any, r: ModelRecord) => (\n        <Space direction=\"vertical\" size={0}>\n          <Text style={{ fontSize: 12 }}>训练：{r.train_data_count} 条</Text>\n          <Text type=\"secondary\" style={{ fontSize: 12 }}>测试：{r.test_data_count} 条</Text>\n        </Space>\n      ),\n    },\n    {\n      title: '状态', dataIndex: 'is_active', width: 90,\n      render: (v: boolean) => <Tag color={v ? 'green' : 'default'}>{v ? '✅ 已激活' : '未激活'}</Tag>,\n    },\n    { title: '训练时间', dataIndex: 'create_time', width: 160, render: (v: string) => <Text style={{ fontSize: 12 }}>{v}</Text> },\n    {\n      title: '操作', width: 100, fixed: 'right' as const,\n      render: (_: any, r: ModelRecord) => !r.is_active && (\n        <Button type=\"primary\" size=\"small\" icon={<CheckCircleOutlined />} onClick={() => handleActivate(r.version_id)}>\n          激活\n        </Button>\n      ),\n    },\n  ];\n\n  return (\n    <div style={{ minHeight: '100vh', background: '#f0f2f5', padding: '20px 24px' }}>\n      {/* 顶栏 */}\n      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>\n        <div>\n          <Title level={3} style={{ margin: 0 }}>🤖 模型管理</Title>\n          <Text type=\"secondary\" style={{ fontSize: 13 }}>训练和管理预测模型，R² 基于真实数据计算</Text>\n        </div>\n        <Link to=\"/\"><Button icon={<HomeOutlined />}>返回首页</Button></Link>\n      </div>\n\n      {/* 当前激活模型概览 */}\n      {activeModel && (\n        <Card style={{ ...cardStyle, marginBottom: 20, background: 'linear-gradient(135deg, #e6f7ff 0%, #f0f5ff 100%)', border: '1px solid #91d5ff' }}>\n          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>\n            <ThunderboltOutlined style={{ color: '#1890ff', fontSize: 16 }} />\n            <Text strong style={{ color: '#1890ff', fontSize: 15 }}>当前激活模型</Text>\n          </div>\n          <Row gutter={[24, 0]}>\n            <Col xs={24} sm={6}>\n              <Statistic title=\"版本号\" value={activeModel.version_code} valueStyle={{ fontSize: 14, fontFamily: 'monospace' }} />\n            </Col>\n            <Col xs={24} sm={6}>\n              <Statistic\n                title=\"R² 分数\"\n                value={activeModel.r2_score != null ? activeModel.r2_score.toFixed(4) : '待反馈数据'}\n                valueStyle={{ color: r2Color(activeModel.r2_score ?? undefined), fontSize: 22 }}\n                suffix={activeModel.r2_score != null\n                  ? <span style={{ fontSize: 13, color: r2Color(activeModel.r2_score) }}>（{r2Label(activeModel.r2_score)}）</span>\n                  : <Tooltip title=\"完成预测后填写实际产量，重新训练即可获得R²\"><InfoCircleOutlined style={{ color: '#aaa', fontSize: 13 }} /></Tooltip>\n                }\n              />\n            </Col>\n            <Col xs={24} sm={6}>\n              <Statistic title=\"训练样本\" value={activeModel.train_data_count} suffix=\"条\" />\n            </Col>\n            <Col xs={24} sm={6}>\n              <Statistic title=\"测试样本\" value={activeModel.test_data_count} suffix=\"条\" />\n            </Col>\n          </Row>\n          {activeModel.remark && (\n            <Text type=\"secondary\" style={{ fontSize: 12, marginTop: 8, display: 'block' }}>\n              📝 {activeModel.remark}\n            </Text>\n          )}\n        </Card>\n      )}\n\n      {/* 训练表单 */}\n      <Card style={{ ...cardStyle, marginBottom: 20 }}>\n        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: showForm ? 20 : 0 }}>\n          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>\n            <div style={{ width: 4, height: 20, background: '#52c41a', borderRadius: 2 }} />\n            <Title level={4} style={{ margin: 0 }}>训练新模型</Title>\n          </div>\n          {!showForm\n            ? <Button type=\"primary\" icon={<PlusOutlined />} onClick={() => setShowForm(true)}>开始训练</Button>\n            : <Button icon={<ReloadOutlined />} onClick={() => { setShowForm(false); form.resetFields(); }}>收起</Button>\n          }\n        </div>\n\n        {showForm && (\n          <Form form={form} layout=\"vertical\" requiredMark={false}\n            initialValues={{ data_source: 'database', model_type: 'sciw' }}>\n\n            {training ? (\n              <div style={{ padding: '24px 0' }}>\n                <Progress percent={progress} status={progress === 100 ? 'success' : 'active'} strokeColor={{ '0%': '#108ee9', '100%': '#87d068' }} />\n                <Text type=\"secondary\" style={{ marginTop: 12, display: 'block', textAlign: 'center' }}>\n                  {progressText}\n                </Text>\n              </div>\n            ) : (\n              <>\n                <div style={{ background: '#fafafa', borderRadius: 8, padding: '16px 20px', marginBottom: 16 }}>\n                  <Text strong style={{ color: '#555', fontSize: 13, display: 'block', marginBottom: 14 }}>\n                    <DatabaseOutlined style={{ marginRight: 6 }} />数据与模型配置\n                  </Text>\n                  <Row gutter={[16, 0]}>\n                    <Col xs={24} sm={12} lg={8}>\n                      <Form.Item name=\"data_source\" label={\n                        <span>数据源 <Tooltip title=\"输入 database 使用数据库历史记录，或输入 CSV/JSON 文件路径\"><InfoCircleOutlined style={{ color: '#aaa' }} /></Tooltip></span>\n                      } rules={[{ required: true, message: '必填' }]}>\n                        <Select options={[\n                          { label: '🗄️ 数据库历史记录', value: 'database' },\n                        ]} placeholder=\"选择数据源\" />\n                      </Form.Item>\n                    </Col>\n                    <Col xs={24} sm={12} lg={8}>\n                      <Form.Item name=\"model_type\" label=\"模型算法\" rules={[{ required: true }]}>\n                        <Select options={[\n                          { label: '🧠 SCIW 自适应模型（推荐）', value: 'sciw' },\n                          { label: '🌲 随机森林', value: 'random_forest' },\n                        ]} />\n                      </Form.Item>\n                    </Col>\n                  </Row>\n                </div>\n\n                <div style={{ background: '#fafafa', borderRadius: 8, padding: '16px 20px', marginBottom: 20 }}>\n                  <Text strong style={{ color: '#555', fontSize: 13, display: 'block', marginBottom: 6 }}>\n                    <ExperimentOutlined style={{ marginRight: 6 }} />超参数配置\n                    <Text type=\"secondary\" style={{ fontWeight: 400, marginLeft: 8, fontSize: 12 }}>（可选，留空使用默认值）</Text>\n                  </Text>\n                  <Form.Item name=\"hyper_params\" style={{ marginBottom: 0 }}>\n                    <Input.TextArea\n                      rows={3}\n                      placeholder={'{\\n  \"n_estimators\": 200,\\n  \"max_depth\": 8\\n}'}\n                      style={{ fontFamily: 'monospace', fontSize: 13 }}\n                    />\n                  </Form.Item>\n                </div>\n\n                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>\n                  <Button onClick={() => { setShowForm(false); form.resetFields(); }}>取消</Button>\n                  <Button type=\"primary\" icon={<ThunderboltOutlined />} onClick={handleTrain} loading={training}>\n                    开始训练\n                  </Button>\n                </div>\n              </>\n            )}\n          </Form>\n        )}\n      </Card>\n\n      {/* 模型列表 */}\n      <Card style={cardStyle}>\n        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>\n          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>\n            <div style={{ width: 4, height: 20, background: '#52c41a', borderRadius: 2 }} />\n            <Title level={4} style={{ margin: 0 }}>模型列表</Title>\n            <Tag>{models.length} 个版本</Tag>\n          </div>\n          <Button icon={<ReloadOutlined />} onClick={loadModels} loading={loading}>刷新</Button>\n        </div>\n        <Table\n          columns={columns} dataSource={models} rowKey=\"version_id\"\n          loading={loading} size=\"middle\" scroll={{ x: 1000 }}\n          pagination={{ pageSize: 10, showSizeChanger: true, showTotal: t => `共 ${t} 个模型` }}\n          rowClassName={(r) => r.is_active ? 'ant-table-row-selected' : ''}\n        />\n      </Card>\n    </div>\n  );\n}\n",
+      "__isJSFile": true,
+      "__absFile": "E:/SCIW/prediction-frontend/src/pages/model.tsx"
+    }
+  },
+  "apiRoutes": {},
+  "hasSrcDir": true,
+  "npmClient": "cnpm",
+  "umi": {
+    "version": "4.6.46",
+    "name": "Umi",
+    "importSource": "umi",
+    "cliName": "umi"
+  },
+  "bundleStatus": {
+    "done": false
+  },
+  "mfsuBundleStatus": {
+    "done": false
+  },
+  "react": {
+    "version": "18.3.1",
+    "path": "E:\\SCIW\\prediction-frontend\\node_modules\\react"
+  },
+  "react-dom": {
+    "version": "18.3.1",
+    "path": "E:\\SCIW\\prediction-frontend\\node_modules\\react-dom"
+  },
+  "appJS": null,
+  "locale": "zh-CN",
+  "globalCSS": [],
+  "globalJS": [],
+  "overridesCSS": [],
+  "bundler": "webpack",
+  "framework": "react",
+  "typescript": {
+    "tsVersion": "5.9.3",
+    "tslibVersion": "2.8.1"
+  },
+  "faviconFiles": []
+}

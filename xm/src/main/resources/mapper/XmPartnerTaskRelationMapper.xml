@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmPartnerTaskRelationMapper">
+
+    <resultMap type="com.domain.XmPartnerTaskRelation" id="XmPartnerTaskRelationResult">
+        <result property="id" column="id" />
+        <result property="partnerId" column="partner_id" />
+        <result property="taskId" column="task_id" />
+        <result property="taskAmount" column="task_amount" />
+        <result property="assignUserId" column="assign_user_id" />
+        <result property="assignTime" column="assign_time" />
+        <result property="remark" column="remark" />
+        <result property="createTime" column="create_time" />
+        <result property="taskStatus" column="task_status" />
+        <result property="receiveTime" column="receive_time" />
+        <result property="completeTime" column="complete_time" />
+        <result property="confirmTime" column="confirm_time" />
+        <result property="reconciliationStatus" column="reconciliation_status" />
+        <result property="disputeDescription" column="dispute_description" />
+        <result property="capacityLargeWeight" column="capacity_large_weight" />
+        <result property="capacityMediumWeight" column="capacity_medium_weight" />
+        <result property="capacitySmallWeight" column="capacity_small_weight" />
+        <result property="capacityReportTime" column="capacity_report_time" />
+        <result property="handoverStatus" column="handover_status" />
+        <result property="handoverTime" column="handover_time" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="selectXmPartnerTaskRelationVo">
+        select id, partner_id, task_id, task_amount, assign_user_id, assign_time, remark, create_time,
+               task_status, receive_time, complete_time, confirm_time, reconciliation_status, dispute_description,
+               capacity_large_weight, capacity_medium_weight, capacity_small_weight, capacity_report_time,
+               handover_status, handover_time, update_time
+        from xm_partner_task_relation
+    </sql>
+
+    <select id="selectXmPartnerTaskRelationList" parameterType="com.domain.XmPartnerTaskRelation" resultMap="XmPartnerTaskRelationResult">
+        <include refid="selectXmPartnerTaskRelationVo"/>
+        <where>
+            <if test="partnerId != null and partnerId != ''"> and partner_id = #{partnerId}</if>
+            <if test="taskId != null and taskId != ''"> and task_id = #{taskId}</if>
+            <if test="assignUserId != null and assignUserId != ''"> and assign_user_id = #{assignUserId}</if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectXmPartnerTaskRelationById" parameterType="Long" resultMap="XmPartnerTaskRelationResult">
+        <include refid="selectXmPartnerTaskRelationVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="sumPartnerTaskAmountInRange" resultType="java.math.BigDecimal">
+        select ifnull(sum(r.task_amount), 0)
+        from xm_partner_task_relation r
+        left join xm_task t on t.task_id = r.task_id
+        where r.partner_id = #{partnerId}
+          <if test="startTime != null"> and t.update_time &gt;= #{startTime}</if>
+          <if test="endTime != null"> and t.update_time &lt; #{endTime}</if>
+    </select>
+
+    <insert id="insertXmPartnerTaskRelation" parameterType="com.domain.XmPartnerTaskRelation">
+        insert into xm_partner_task_relation
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="partnerId != null and partnerId != ''">partner_id,</if>
+            <if test="taskId != null and taskId != ''">task_id,</if>
+            <if test="taskAmount != null">task_amount,</if>
+            <if test="assignUserId != null and assignUserId != ''">assign_user_id,</if>
+            <if test="assignTime != null">assign_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="taskStatus != null">task_status,</if>
+            <if test="receiveTime != null">receive_time,</if>
+            <if test="completeTime != null">complete_time,</if>
+            <if test="confirmTime != null">confirm_time,</if>
+            <if test="reconciliationStatus != null">reconciliation_status,</if>
+            <if test="disputeDescription != null">dispute_description,</if>
+            <if test="capacityLargeWeight != null">capacity_large_weight,</if>
+            <if test="capacityMediumWeight != null">capacity_medium_weight,</if>
+            <if test="capacitySmallWeight != null">capacity_small_weight,</if>
+            <if test="capacityReportTime != null">capacity_report_time,</if>
+            <if test="handoverStatus != null">handover_status,</if>
+            <if test="handoverTime != null">handover_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="partnerId != null and partnerId != ''">#{partnerId},</if>
+            <if test="taskId != null and taskId != ''">#{taskId},</if>
+            <if test="taskAmount != null">#{taskAmount},</if>
+            <if test="assignUserId != null and assignUserId != ''">#{assignUserId},</if>
+            <if test="assignTime != null">#{assignTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="taskStatus != null">#{taskStatus},</if>
+            <if test="receiveTime != null">#{receiveTime},</if>
+            <if test="completeTime != null">#{completeTime},</if>
+            <if test="confirmTime != null">#{confirmTime},</if>
+            <if test="reconciliationStatus != null">#{reconciliationStatus},</if>
+            <if test="disputeDescription != null">#{disputeDescription},</if>
+            <if test="capacityLargeWeight != null">#{capacityLargeWeight},</if>
+            <if test="capacityMediumWeight != null">#{capacityMediumWeight},</if>
+            <if test="capacitySmallWeight != null">#{capacitySmallWeight},</if>
+            <if test="capacityReportTime != null">#{capacityReportTime},</if>
+            <if test="handoverStatus != null">#{handoverStatus},</if>
+            <if test="handoverTime != null">#{handoverTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateXmPartnerTaskRelation" parameterType="com.domain.XmPartnerTaskRelation">
+        update xm_partner_task_relation
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="taskAmount != null">task_amount = #{taskAmount},</if>
+            <if test="assignUserId != null">assign_user_id = #{assignUserId},</if>
+            <if test="assignTime != null">assign_time = #{assignTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="taskStatus != null">task_status = #{taskStatus},</if>
+            <if test="receiveTime != null">receive_time = #{receiveTime},</if>
+            <if test="completeTime != null">complete_time = #{completeTime},</if>
+            <if test="confirmTime != null">confirm_time = #{confirmTime},</if>
+            <if test="reconciliationStatus != null">reconciliation_status = #{reconciliationStatus},</if>
+            <if test="disputeDescription != null">dispute_description = #{disputeDescription},</if>
+            <if test="capacityLargeWeight != null">capacity_large_weight = #{capacityLargeWeight},</if>
+            <if test="capacityMediumWeight != null">capacity_medium_weight = #{capacityMediumWeight},</if>
+            <if test="capacitySmallWeight != null">capacity_small_weight = #{capacitySmallWeight},</if>
+            <if test="capacityReportTime != null">capacity_report_time = #{capacityReportTime},</if>
+            <if test="handoverStatus != null">handover_status = #{handoverStatus},</if>
+            <if test="handoverTime != null">handover_time = #{handoverTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteXmPartnerTaskRelationById" parameterType="Long">
+        delete from xm_partner_task_relation where id = #{id}
+    </delete>
+
+    <delete id="deleteXmPartnerTaskRelationByIds" parameterType="Long">
+        delete from xm_partner_task_relation where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

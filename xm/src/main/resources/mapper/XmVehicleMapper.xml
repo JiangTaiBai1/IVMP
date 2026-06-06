@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmVehicleMapper">
+
+    <resultMap type="com.domain.XmVehicle" id="XmVehicleResult">
+        <result property="vehicleId"           column="vehicle_id"            />
+        <result property="plateNumber"         column="plate_number"          />
+        <result property="vehicleType"         column="vehicle_type"          />
+        <result property="model"               column="model"                 />
+        <result property="loadCapacity"        column="load_capacity"         />
+        <result property="status"              column="status"                />
+        <result property="ownerType"           column="owner_type"            />
+        <result property="driverId"            column="driver_id"             />
+        <result property="purchaseDate"        column="purchase_date"         />
+        <result property="maintenanceDate"     column="maintenance_date"      />
+        <result property="nextMaintenanceDate" column="next_maintenance_date" />
+        <result property="remark"              column="remark"                />
+        <result property="createTime"          column="create_time"           />
+        <result property="updateTime"          column="update_time"           />
+    </resultMap>
+
+    <sql id="selectXmVehicleVo">
+        select vehicle_id, plate_number, vehicle_type, model, load_capacity,
+               status, owner_type, driver_id, purchase_date, maintenance_date,
+               next_maintenance_date, remark, create_time, update_time
+        from xm_vehicle
+    </sql>
+
+    <select id="selectXmVehicleList" parameterType="com.domain.XmVehicle" resultMap="XmVehicleResult">
+        <include refid="selectXmVehicleVo"/>
+        <where>
+            <if test="plateNumber != null and plateNumber != ''"> and plate_number like concat('%', #{plateNumber}, '%')</if>
+            <if test="vehicleType != null and vehicleType != ''"> and vehicle_type = #{vehicleType}</if>
+            <if test="model != null and model != ''"> and model like concat('%', #{model}, '%')</if>
+            <if test="status != null and status != ''"> and status = #{status}</if>
+            <if test="ownerType != null and ownerType != ''"> and owner_type = #{ownerType}</if>
+            <if test="driverId != null and driverId != ''"> and driver_id = #{driverId}</if>
+            <if test="keyword != null and keyword != ''">
+                and (plate_number like concat('%', #{keyword}, '%')
+                    or model like concat('%', #{keyword}, '%')
+                    or driver_id like concat('%', #{keyword}, '%'))
+            </if>
+        </where>
+    </select>
+
+    <select id="selectXmVehicleByVehicleId" parameterType="String" resultMap="XmVehicleResult">
+        <include refid="selectXmVehicleVo"/>
+        where vehicle_id = #{vehicleId}
+    </select>
+
+    <insert id="insertXmVehicle" parameterType="com.domain.XmVehicle">
+        insert into xm_vehicle
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="vehicleId != null">vehicle_id,</if>
+            <if test="plateNumber != null and plateNumber != ''">plate_number,</if>
+            <if test="vehicleType != null and vehicleType != ''">vehicle_type,</if>
+            <if test="model != null and model != ''">model,</if>
+            <if test="loadCapacity != null">load_capacity,</if>
+            <if test="status != null">status,</if>
+            <if test="ownerType != null">owner_type,</if>
+            <if test="driverId != null">driver_id,</if>
+            <if test="purchaseDate != null">purchase_date,</if>
+            <if test="maintenanceDate != null">maintenance_date,</if>
+            <if test="nextMaintenanceDate != null">next_maintenance_date,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="vehicleId != null">#{vehicleId},</if>
+            <if test="plateNumber != null and plateNumber != ''">#{plateNumber},</if>
+            <if test="vehicleType != null and vehicleType != ''">#{vehicleType},</if>
+            <if test="model != null and model != ''">#{model},</if>
+            <if test="loadCapacity != null">#{loadCapacity},</if>
+            <if test="status != null">#{status},</if>
+            <if test="ownerType != null">#{ownerType},</if>
+            <if test="driverId != null">#{driverId},</if>
+            <if test="purchaseDate != null">#{purchaseDate},</if>
+            <if test="maintenanceDate != null">#{maintenanceDate},</if>
+            <if test="nextMaintenanceDate != null">#{nextMaintenanceDate},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmVehicle" parameterType="com.domain.XmVehicle">
+        update xm_vehicle
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="plateNumber != null and plateNumber != ''">plate_number = #{plateNumber},</if>
+            <if test="vehicleType != null and vehicleType != ''">vehicle_type = #{vehicleType},</if>
+            <if test="model != null and model != ''">model = #{model},</if>
+            <if test="loadCapacity != null">load_capacity = #{loadCapacity},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="ownerType != null">owner_type = #{ownerType},</if>
+            <if test="driverId != null">driver_id = #{driverId},</if>
+            <if test="purchaseDate != null">purchase_date = #{purchaseDate},</if>
+            <if test="maintenanceDate != null">maintenance_date = #{maintenanceDate},</if>
+            <if test="nextMaintenanceDate != null">next_maintenance_date = #{nextMaintenanceDate},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where vehicle_id = #{vehicleId}
+    </update>
+
+    <delete id="deleteXmVehicleByVehicleId" parameterType="String">
+        delete from xm_vehicle where vehicle_id = #{vehicleId}
+    </delete>
+
+    <delete id="deleteXmVehicleByVehicleIds" parameterType="String">
+        delete from xm_vehicle where vehicle_id in
+        <foreach item="vehicleId" collection="array" open="(" separator="," close=")">
+            #{vehicleId}
+        </foreach>
+    </delete>
+
+</mapper>

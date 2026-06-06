@@ -1,0 +1,15 @@
+.grade-legend {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.grade-details {
+  margin-top: 16px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+}
+
+.grade-details .ant-list-item {
+  padding: 8px 0;
+}

@@ -1,0 +1,54 @@
+.loss-analysis-container {
+  padding: 20px;
+}
+
+.filter-section {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.chart-section {
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.detail-section {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #e8e8e8;
+}
+
+.detail-section .ant-table {
+  margin-top: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.detail-section .ant-table-thead>tr>th {
+  background-color: #f0f2f5;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .loss-analysis-container {
+    padding: 10px;
+  }
+
+  .chart-section {
+    padding: 10px;
+  }
+
+  .filter-section {
+    justify-content: flex-start;
+  }
+
+  .detail-section {
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+}

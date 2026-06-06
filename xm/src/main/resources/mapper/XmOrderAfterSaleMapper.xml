@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmOrderAfterSaleMapper">
+
+    <resultMap type="com.domain.XmOrderAfterSale" id="XmOrderAfterSaleResult">
+        <result property="afterSaleId" column="after_sale_id" />
+        <result property="orderId" column="order_id" />
+        <result property="afterSaleType" column="after_sale_type" />
+        <result property="afterSaleStatus" column="after_sale_status" />
+        <result property="applyReason" column="apply_reason" />
+        <result property="applyTime" column="apply_time" />
+        <result property="processTime" column="process_time" />
+        <result property="refundAmount" column="refund_amount" />
+        <result property="handlerUserId" column="handler_user_id" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="selectXmOrderAfterSaleVo">
+        select after_sale_id, order_id, after_sale_type, after_sale_status, apply_reason, apply_time, process_time,
+               refund_amount, handler_user_id, create_time, update_time
+        from xm_order_after_sale
+    </sql>
+
+    <select id="selectXmOrderAfterSaleByAfterSaleId" parameterType="String" resultMap="XmOrderAfterSaleResult">
+        <include refid="selectXmOrderAfterSaleVo"/>
+        where after_sale_id = #{afterSaleId}
+    </select>
+
+    <select id="selectXmOrderAfterSaleList" parameterType="com.domain.XmOrderAfterSale" resultMap="XmOrderAfterSaleResult">
+        <include refid="selectXmOrderAfterSaleVo"/>
+        <where>
+            <if test="afterSaleId != null and afterSaleId != ''"> and after_sale_id = #{afterSaleId}</if>
+            <if test="orderId != null and orderId != ''"> and order_id = #{orderId}</if>
+            <if test="afterSaleType != null and afterSaleType != ''"> and after_sale_type = #{afterSaleType}</if>
+            <if test="afterSaleStatus != null and afterSaleStatus != ''"> and after_sale_status = #{afterSaleStatus}</if>
+        </where>
+        order by apply_time desc
+    </select>
+
+    <insert id="insertXmOrderAfterSale" parameterType="com.domain.XmOrderAfterSale">
+        insert into xm_order_after_sale
+        (after_sale_id, order_id, after_sale_type, after_sale_status, apply_reason, apply_time, process_time,
+         refund_amount, handler_user_id, create_time, update_time)
+        values
+        (#{afterSaleId}, #{orderId}, #{afterSaleType}, #{afterSaleStatus}, #{applyReason}, #{applyTime}, #{processTime},
+         #{refundAmount}, #{handlerUserId}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="updateXmOrderAfterSale" parameterType="com.domain.XmOrderAfterSale">
+        update xm_order_after_sale
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="orderId != null and orderId != ''">order_id = #{orderId},</if>
+            <if test="afterSaleType != null and afterSaleType != ''">after_sale_type = #{afterSaleType},</if>
+            <if test="afterSaleStatus != null and afterSaleStatus != ''">after_sale_status = #{afterSaleStatus},</if>
+            <if test="applyReason != null">apply_reason = #{applyReason},</if>
+            <if test="applyTime != null">apply_time = #{applyTime},</if>
+            <if test="processTime != null">process_time = #{processTime},</if>
+            <if test="refundAmount != null">refund_amount = #{refundAmount},</if>
+            <if test="handlerUserId != null">handler_user_id = #{handlerUserId},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where after_sale_id = #{afterSaleId}
+    </update>
+
+    <delete id="deleteXmOrderAfterSaleByAfterSaleId" parameterType="String">
+        delete from xm_order_after_sale where after_sale_id = #{afterSaleId}
+    </delete>
+
+    <delete id="deleteXmOrderAfterSaleByAfterSaleIds" parameterType="String">
+        delete from xm_order_after_sale where after_sale_id in
+        <foreach item="afterSaleId" collection="array" open="(" separator="," close=")">
+            #{afterSaleId}
+        </foreach>
+    </delete>
+
+</mapper>

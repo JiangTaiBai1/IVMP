@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmTransportNodeMapper">
+
+    <resultMap type="com.domain.XmTransportNode" id="XmTransportNodeResult">
+        <result property="nodeId" column="node_id"/>
+        <result property="transportTaskId" column="transport_task_id"/>
+        <result property="nodeType" column="node_type"/>
+        <result property="nodeTime" column="node_time"/>
+        <result property="location" column="location"/>
+        <result property="operatorUserId" column="operator_user_id"/>
+        <result property="remark" column="remark"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectXmTransportNodeVo">
+        select node_id, transport_task_id, node_type, node_time, location, operator_user_id,
+               remark, create_time, update_time
+        from xm_transport_node
+    </sql>
+
+    <select id="selectXmTransportNodeByNodeId" parameterType="String" resultMap="XmTransportNodeResult">
+        <include refid="selectXmTransportNodeVo"/>
+        where node_id = #{nodeId}
+    </select>
+
+    <select id="selectXmTransportNodeList" parameterType="com.domain.XmTransportNode" resultMap="XmTransportNodeResult">
+        <include refid="selectXmTransportNodeVo"/>
+        <where>
+            <if test="nodeId != null and nodeId != ''"> and node_id = #{nodeId}</if>
+            <if test="transportTaskId != null and transportTaskId != ''"> and transport_task_id = #{transportTaskId}</if>
+            <if test="nodeType != null and nodeType != ''"> and node_type = #{nodeType}</if>
+            <if test="operatorUserId != null and operatorUserId != ''"> and operator_user_id = #{operatorUserId}</if>
+        </where>
+        order by node_time asc, create_time asc
+    </select>
+
+    <insert id="insertXmTransportNode" parameterType="com.domain.XmTransportNode">
+        insert into xm_transport_node
+        (node_id, transport_task_id, node_type, node_time, location, operator_user_id,
+         remark, create_time, update_time)
+        values
+        (#{nodeId}, #{transportTaskId}, #{nodeType}, #{nodeTime}, #{location}, #{operatorUserId},
+         #{remark}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="updateXmTransportNode" parameterType="com.domain.XmTransportNode">
+        update xm_transport_node
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="transportTaskId != null">transport_task_id = #{transportTaskId},</if>
+            <if test="nodeType != null">node_type = #{nodeType},</if>
+            <if test="nodeTime != null">node_time = #{nodeTime},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="operatorUserId != null">operator_user_id = #{operatorUserId},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where node_id = #{nodeId}
+    </update>
+
+    <delete id="deleteXmTransportNodeByNodeId" parameterType="String">
+        delete from xm_transport_node where node_id = #{nodeId}
+    </delete>
+
+    <delete id="deleteXmTransportNodeByNodeIds" parameterType="String">
+        delete from xm_transport_node where node_id in
+        <foreach item="nodeId" collection="array" open="(" separator="," close=")">
+            #{nodeId}
+        </foreach>
+    </delete>
+
+</mapper>

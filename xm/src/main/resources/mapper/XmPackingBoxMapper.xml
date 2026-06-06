@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmPackingBoxMapper">
+
+    <resultMap type="com.domain.XmPackingBox" id="XmPackingBoxResult">
+        <result property="boxId" column="box_id"/>
+        <result property="taskId" column="task_id"/>
+        <result property="boxCode" column="box_code"/>
+        <result property="packingSpec" column="packing_spec"/>
+        <result property="quantity" column="quantity"/>
+        <result property="netWeight" column="net_weight"/>
+        <result property="grossWeight" column="gross_weight"/>
+        <result property="currentHolderUserId" column="current_holder_user_id"/>
+        <result property="boxStatus" column="box_status"/>
+        <result property="packTime" column="pack_time"/>
+        <result property="remark" column="remark"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectXmPackingBoxVo">
+        select box_id, task_id, box_code, packing_spec, quantity, net_weight, gross_weight,
+               current_holder_user_id, box_status, pack_time, remark, create_time, update_time
+        from xm_packing_box
+    </sql>
+
+    <select id="selectXmPackingBoxByBoxId" parameterType="String" resultMap="XmPackingBoxResult">
+        <include refid="selectXmPackingBoxVo"/>
+        where box_id = #{boxId}
+    </select>
+
+    <select id="selectXmPackingBoxByBoxCode" parameterType="String" resultMap="XmPackingBoxResult">
+        <include refid="selectXmPackingBoxVo"/>
+        where box_code = #{boxCode}
+        limit 1
+    </select>
+
+    <select id="selectXmPackingBoxList" parameterType="com.domain.XmPackingBox" resultMap="XmPackingBoxResult">
+        <include refid="selectXmPackingBoxVo"/>
+        <where>
+            <if test="boxId != null and boxId != ''"> and box_id = #{boxId}</if>
+            <if test="taskId != null and taskId != ''"> and task_id = #{taskId}</if>
+            <if test="boxCode != null and boxCode != ''"> and box_code like concat('%', #{boxCode}, '%')</if>
+            <if test="packingSpec != null and packingSpec != ''"> and packing_spec = #{packingSpec}</if>
+            <if test="currentHolderUserId != null and currentHolderUserId != ''"> and current_holder_user_id = #{currentHolderUserId}</if>
+            <if test="boxStatus != null and boxStatus != ''"> and box_status = #{boxStatus}</if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <insert id="insertXmPackingBox" parameterType="com.domain.XmPackingBox">
+        insert into xm_packing_box
+        (box_id, task_id, box_code, packing_spec, quantity, net_weight, gross_weight,
+         current_holder_user_id, box_status, pack_time, remark, create_time, update_time)
+        values
+        (#{boxId}, #{taskId}, #{boxCode}, #{packingSpec}, #{quantity}, #{netWeight}, #{grossWeight},
+         #{currentHolderUserId}, #{boxStatus}, #{packTime}, #{remark}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="updateXmPackingBox" parameterType="com.domain.XmPackingBox">
+        update xm_packing_box
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="taskId != null">task_id = #{taskId},</if>
+            <if test="boxCode != null">box_code = #{boxCode},</if>
+            <if test="packingSpec != null">packing_spec = #{packingSpec},</if>
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="netWeight != null">net_weight = #{netWeight},</if>
+            <if test="grossWeight != null">gross_weight = #{grossWeight},</if>
+            <if test="currentHolderUserId != null">current_holder_user_id = #{currentHolderUserId},</if>
+            <if test="boxStatus != null">box_status = #{boxStatus},</if>
+            <if test="packTime != null">pack_time = #{packTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where box_id = #{boxId}
+    </update>
+
+    <delete id="deleteXmPackingBoxByBoxId" parameterType="String">
+        delete from xm_packing_box where box_id = #{boxId}
+    </delete>
+
+    <delete id="deleteXmPackingBoxByBoxIds" parameterType="String">
+        delete from xm_packing_box where box_id in
+        <foreach item="boxId" collection="array" open="(" separator="," close=")">
+            #{boxId}
+        </foreach>
+    </delete>
+
+</mapper>

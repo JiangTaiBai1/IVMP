@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmSysRolePermissionMapper">
+    
+    <resultMap type="com.domain.XmSysRolePermission" id="XmSysRolePermissionResult">
+        <result property="id"    column="id"    />
+        <result property="roleId"    column="role_id"    />
+        <result property="permissionId"    column="permission_id"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectXmSysRolePermissionVo">
+        select id, role_id, permission_id, create_time from xm_sys_role_permission
+    </sql>
+
+    <select id="selectXmSysRolePermissionList" parameterType="com.domain.XmSysRolePermission" resultMap="XmSysRolePermissionResult">
+        <include refid="selectXmSysRolePermissionVo"/>
+        <where>  
+            <if test="roleId != null  and roleId != ''"> and role_id = #{roleId}</if>
+            <if test="permissionId != null  and permissionId != ''"> and permission_id = #{permissionId}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmSysRolePermissionById" parameterType="Long" resultMap="XmSysRolePermissionResult">
+        <include refid="selectXmSysRolePermissionVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertXmSysRolePermission" parameterType="com.domain.XmSysRolePermission" useGeneratedKeys="true" keyProperty="id">
+        insert into xm_sys_role_permission
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="roleId != null and roleId != ''">role_id,</if>
+            <if test="permissionId != null and permissionId != ''">permission_id,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="roleId != null and roleId != ''">#{roleId},</if>
+            <if test="permissionId != null and permissionId != ''">#{permissionId},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmSysRolePermission" parameterType="com.domain.XmSysRolePermission">
+        update xm_sys_role_permission
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="roleId != null and roleId != ''">role_id = #{roleId},</if>
+            <if test="permissionId != null and permissionId != ''">permission_id = #{permissionId},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteXmSysRolePermissionById" parameterType="Long">
+        delete from xm_sys_role_permission where id = #{id}
+    </delete>
+
+    <delete id="deleteXmSysRolePermissionByIds" parameterType="String">
+        delete from xm_sys_role_permission where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectPermissionIdsByRoleId" parameterType="String" resultType="String">
+        select p.permission_id 
+        from xm_sys_role_permission rp 
+        left join xm_sys_permission p on rp.permission_id = p.permission_id 
+        where rp.role_id = #{roleId}
+    </select>
+</mapper>

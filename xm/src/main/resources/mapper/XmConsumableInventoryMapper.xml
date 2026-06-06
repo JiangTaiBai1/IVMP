@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmConsumableInventoryMapper">
+    
+    <resultMap type="com.domain.XmConsumableInventory" id="XmConsumableInventoryResult">
+        <result property="inventoryId"    column="inventory_id"    />
+        <result property="consumableType"    column="consumable_type"    />
+        <result property="consumableSpec"    column="consumable_spec"    />
+        <result property="consumableQuantity"    column="consumable_quantity"    />
+        <result property="storageLocation"    column="storage_location"    />
+        <result property="updateUserId"    column="update_user_id"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectXmConsumableInventoryVo">
+        select inventory_id, consumable_type, consumable_spec, consumable_quantity, storage_location, update_user_id, update_time from xm_consumable_inventory
+    </sql>
+
+    <select id="selectXmConsumableInventoryList" parameterType="com.domain.XmConsumableInventory" resultMap="XmConsumableInventoryResult">
+        <include refid="selectXmConsumableInventoryVo"/>
+        <where>  
+            <if test="consumableType != null  and consumableType != ''"> and consumable_type = #{consumableType}</if>
+            <if test="consumableSpec != null  and consumableSpec != ''"> and consumable_spec = #{consumableSpec}</if>
+            <if test="consumableQuantity != null "> and consumable_quantity = #{consumableQuantity}</if>
+            <if test="storageLocation != null  and storageLocation != ''"> and storage_location = #{storageLocation}</if>
+            <if test="updateUserId != null  and updateUserId != ''"> and update_user_id = #{updateUserId}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmConsumableInventoryByInventoryId" parameterType="String" resultMap="XmConsumableInventoryResult">
+        <include refid="selectXmConsumableInventoryVo"/>
+        where inventory_id = #{inventoryId}
+    </select>
+
+    <select id="selectXmConsumableInventoryByInventoryIdForUpdate" parameterType="String" resultMap="XmConsumableInventoryResult">
+        <include refid="selectXmConsumableInventoryVo"/>
+        where inventory_id = #{inventoryId}
+        for update
+    </select>
+
+    <insert id="insertXmConsumableInventory" parameterType="com.domain.XmConsumableInventory">
+        insert into xm_consumable_inventory
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="inventoryId != null">inventory_id,</if>
+            <if test="consumableType != null and consumableType != ''">consumable_type,</if>
+            <if test="consumableSpec != null and consumableSpec != ''">consumable_spec,</if>
+            <if test="consumableQuantity != null">consumable_quantity,</if>
+            <if test="storageLocation != null and storageLocation != ''">storage_location,</if>
+            <if test="updateUserId != null and updateUserId != ''">update_user_id,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="inventoryId != null">#{inventoryId},</if>
+            <if test="consumableType != null and consumableType != ''">#{consumableType},</if>
+            <if test="consumableSpec != null and consumableSpec != ''">#{consumableSpec},</if>
+            <if test="consumableQuantity != null">#{consumableQuantity},</if>
+            <if test="storageLocation != null and storageLocation != ''">#{storageLocation},</if>
+            <if test="updateUserId != null and updateUserId != ''">#{updateUserId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmConsumableInventory" parameterType="com.domain.XmConsumableInventory">
+        update xm_consumable_inventory
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="consumableType != null and consumableType != ''">consumable_type = #{consumableType},</if>
+            <if test="consumableSpec != null and consumableSpec != ''">consumable_spec = #{consumableSpec},</if>
+            <if test="consumableQuantity != null">consumable_quantity = #{consumableQuantity},</if>
+            <if test="storageLocation != null and storageLocation != ''">storage_location = #{storageLocation},</if>
+            <if test="updateUserId != null and updateUserId != ''">update_user_id = #{updateUserId},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where inventory_id = #{inventoryId}
+    </update>
+
+    <update id="decreaseConsumableQuantity">
+        update xm_consumable_inventory
+        set consumable_quantity = consumable_quantity - #{decreaseQuantity},
+            update_user_id = #{updateUserId},
+            update_time = #{updateTime}
+        where inventory_id = #{inventoryId}
+          and consumable_quantity >= #{decreaseQuantity}
+    </update>
+
+    <delete id="deleteXmConsumableInventoryByInventoryId" parameterType="String">
+        delete from xm_consumable_inventory where inventory_id = #{inventoryId}
+    </delete>
+
+    <delete id="deleteXmConsumableInventoryByInventoryIds" parameterType="String">
+        delete from xm_consumable_inventory where inventory_id in 
+        <foreach item="inventoryId" collection="array" open="(" separator="," close=")">
+            #{inventoryId}
+        </foreach>
+    </delete>
+</mapper>

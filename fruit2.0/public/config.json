@@ -1,0 +1,4 @@
+{
+  "AI_SERVICE_URL": "ws://localhost:5008",
+  "AI_SERVICE_HTTP_URL": "http://localhost:5008"
+}

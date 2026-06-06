@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmOrderReceiveMapper">
+    
+    <resultMap type="com.domain.XmOrderReceive" id="XmOrderReceiveResult">
+        <result property="receiveId"    column="receive_id"    />
+        <result property="orderId"    column="order_id"    />
+        <result property="receiverName"    column="receiver_name"    />
+        <result property="receiverPhone"    column="receiver_phone"    />
+        <result property="receiverAddress"    column="receiver_address"    />
+        <result property="senderName"    column="sender_name"    />
+        <result property="senderPhone"    column="sender_phone"    />
+        <result property="senderAddress"    column="sender_address"    />
+    </resultMap>
+
+    <sql id="selectXmOrderReceiveVo">
+        select receive_id, order_id, receiver_name, receiver_phone, receiver_address, sender_name, sender_phone, sender_address from xm_order_receive
+    </sql>
+
+    <select id="selectXmOrderReceiveList" parameterType="com.domain.XmOrderReceive" resultMap="XmOrderReceiveResult">
+        <include refid="selectXmOrderReceiveVo"/>
+        <where>  
+            <if test="orderId != null  and orderId != ''"> and order_id = #{orderId}</if>
+            <if test="receiverName != null  and receiverName != ''"> and receiver_name like concat('%', #{receiverName}, '%')</if>
+            <if test="receiverPhone != null  and receiverPhone != ''"> and receiver_phone = #{receiverPhone}</if>
+            <if test="receiverAddress != null  and receiverAddress != ''"> and receiver_address = #{receiverAddress}</if>
+            <if test="senderName != null  and senderName != ''"> and sender_name like concat('%', #{senderName}, '%')</if>
+            <if test="senderPhone != null  and senderPhone != ''"> and sender_phone = #{senderPhone}</if>
+            <if test="senderAddress != null  and senderAddress != ''"> and sender_address = #{senderAddress}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmOrderReceiveByReceiveId" parameterType="Long" resultMap="XmOrderReceiveResult">
+        <include refid="selectXmOrderReceiveVo"/>
+        where receive_id = #{receiveId}
+    </select>
+
+    <insert id="insertXmOrderReceive" parameterType="com.domain.XmOrderReceive" useGeneratedKeys="true" keyProperty="receiveId">
+        insert into xm_order_receive
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="orderId != null and orderId != ''">order_id,</if>
+            <if test="receiverName != null and receiverName != ''">receiver_name,</if>
+            <if test="receiverPhone != null and receiverPhone != ''">receiver_phone,</if>
+            <if test="receiverAddress != null and receiverAddress != ''">receiver_address,</if>
+            <if test="senderName != null and senderName != ''">sender_name,</if>
+            <if test="senderPhone != null and senderPhone != ''">sender_phone,</if>
+            <if test="senderAddress != null and senderAddress != ''">sender_address,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="orderId != null and orderId != ''">#{orderId},</if>
+            <if test="receiverName != null and receiverName != ''">#{receiverName},</if>
+            <if test="receiverPhone != null and receiverPhone != ''">#{receiverPhone},</if>
+            <if test="receiverAddress != null and receiverAddress != ''">#{receiverAddress},</if>
+            <if test="senderName != null and senderName != ''">#{senderName},</if>
+            <if test="senderPhone != null and senderPhone != ''">#{senderPhone},</if>
+            <if test="senderAddress != null and senderAddress != ''">#{senderAddress},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmOrderReceive" parameterType="com.domain.XmOrderReceive">
+        update xm_order_receive
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="orderId != null and orderId != ''">order_id = #{orderId},</if>
+            <if test="receiverName != null and receiverName != ''">receiver_name = #{receiverName},</if>
+            <if test="receiverPhone != null and receiverPhone != ''">receiver_phone = #{receiverPhone},</if>
+            <if test="receiverAddress != null and receiverAddress != ''">receiver_address = #{receiverAddress},</if>
+            <if test="senderName != null and senderName != ''">sender_name = #{senderName},</if>
+            <if test="senderPhone != null and senderPhone != ''">sender_phone = #{senderPhone},</if>
+            <if test="senderAddress != null and senderAddress != ''">sender_address = #{senderAddress},</if>
+        </trim>
+        where receive_id = #{receiveId}
+    </update>
+
+    <delete id="deleteXmOrderReceiveByReceiveId" parameterType="Long">
+        delete from xm_order_receive where receive_id = #{receiveId}
+    </delete>
+
+    <delete id="deleteXmOrderReceiveByReceiveIds" parameterType="String">
+        delete from xm_order_receive where receive_id in 
+        <foreach item="receiveId" collection="array" open="(" separator="," close=")">
+            #{receiveId}
+        </foreach>
+    </delete>
+</mapper>

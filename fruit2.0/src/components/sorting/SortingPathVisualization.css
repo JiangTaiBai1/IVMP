@@ -1,0 +1,101 @@
+.sorting-path-container {
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+}
+
+.sorting-path-container h4 {
+  margin: 0 0 16px 0;
+  color: #333;
+  font-weight: 600;
+}
+
+.path-svg-container {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  border: 1px solid #e8e8e8;
+  border-radius: 4px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.path-svg-container svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 流动动画 */
+@keyframes flow {
+  0% {
+    stroke-dashoffset: 15;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.path-flow {
+  animation-fill-mode: forwards;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+/* 图例样式 */
+.path-legend {
+  display: flex;
+  gap: 20px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e8e8e8;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #666;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid #e8e8e8;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .sorting-path-container {
+    padding: 16px;
+  }
+
+  .path-svg-container {
+    height: 300px;
+  }
+
+  .path-legend {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .legend-item {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .path-svg-container {
+    height: 250px;
+  }
+
+  .sorting-path-container h4 {
+    font-size: 14px;
+  }
+}

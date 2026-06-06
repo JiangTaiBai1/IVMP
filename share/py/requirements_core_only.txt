@@ -1,0 +1,6 @@
+# 核心Web服务依赖（不包含科学计算包）
+fastapi
+uvicorn
+pydantic
+mysql-connector-python
+python-dotenv

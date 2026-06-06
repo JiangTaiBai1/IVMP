@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmDashboardMapper">
+
+    <select id="selectOrderCount" resultType="java.lang.Long">
+        select count(1) from xm_order_main
+    </select>
+
+    <select id="selectOrderTotalAmount" resultType="java.math.BigDecimal">
+        select ifnull(sum(total_amount), 0) from xm_order_main
+    </select>
+
+    <select id="selectOrderStatusCounts" resultType="com.domain.vo.XmKeyValueCountVo">
+        select ifnull(order_status, '') as `key`, count(1) as `count`
+        from xm_order_main
+        group by order_status
+        order by count(1) desc
+    </select>
+
+    <select id="selectPayStatusCounts" resultType="com.domain.vo.XmKeyValueCountVo">
+        select ifnull(pay_status, '') as `key`, count(1) as `count`
+        from xm_order_main
+        group by pay_status
+        order by count(1) desc
+    </select>
+
+    <select id="selectTaskCount" resultType="java.lang.Long">
+        select count(1) from xm_task
+    </select>
+
+    <select id="selectTaskTypeCounts" resultType="com.domain.vo.XmKeyValueCountVo">
+        select ifnull(task_type, '') as `key`, count(1) as `count`
+        from xm_task
+        group by task_type
+        order by count(1) desc
+    </select>
+
+    <select id="selectFruitInventoryQuantityTotal" resultType="java.lang.Long">
+        select ifnull(sum(fruit_quantity), 0) from xm_fruit_inventory
+    </select>
+
+    <select id="selectLossQuantityTotal" resultType="java.math.BigDecimal">
+        select ifnull(sum(loss_quantity), 0) from xm_loss_record
+    </select>
+
+    <select id="selectTodayAttendanceCount" resultType="java.lang.Long">
+        select ifnull(count(1), 0)
+        from xm_attendance_record
+        where date(punch_date) = curdate()
+    </select>
+
+    <select id="selectAfterSaleCount" resultType="java.lang.Long">
+        select ifnull(count(1), 0) from xm_order_after_sale
+    </select>
+
+    <select id="selectAfterSaleStatusCounts" resultType="com.domain.vo.XmKeyValueCountVo">
+        select ifnull(after_sale_status, '') as `key`, count(1) as `count`
+        from xm_order_after_sale
+        group by after_sale_status
+        order by count(1) desc
+    </select>
+
+    <select id="selectOrderTrendByDay" resultType="com.domain.vo.XmOrderTrendVo">
+        select
+            date_format(order_time, '%Y-%m-%d') as timeLabel,
+            count(1) as orderCount,
+            ifnull(sum(total_amount), 0) as orderAmount
+        from xm_order_main
+        where order_time >= date_sub(curdate(), interval 30 day)
+        group by date_format(order_time, '%Y-%m-%d')
+        order by timeLabel asc
+    </select>
+
+    <select id="selectOrderTrendByMonth" resultType="com.domain.vo.XmOrderTrendVo">
+        select
+            date_format(order_time, '%Y-%m') as timeLabel,
+            count(1) as orderCount,
+            ifnull(sum(total_amount), 0) as orderAmount
+        from xm_order_main
+        where order_time >= date_sub(curdate(), interval 12 month)
+        group by date_format(order_time, '%Y-%m')
+        order by timeLabel asc
+    </select>
+
+    <select id="selectProvinceOrderDistribution" resultType="com.domain.vo.XmKeyValueCountVo">
+        SELECT IFNULL(channel, '未知') as `key`, COUNT(*) as count
+        FROM xm_order_main
+        GROUP BY channel
+    </select>
+    
+    <select id="selectProvinceStats" resultType="com.domain.vo.XmKeyValueCountVo">
+        SELECT 
+            IFNULL(channel, '未知') as `key`,
+            COUNT(1) as count
+        FROM xm_order_main
+        GROUP BY channel
+    </select>
+
+    <select id="selectMetrics" resultType="com.mapper.XmDashboardMapper$MetricsData">
+        SELECT 
+            COUNT(*) as totalOrders,
+            IFNULL(AVG(total_amount), 0) as avgPrice,
+            IFNULL(SUM(total_amount), 0) as totalRevenue,
+            0 as totalWeight
+        FROM xm_order_main
+    </select>
+
+    <select id="selectRecentOrderLogs" resultType="com.domain.vo.XmDashboardKpiVo$OrderLogData">
+        SELECT 
+            m.order_id as orderId,
+            m.order_status as orderStatus,
+            DATE_FORMAT(m.order_time, '%Y-%m-%d %H:%i:%s') as updateTime,
+            IFNULL(r.receiver_name, m.customer_name) as receiverName,
+            IFNULL(r.receiver_phone, '') as receiverPhone,
+            IFNULL(r.receiver_address, '') as receiverAddress
+        FROM xm_order_main m
+        LEFT JOIN xm_order_receive r ON m.order_id = r.order_id
+        ORDER BY m.order_time DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="selectFinancialTrend" resultType="com.mapper.XmDashboardMapper$FinancialTrendData">
+        SELECT 
+            DATE_FORMAT(create_time, '%Y-%m') as month,
+            IFNULL(SUM(CASE WHEN entry_type = 'INCOME' THEN amount ELSE 0 END), 0) as revenue,
+            IFNULL(SUM(CASE WHEN entry_type = 'EXPENSE' THEN amount ELSE 0 END), 0) as expenses,
+            IFNULL(SUM(CASE WHEN entry_type = 'INCOME' THEN amount ELSE -amount END), 0) as profit
+        FROM xm_finance_ledger_entry
+        GROUP BY DATE_FORMAT(create_time, '%Y-%m')
+        ORDER BY month DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="selectLandPlots" resultType="com.domain.vo.XmDashboardKpiVo$LandPlotData">
+        SELECT 
+            plan_id as id,
+            IFNULL(task_batch, plan_id) as name,
+            IFNULL(total_task_quantity, 0) as area,
+            IFNULL(estimated_yield, 0) as yield_,
+            '水果' as fruitType,
+            '1' as status
+        FROM xm_task_plan
+        LIMIT #{limit}
+    </select>
+
+    <select id="selectInventoryData" resultType="com.domain.vo.XmDashboardKpiVo$InventoryData">
+        SELECT 
+            inventory_id as id,
+            IFNULL(product_name, fruit_type) as name,
+            fruit_quantity as current,
+            fruit_quantity as threshold,
+            IFNULL(unit, 'kg') as unit
+        FROM xm_fruit_inventory
+    </select>
+
+    <select id="selectLossRateData" resultType="com.domain.vo.XmDashboardKpiVo$LossRateData">
+        SELECT 
+            '采摘损耗' as name,
+            IFNULL(AVG(loss_quantity), 0) as value
+        FROM xm_loss_record
+        UNION ALL
+        SELECT 
+            '运输损耗' as name,
+            0.5 as value
+        UNION ALL
+        SELECT 
+            '分果损耗' as name,
+            1.0 as value
+        UNION ALL
+        SELECT 
+            '打包损耗' as name,
+            0.3 as value
+    </select>
+
+    <select id="selectEmployeeCountByRole" resultType="com.mapper.XmDashboardMapper$EmployeeCountData">
+        SELECT 
+            IFNULL(role_id, '0') as roleKey,
+            COUNT(1) as count
+        FROM xm_sys_user
+        WHERE user_status = 1
+        GROUP BY role_id
+    </select>
+</mapper>

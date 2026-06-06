@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.FinishedProductInventoryMapper">
+
+    <resultMap type="com.domain.FinishedProductInventory" id="FinishedProductInventoryResult">
+        <id property="id" column="id" />
+        <result property="productId" column="product_id" />
+        <result property="productName" column="product_name" />
+        <result property="fruitType" column="fruit_type" />
+        <result property="grade" column="grade" />
+        <result property="quantity" column="quantity" />
+        <result property="unit" column="unit" />
+        <result property="batchNo" column="batch_no" />
+        <result property="taskId" column="task_id" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="selectFinishedProductInventoryVo">
+        select id, product_id, product_name, fruit_type, grade, quantity, unit, batch_no, task_id, create_time, update_time
+        from finished_product_inventory
+    </sql>
+
+    <select id="selectFinishedProductInventoryList" parameterType="com.domain.FinishedProductInventory" resultMap="FinishedProductInventoryResult">
+        <include refid="selectFinishedProductInventoryVo" />
+        <where>
+            <if test="fruitType != null and fruitType != ''">
+                and fruit_type = #{fruitType}
+            </if>
+            <if test="grade != null and grade != ''">
+                and grade = #{grade}
+            </if>
+            <if test="batchNo != null and batchNo != ''">
+                and batch_no = #{batchNo}
+            </if>
+            <if test="taskId != null and taskId != ''">
+                and task_id = #{taskId}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectByTaskId" parameterType="java.lang.String" resultMap="FinishedProductInventoryResult">
+        <include refid="selectFinishedProductInventoryVo" />
+        where task_id = #{taskId}
+        order by create_time desc
+    </select>
+
+    <select id="selectByBatchNo" parameterType="java.lang.String" resultMap="FinishedProductInventoryResult">
+        <include refid="selectFinishedProductInventoryVo" />
+        where batch_no = #{batchNo}
+        order by create_time desc
+    </select>
+
+    <insert id="insertFinishedProductInventory" parameterType="com.domain.FinishedProductInventory" useGeneratedKeys="true" keyProperty="id">
+        insert into finished_product_inventory
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="productId != null and productId != ''">product_id,</if>
+            <if test="productName != null and productName != ''">product_name,</if>
+            <if test="fruitType != null and fruitType != ''">fruit_type,</if>
+            <if test="grade != null and grade != ''">grade,</if>
+            <if test="quantity != null">quantity,</if>
+            <if test="unit != null and unit != ''">unit,</if>
+            <if test="batchNo != null and batchNo != ''">batch_no,</if>
+            <if test="taskId != null and taskId != ''">task_id,</if>
+            create_time,
+            update_time
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="productId != null and productId != ''">#{productId},</if>
+            <if test="productName != null and productName != ''">#{productName},</if>
+            <if test="fruitType != null and fruitType != ''">#{fruitType},</if>
+            <if test="grade != null and grade != ''">#{grade},</if>
+            <if test="quantity != null">#{quantity},</if>
+            <if test="unit != null and unit != ''">#{unit},</if>
+            <if test="batchNo != null and batchNo != ''">#{batchNo},</if>
+            <if test="taskId != null and taskId != ''">#{taskId},</if>
+            now(),
+            now()
+        </trim>
+    </insert>
+
+    <insert id="batchInsertFinishedProductInventory" parameterType="java.util.List">
+        insert into finished_product_inventory (product_id, product_name, fruit_type, grade, quantity, unit, batch_no, task_id, create_time, update_time)
+        values
+        <foreach collection="list" item="item" separator=",">
+            (#{item.productId}, #{item.productName}, #{item.fruitType}, #{item.grade}, #{item.quantity}, #{item.unit}, #{item.batchNo}, #{item.taskId}, now(), now())
+        </foreach>
+    </insert>
+
+    <update id="updateFinishedProductInventory" parameterType="com.domain.FinishedProductInventory">
+        update finished_product_inventory
+        <set>
+            <if test="productId != null and productId != ''">product_id = #{productId},</if>
+            <if test="productName != null and productName != ''">product_name = #{productName},</if>
+            <if test="fruitType != null and fruitType != ''">fruit_type = #{fruitType},</if>
+            <if test="grade != null and grade != ''">grade = #{grade},</if>
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="unit != null and unit != ''">unit = #{unit},</if>
+            <if test="batchNo != null and batchNo != ''">batch_no = #{batchNo},</if>
+            <if test="taskId != null and taskId != ''">task_id = #{taskId},</if>
+            update_time = now()
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteFinishedProductInventoryById" parameterType="java.lang.Long">
+        delete from finished_product_inventory where id = #{id}
+    </delete>
+
+    <delete id="deleteFinishedProductInventoryByIds" parameterType="String">
+        delete from finished_product_inventory where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

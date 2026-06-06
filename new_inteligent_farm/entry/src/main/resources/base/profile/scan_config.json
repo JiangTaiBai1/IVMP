@@ -1,0 +1,27 @@
+{
+  "scanOptions": {
+    "scanTypes": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "isGalleryAvailable": true,
+    "isFlashAvailable": true,
+    "isContinuousScan": false,
+    "isShowResult": true,
+    "isShowTips": true,
+    "isAutoZoom": true,
+    "isSoundEnabled": true,
+    "isVibrationEnabled": true
+  }
+}

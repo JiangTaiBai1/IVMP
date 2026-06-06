@@ -1,0 +1,21 @@
+.history-review-card {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%) !important;
+}
+
+.snapshot-info {
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+}
+
+.snapshot-metrics {
+  display: flex;
+  justify-content: space-around;
+  padding: 16px;
+  background: white;
+  border-radius: 8px;
+}
+
+.snapshot-metrics > div {
+  text-align: center;
+}

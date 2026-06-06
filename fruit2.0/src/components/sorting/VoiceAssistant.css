@@ -1,0 +1,57 @@
+.voice-assistant-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.voice-assistant-button {
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.voice-assistant-button:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+.voice-assistant-settings {
+  min-width: 250px;
+  padding: 10px;
+}
+
+.setting-item {
+  margin-bottom: 10px;
+}
+
+.setting-item:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .voice-assistant-container {
+    top: 10px;
+    right: 10px;
+  }
+
+  .voice-assistant-button {
+    font-size: 12px;
+    padding: 4px 12px;
+  }
+
+  .voice-assistant-settings {
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .voice-assistant-button {
+    font-size: 10px;
+    padding: 2px 8px;
+  }
+
+  .voice-assistant-settings {
+    min-width: 180px;
+  }
+}

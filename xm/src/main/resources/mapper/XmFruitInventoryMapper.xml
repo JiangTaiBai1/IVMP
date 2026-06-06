@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmFruitInventoryMapper">
+    
+    <resultMap type="com.domain.XmFruitInventory" id="XmFruitInventoryResult">
+        <result property="inventoryId"    column="inventory_id"    />
+        <result property="fruitGrade"    column="fruit_grade"    />
+        <result property="fruitQuantity"    column="fruit_quantity"    />
+        <result property="storageLocation"    column="storage_location"    />
+        <result property="updateUserId"    column="update_user_id"    />
+        <result property="sourceTaskId"   column="source_task_id"   />
+        <result property="updateTime"    column="update_time"    />
+        <result property="productId"     column="product_id"     />
+        <result property="productName"   column="product_name"   />
+        <result property="fruitType"     column="fruit_type"     />
+        <result property="unit"          column="unit"           />
+        <result property="batchNo"       column="batch_no"       />
+        <result property="taskId"        column="task_id"        />
+        <result property="safeStock"     column="safe_stock"     />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectXmFruitInventoryVo">
+        select inventory_id, fruit_grade, fruit_quantity, storage_location, update_user_id, source_task_id, update_time,
+               product_id, product_name, fruit_type, unit, batch_no, task_id, safe_stock, create_time
+        from xm_fruit_inventory
+    </sql>
+
+    <select id="selectXmFruitInventoryList" parameterType="com.domain.XmFruitInventory" resultMap="XmFruitInventoryResult">
+        <include refid="selectXmFruitInventoryVo"/>
+        <where>  
+            <if test="fruitGrade != null  and fruitGrade != ''"> and fruit_grade = #{fruitGrade}</if>
+            <if test="fruitQuantity != null "> and fruit_quantity = #{fruitQuantity}</if>
+            <if test="storageLocation != null  and storageLocation != ''"> and storage_location = #{storageLocation}</if>
+            <if test="updateUserId != null  and updateUserId != ''"> and update_user_id = #{updateUserId}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmFruitInventoryByInventoryId" parameterType="String" resultMap="XmFruitInventoryResult">
+        <include refid="selectXmFruitInventoryVo"/>
+        where inventory_id = #{inventoryId}
+    </select>
+
+    <insert id="insertXmFruitInventory" parameterType="com.domain.XmFruitInventory">
+        insert into xm_fruit_inventory
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="inventoryId != null">inventory_id,</if>
+            <if test="fruitGrade != null and fruitGrade != ''">fruit_grade,</if>
+            <if test="fruitQuantity != null">fruit_quantity,</if>
+            <if test="storageLocation != null and storageLocation != ''">storage_location,</if>
+            <if test="updateUserId != null and updateUserId != ''">update_user_id,</if>
+            <if test="sourceTaskId != null and sourceTaskId != ''">source_task_id,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="productId != null and productId != ''">product_id,</if>
+            <if test="productName != null and productName != ''">product_name,</if>
+            <if test="fruitType != null and fruitType != ''">fruit_type,</if>
+            <if test="unit != null and unit != ''">unit,</if>
+            <if test="batchNo != null and batchNo != ''">batch_no,</if>
+            <if test="taskId != null and taskId != ''">task_id,</if>
+            <if test="safeStock != null">safe_stock,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="inventoryId != null">#{inventoryId},</if>
+            <if test="fruitGrade != null and fruitGrade != ''">#{fruitGrade},</if>
+            <if test="fruitQuantity != null">#{fruitQuantity},</if>
+            <if test="storageLocation != null and storageLocation != ''">#{storageLocation},</if>
+            <if test="updateUserId != null and updateUserId != ''">#{updateUserId},</if>
+            <if test="sourceTaskId != null and sourceTaskId != ''">#{sourceTaskId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="productId != null and productId != ''">#{productId},</if>
+            <if test="productName != null and productName != ''">#{productName},</if>
+            <if test="fruitType != null and fruitType != ''">#{fruitType},</if>
+            <if test="unit != null and unit != ''">#{unit},</if>
+            <if test="batchNo != null and batchNo != ''">#{batchNo},</if>
+            <if test="taskId != null and taskId != ''">#{taskId},</if>
+            <if test="safeStock != null">#{safeStock},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmFruitInventory" parameterType="com.domain.XmFruitInventory">
+        update xm_fruit_inventory
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="fruitGrade != null and fruitGrade != ''">fruit_grade = #{fruitGrade},</if>
+            <if test="fruitQuantity != null">fruit_quantity = #{fruitQuantity},</if>
+            <if test="storageLocation != null and storageLocation != ''">storage_location = #{storageLocation},</if>
+            <if test="updateUserId != null and updateUserId != ''">update_user_id = #{updateUserId},</if>
+            <if test="sourceTaskId != null and sourceTaskId != ''">source_task_id = #{sourceTaskId},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="productId != null and productId != ''">product_id = #{productId},</if>
+            <if test="productName != null and productName != ''">product_name = #{productName},</if>
+            <if test="fruitType != null and fruitType != ''">fruit_type = #{fruitType},</if>
+            <if test="unit != null and unit != ''">unit = #{unit},</if>
+            <if test="batchNo != null and batchNo != ''">batch_no = #{batchNo},</if>
+            <if test="taskId != null and taskId != ''">task_id = #{taskId},</if>
+            <if test="safeStock != null">safe_stock = #{safeStock},</if>
+        </trim>
+        where inventory_id = #{inventoryId}
+    </update>
+
+    <delete id="deleteXmFruitInventoryByInventoryId" parameterType="String">
+        delete from xm_fruit_inventory where inventory_id = #{inventoryId}
+    </delete>
+
+    <delete id="deleteXmFruitInventoryByInventoryIds" parameterType="String">
+        delete from xm_fruit_inventory where inventory_id in 
+        <foreach item="inventoryId" collection="array" open="(" separator="," close=")">
+            #{inventoryId}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,144 @@
+{
+  "sgd": {
+    "base_learning_rate": 0.01,
+    "l2_reg": 0.001,
+    "min_samples_start": 20,
+    "min_samples_full": 100,
+    "max_alpha": 0.7,
+    "mae_alpha": 0.1,
+    "performance_window_size": 50,
+    "lr_increase_factor": 1.1,
+    "lr_decrease_factor": 0.95,
+    "lr_max_multiplier": 2.0,
+    "lr_min_multiplier": 0.1,
+    "feature_update_alpha_threshold": 100,
+    "feature_update_alpha": 0.01
+  },
+  "ensemble": {
+    "max_ensemble_size": 5,
+    "concept_drift_threshold": 0.15,
+    "drift_check_frequency": 25,
+    "classifier_type_weights": {
+      "heuristic": 1.0,
+      "linear": 1.2,
+      "random_forest": 1.5,
+      "xgboost": 1.8
+    },
+    "weight_increase_factor": 1.05,
+    "weight_decrease_min": 0.85,
+    "weight_max": 2.0,
+    "weight_min": 0.1,
+    "retirement_accuracy_threshold": 0.4,
+    "retirement_min_predictions": 50,
+    "retirement_weight_threshold": 0.15
+  },
+  "drift_detection": {
+    "min_history_size": 100,
+    "recent_window_size": 100,
+    "gradual_drift_slope_threshold": 0.01,
+    "gradual_drift_variance_threshold": 0.1,
+    "abrupt_drift_variance_threshold": 0.2,
+    "periodic_correlation_threshold": 0.1,
+    "periodic_check_period": 7,
+    "confidence_base": 0.7,
+    "feedback_confidence_boost_rates": {
+      "100+": 0.2,
+      "50-99": 0.15,
+      "20-49": 0.1,
+      "0-19": -0.1
+    },
+    "ensemble_confidence_factor": 0.02,
+    "drift_confidence_penalty": -0.15,
+    "mae_confidence_penalty_factor": 0.1
+  },
+  "data_validation": {
+    "max_target_weight": 100000.0,
+    "max_budget": 1000000.0,
+    "min_positive_value": 0.0,
+    "outlier_iqr_multiplier": 1.5,
+    "outlier_min_history_size": 10,
+    "min_efficiency": 1.0,
+    "max_efficiency": 200.0,
+    "valid_modes": [
+      "target",
+      "budget",
+      "demand"
+    ],
+    "valid_seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "valid_terrains": [
+      "plain",
+      "hilly",
+      "mountain"
+    ],
+    "valid_skills": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "valid_urgencies": [
+      "low",
+      "normal",
+      "high",
+      "urgent"
+    ],
+    "valid_weathers": [
+      "sunny",
+      "cloudy",
+      "rainy",
+      "foggy",
+      "stormy"
+    ]
+  },
+  "performance": {
+    "metrics_history_size": 1000,
+    "max_prediction_latency_ms": 1000.0,
+    "max_accuracy_drop": 0.15,
+    "max_error_rate_spike": 0.3,
+    "max_acceptable_mae": 5.0,
+    "trend_analysis_min_samples": 20,
+    "trend_significant_change_threshold": 0.2,
+    "performance_report_frequency": 100
+  },
+  "feature_engineering": {
+    "total_feature_dimensions": 23,
+    "trend_periods_months": [
+      3,
+      6,
+      12
+    ],
+    "seasonal_encoding_periods": {
+      "month": 12,
+      "day_of_year": 365
+    },
+    "interaction_feature_weights": {
+      "fruit_season": 1.0,
+      "terrain_weather": 1.0
+    },
+    "soil_quality_scores": {
+      "plain": 0.9,
+      "hilly": 0.7,
+      "mountain": 0.5
+    },
+    "irrigation_base_efficiency": {
+      "plain": 0.9,
+      "hilly": 0.7,
+      "mountain": 0.5
+    },
+    "weather_irrigation_modifiers": {
+      "sunny": 1.1,
+      "cloudy": 1.0,
+      "rainy": 0.8,
+      "foggy": 0.9,
+      "stormy": 0.7
+    }
+  },
+  "random_seed": 42,
+  "debug_mode": false,
+  "enable_model_explanation": true,
+  "enable_performance_monitoring": true
+}

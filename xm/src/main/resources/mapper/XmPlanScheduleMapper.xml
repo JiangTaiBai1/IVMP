@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmPlanScheduleMapper">
+
+    <resultMap type="com.domain.XmPlanSchedule" id="XmPlanScheduleResult">
+        <result property="scheduleId"   column="schedule_id"     />
+        <result property="planId"       column="plan_id"         />
+        <result property="taskId"       column="task_id"         />
+        <result property="plotId"       column="plot_id"         />
+        <result property="scheduleDate" column="schedule_date"   />
+        <result property="startTime"    column="start_time"      />
+        <result property="endTime"      column="end_time"        />
+        <result property="routeNo"      column="route_no"        />
+        <result property="status"       column="status"          />
+        <result property="remark"       column="remark"          />
+        <result property="createTime"   column="create_time"     />
+        <result property="updateTime"   column="update_time"     />
+    </resultMap>
+
+    <sql id="selectXmPlanScheduleVo">
+        select schedule_id, plan_id, task_id, plot_id, schedule_date,
+               start_time, end_time, route_no, status, remark,
+               create_time, update_time
+        from xm_plan_schedule
+    </sql>
+
+    <select id="selectXmPlanScheduleList" parameterType="com.domain.XmPlanSchedule" resultMap="XmPlanScheduleResult">
+        <include refid="selectXmPlanScheduleVo"/>
+        <where>
+            <if test="planId != null and planId != ''"> and plan_id = #{planId}</if>
+            <if test="taskId != null and taskId != ''"> and task_id = #{taskId}</if>
+            <if test="plotId != null and plotId != ''"> and plot_id = #{plotId}</if>
+            <if test="scheduleDate != null"> and schedule_date = #{scheduleDate}</if>
+            <if test="status != null and status != ''"> and status = #{status}</if>
+            <if test="routeNo != null and routeNo != ''"> and route_no like concat('%', #{routeNo}, '%')</if>
+            <if test="keyword != null and keyword != ''">
+                and (route_no like concat('%', #{keyword}, '%')
+                    or status like concat('%', #{keyword}, '%'))
+            </if>
+        </where>
+    </select>
+
+    <select id="selectXmPlanScheduleByScheduleId" parameterType="String" resultMap="XmPlanScheduleResult">
+        <include refid="selectXmPlanScheduleVo"/>
+        where schedule_id = #{scheduleId}
+    </select>
+
+    <insert id="insertXmPlanSchedule" parameterType="com.domain.XmPlanSchedule">
+        insert into xm_plan_schedule
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="scheduleId != null">schedule_id,</if>
+            <if test="planId != null and planId != ''">plan_id,</if>
+            <if test="taskId != null and taskId != ''">task_id,</if>
+            <if test="plotId != null and plotId != ''">plot_id,</if>
+            <if test="scheduleDate != null">schedule_date,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="routeNo != null and routeNo != ''">route_no,</if>
+            <if test="status != null">status,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="scheduleId != null">#{scheduleId},</if>
+            <if test="planId != null and planId != ''">#{planId},</if>
+            <if test="taskId != null and taskId != ''">#{taskId},</if>
+            <if test="plotId != null and plotId != ''">#{plotId},</if>
+            <if test="scheduleDate != null">#{scheduleDate},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="routeNo != null and routeNo != ''">#{routeNo},</if>
+            <if test="status != null">#{status},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmPlanSchedule" parameterType="com.domain.XmPlanSchedule">
+        update xm_plan_schedule
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="planId != null and planId != ''">plan_id = #{planId},</if>
+            <if test="taskId != null and taskId != ''">task_id = #{taskId},</if>
+            <if test="plotId != null and plotId != ''">plot_id = #{plotId},</if>
+            <if test="scheduleDate != null">schedule_date = #{scheduleDate},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="routeNo != null and routeNo != ''">route_no = #{routeNo},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where schedule_id = #{scheduleId}
+    </update>
+
+    <delete id="deleteXmPlanScheduleByScheduleId" parameterType="String">
+        delete from xm_plan_schedule where schedule_id = #{scheduleId}
+    </delete>
+
+    <delete id="deleteXmPlanScheduleByScheduleIds" parameterType="String">
+        delete from xm_plan_schedule where schedule_id in
+        <foreach item="scheduleId" collection="array" open="(" separator="," close=")">
+            #{scheduleId}
+        </foreach>
+    </delete>
+
+</mapper>

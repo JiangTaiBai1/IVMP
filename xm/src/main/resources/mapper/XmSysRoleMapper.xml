@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmSysRoleMapper">
+    
+    <resultMap type="com.domain.XmSysRole" id="XmSysRoleResult">
+        <result property="roleId"    column="role_id"    />
+        <result property="roleName"    column="role_name"    />
+        <result property="roleIntro"    column="role_intro"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectXmSysRoleVo">
+        select role_id, role_name, role_intro, create_time, update_time from xm_sys_role
+    </sql>
+
+    <select id="selectXmSysRoleList" parameterType="com.domain.XmSysRole" resultMap="XmSysRoleResult">
+        <include refid="selectXmSysRoleVo"/>
+        <where>  
+            <if test="roleName != null  and roleName != ''"> and role_name like concat('%', #{roleName}, '%')</if>
+            <if test="roleIntro != null  and roleIntro != ''"> and role_intro = #{roleIntro}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmSysRoleByRoleId" parameterType="String" resultMap="XmSysRoleResult">
+        <include refid="selectXmSysRoleVo"/>
+        where role_id = #{roleId}
+    </select>
+
+    <insert id="insertXmSysRole" parameterType="com.domain.XmSysRole">
+        insert into xm_sys_role
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="roleId != null">role_id,</if>
+            <if test="roleName != null and roleName != ''">role_name,</if>
+            <if test="roleIntro != null">role_intro,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="roleId != null">#{roleId},</if>
+            <if test="roleName != null and roleName != ''">#{roleName},</if>
+            <if test="roleIntro != null">#{roleIntro},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmSysRole" parameterType="com.domain.XmSysRole">
+        update xm_sys_role
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="roleName != null and roleName != ''">role_name = #{roleName},</if>
+            <if test="roleIntro != null">role_intro = #{roleIntro},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where role_id = #{roleId}
+    </update>
+
+    <delete id="deleteXmSysRoleByRoleId" parameterType="String">
+        delete from xm_sys_role where role_id = #{roleId}
+    </delete>
+
+    <delete id="deleteXmSysRoleByRoleIds" parameterType="String">
+        delete from xm_sys_role where role_id in 
+        <foreach item="roleId" collection="array" open="(" separator="," close=")">
+            #{roleId}
+        </foreach>
+    </delete>
+
+    <select id="selectPermissionIdsByRoleId" resultType="java.lang.String">
+        SELECT permission_id
+        FROM xm_sys_role_permission
+        WHERE role_id = #{roleId}
+    </select>
+</mapper>

@@ -1,0 +1,2612 @@
+====================================================================================================
+COMPREHENSIVE BACKEND API ENDPOINT LIST
+Total controllers: 63
+Total endpoints: 438
+====================================================================================================
+
+==========================================================================================
+[FinancialReportController.java] (Class: FinancialReportController)
+   Base Path: /finance/report
+------------------------------------------------------------------------------------------
+
+   GET     /finance/report/annual
+           Java Method : annualReport()
+           Return Type : String
+           Param       : none public String
+           Param       : none ModelMap mmap
+
+   GET     /finance/report/details
+           Java Method : financialDetails()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   GET     /finance/report/monthly
+           Java Method : monthlyReport()
+           Return Type : String
+           Param       : none public String
+           Param       : none ModelMap mmap
+
+   GET     /finance/report/quarterly
+           Java Method : quarterlyReport()
+           Return Type : String
+           Param       : none public String
+           Param       : none ModelMap mmap
+
+==========================================================================================
+[InventorySafetyController.java] (Class: InventorySafetyController)
+   Base Path: /inventory/safety
+------------------------------------------------------------------------------------------
+
+   POST    /inventory/safety/export
+           Java Method : export()
+           Return Type : void
+           Param       : none XmFruitInventory inventory
+
+   GET     /inventory/safety/list
+           Java Method : list()
+           Return Type : String
+           Param       : none XmFruitInventory inventory
+           Param       : none ModelMap mmap
+
+   POST    /inventory/safety/update
+           Java Method : update()
+           Return Type : String
+           Param       : none XmFruitInventory inventory
+
+   GET     /inventory/safety/warning
+           Java Method : warning()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+==========================================================================================
+[SyncController.java] (Class: SyncController)
+   Base Path: /sync
+------------------------------------------------------------------------------------------
+
+   POST    /sync/operations
+           Java Method : syncOperations()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+==========================================================================================
+[VoiceCommandController.java] (Class: VoiceCommandController)
+   Base Path: /api/voice
+------------------------------------------------------------------------------------------
+
+   POST    /api/voice/execute
+           Java Method : executeCommand()
+           Return Type : AjaxResult
+           Param       : @RequestBody VoiceExecuteRequest request
+
+   POST    /api/voice/parse
+           Java Method : parseCommand()
+           Return Type : AjaxResult
+           Param       : @RequestBody VoiceParseRequest request
+
+==========================================================================================
+[XmAttendanceController.java] (Class: XmAttendanceController)
+   Base Path: /xm/attendance
+------------------------------------------------------------------------------------------
+
+   GET     /xm/attendance/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmAttendanceRecord xmAttendanceRecord
+
+   GET     /xm/attendance/my/stat
+           Java Method : myStat()
+           Return Type : AjaxResult
+           Param       : @RequestParam String month
+
+   POST    /xm/attendance/punch
+           Java Method : punch()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   DELETE  /xm/attendance/{recordIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+==========================================================================================
+[XmBoxHandoverScanController.java] (Class: XmBoxHandoverScanController)
+   Base Path: /xm/handover/scan
+------------------------------------------------------------------------------------------
+
+   POST    /xm/handover/scan/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmBoxHandoverScan xmBoxHandoverScan
+
+   POST    /xm/handover/scan/handover
+           Java Method : handover()
+           Return Type : AjaxResult
+           Param       : @RequestBody XmBoxHandoverScan xmBoxHandoverScan
+
+   GET     /xm/handover/scan/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmBoxHandoverScan xmBoxHandoverScan
+
+   DELETE  /xm/handover/scan/{scanIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/handover/scan/{scanId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String scanId
+
+==========================================================================================
+[XmConsumableInventoryController.java] (Class: XmConsumableInventoryController)
+   Base Path: /xm/con_inventory
+------------------------------------------------------------------------------------------
+
+   POST    /xm/con_inventory/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmConsumableInventory xmConsumableInventory
+
+   GET     /xm/con_inventory/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmConsumableInventory xmConsumableInventory
+
+   DELETE  /xm/con_inventory/{inventoryIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/con_inventory/{inventoryId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String inventoryId
+
+==========================================================================================
+[XmConsumableReplenishController.java] (Class: XmConsumableReplenishController)
+   Base Path: /xm/replenish
+------------------------------------------------------------------------------------------
+
+   POST    /xm/replenish/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmConsumableReplenish xmConsumableReplenish
+
+   GET     /xm/replenish/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmConsumableReplenish xmConsumableReplenish
+
+   DELETE  /xm/replenish/{applyIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/replenish/{applyId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String applyId
+
+==========================================================================================
+[XmConsumableUsageController.java] (Class: XmConsumableUsageController)
+   Base Path: /xm/usage
+------------------------------------------------------------------------------------------
+
+   POST    /xm/usage/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmConsumableUsage xmConsumableUsage
+
+   GET     /xm/usage/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmConsumableUsage xmConsumableUsage
+
+   POST    /xm/usage/reportByInventory
+           Java Method : reportByInventory()
+           Return Type : AjaxResult
+           Param       : @RequestBody XmConsumableUsage xmConsumableUsage
+
+   DELETE  /xm/usage/{usageIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/usage/{usageId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String usageId
+
+==========================================================================================
+[XmDailyReportController.java] (Class: XmDailyReportController)
+   Base Path: /daily/report
+------------------------------------------------------------------------------------------
+
+   GET     /daily/report/add
+           Java Method : add()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /daily/report/add
+           Java Method : add()
+           Return Type : AjaxResult
+           Param       : none XmDailyReport xmDailyReport
+
+   POST    /daily/report/auto-submit
+           Java Method : autoSubmitDailyReport()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /daily/report/confirm-equipment
+           Java Method : confirmEquipment()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /daily/report/confirm-equipment
+           Java Method : confirmEquipment()
+           Return Type : AjaxResult
+           Param       : none Date reportDate
+
+   GET     /daily/report/detail/{reportId}
+           Java Method : detail()
+           Return Type : String
+           Param       : @PathVariable String reportId
+           Param       : none ModelMap mmap
+
+   GET     /daily/report/director-dashboard
+           Java Method : getDirectorDashboard()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   POST    /daily/report/director/submit
+           Java Method : submitDirectorReport()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /daily/report/drone/submit
+           Java Method : submitDroneReport()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /daily/report/edit
+           Java Method : edit()
+           Return Type : AjaxResult
+           Param       : none XmDailyReport xmDailyReport
+
+   GET     /daily/report/edit/{reportId}
+           Java Method : edit()
+           Return Type : String
+           Param       : @PathVariable String reportId
+           Param       : none ModelMap mmap
+
+   POST    /daily/report/export
+           Java Method : export()
+           Return Type : void
+           Param       : none XmDailyReport xmDailyReport
+
+   POST    /daily/report/finance/weekly-submit
+           Java Method : submitFinanceWeeklyReport()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /daily/report/harvester/submit
+           Java Method : submitHarvesterReport()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /daily/report/list
+           Java Method : list()
+           Return Type : String
+           Param       : none XmDailyReport xmDailyReport
+           Param       : none ModelMap mmap
+
+   GET     /daily/report/my-reports
+           Java Method : getMyReports()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   POST    /daily/report/partner/submit
+           Java Method : submitPartnerReport()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /daily/report/pending-reports
+           Java Method : getPendingReports()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /daily/report/personal
+           Java Method : personal()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /daily/report/process
+           Java Method : processReport()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /daily/report/remove
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /daily/report/review
+           Java Method : review()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /daily/report/review
+           Java Method : review()
+           Return Type : AjaxResult
+           Param       : none XmDailyReport xmDailyReport
+
+   POST    /daily/report/sorter/submit
+           Java Method : submitSorterReport()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /daily/report/submit-to-director
+           Java Method : submitToDirector()
+           Return Type : AjaxResult
+           Param       : none String reportId
+           Param       : none String directorId
+           Param       : none String directorName
+
+   GET     /daily/report/summary
+           Java Method : summary()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+==========================================================================================
+[XmDashboardController.java] (Class: XmDashboardController)
+   Base Path: /xm/dashboard
+------------------------------------------------------------------------------------------
+
+   GET     /xm/dashboard/kpi
+           Java Method : kpi()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/dashboard/trend/echarts/day
+           Java Method : getTrendEchartsByDay()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/dashboard/trend/echarts/month
+           Java Method : getTrendEchartsByMonth()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+==========================================================================================
+[XmDriverTaskController.java] (Class: XmDriverTaskController)
+   Base Path: /driver/task
+------------------------------------------------------------------------------------------
+
+   POST    /driver/task/accept
+           Java Method : acceptTask()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /driver/task/arrival-delivery
+           Java Method : arrivalDelivery()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /driver/task/arrival-pickup
+           Java Method : arrivalPickup()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /driver/task/complete
+           Java Method : completeTask()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /driver/task/confirm-load
+           Java Method : confirmLoad()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /driver/task/exception
+           Java Method : reportException()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /driver/task/my-tasks
+           Java Method : getMyTasks()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /driver/task/pending-tasks
+           Java Method : getPendingTasks()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   POST    /driver/task/reject
+           Java Method : rejectTask()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /driver/task/report-node
+           Java Method : reportNode()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /driver/task/sign-receipt
+           Java Method : signReceipt()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /driver/task/today-tasks
+           Java Method : getTodayTasks()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   POST    /driver/task/upload-pod
+           Java Method : uploadPod()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /driver/task/workload
+           Java Method : getWorkload()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /driver/task/{taskId}
+           Java Method : getTaskDetail()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+==========================================================================================
+[XmDroneDeviceController.java] (Class: XmDroneDeviceController)
+   Base Path: /xm/device
+------------------------------------------------------------------------------------------
+
+   POST    /xm/device/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmDroneDevice xmDroneDevice
+
+   GET     /xm/device/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmDroneDevice xmDroneDevice
+
+   DELETE  /xm/device/{droneIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/device/{droneId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String droneId
+
+==========================================================================================
+[XmDroneStockController.java] (Class: XmDroneStockController)
+   Base Path: /drone/stock
+------------------------------------------------------------------------------------------
+
+   POST    /drone/stock/export
+           Java Method : export()
+           Return Type : void
+           Parameters  : (none)
+
+   POST    /drone/stock/in
+           Java Method : droneIn()
+           Return Type : String
+           Param       : none String droneId
+
+   GET     /drone/stock/list
+           Java Method : list()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /drone/stock/out
+           Java Method : droneOut()
+           Return Type : String
+           Param       : none String droneId
+
+==========================================================================================
+[XmEquipmentConfirmController.java] (Class: XmEquipmentConfirmController)
+   Base Path: /equipment/confirm
+------------------------------------------------------------------------------------------
+
+   GET     /equipment/confirm/add
+           Java Method : add()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /equipment/confirm/add
+           Java Method : add()
+           Return Type : String
+           Param       : none XmEquipmentConfirm xmEquipmentConfirm
+
+   POST    /equipment/confirm/available
+           Java Method : available()
+           Return Type : String
+           Param       : none String confirmId
+
+   GET     /equipment/confirm/batch-confirm
+           Java Method : batchConfirm()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /equipment/confirm/batch-confirm
+           Java Method : batchConfirm()
+           Return Type : String
+           Param       : none List<XmEquipmentConfirm> equipmentConfirms
+
+   POST    /equipment/confirm/edit
+           Java Method : edit()
+           Return Type : String
+           Param       : none XmEquipmentConfirm xmEquipmentConfirm
+
+   GET     /equipment/confirm/edit/{confirmId}
+           Java Method : edit()
+           Return Type : String
+           Param       : @PathVariable String confirmId
+           Param       : none ModelMap mmap
+
+   POST    /equipment/confirm/export
+           Java Method : export()
+           Return Type : void
+           Param       : none XmEquipmentConfirm xmEquipmentConfirm
+
+   GET     /equipment/confirm/list
+           Java Method : list()
+           Return Type : String
+           Param       : none XmEquipmentConfirm xmEquipmentConfirm
+           Param       : none ModelMap mmap
+
+   POST    /equipment/confirm/maintenance
+           Java Method : maintenance()
+           Return Type : String
+           Param       : none String confirmId
+           Param       : none String remark
+
+   GET     /equipment/confirm/maintenance/{confirmId}
+           Java Method : maintenance()
+           Return Type : String
+           Param       : @PathVariable String confirmId
+           Param       : none ModelMap mmap
+
+   POST    /equipment/confirm/remove
+           Java Method : remove()
+           Return Type : String
+           Parameters  : (none)
+
+   GET     /equipment/confirm/today
+           Java Method : today()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+==========================================================================================
+[XmExceptionReportController.java] (Class: XmExceptionReportController)
+   Base Path: /exception/report
+------------------------------------------------------------------------------------------
+
+   GET     /exception/report/add
+           Java Method : add()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /exception/report/add
+           Java Method : add()
+           Return Type : String
+           Param       : none XmExceptionReport xmExceptionReport
+
+   POST    /exception/report/api
+           Java Method : apiCreate()
+           Return Type : AjaxResult
+           Param       : @RequestBody XmExceptionReport xmExceptionReport
+
+   GET     /exception/report/api/list
+           Java Method : apiList()
+           Return Type : TableDataInfo
+           Param       : none XmExceptionReport xmExceptionReport
+
+   POST    /exception/report/api/process
+           Java Method : apiProcess()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /exception/report/api/unhandled
+           Java Method : apiUnhandled()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /exception/report/api/{exceptionId}
+           Java Method : apiDetail()
+           Return Type : AjaxResult
+           Param       : @PathVariable String exceptionId
+
+   POST    /exception/report/edit
+           Java Method : edit()
+           Return Type : String
+           Param       : none XmExceptionReport xmExceptionReport
+
+   GET     /exception/report/edit/{exceptionId}
+           Java Method : edit()
+           Return Type : String
+           Param       : @PathVariable String exceptionId
+           Param       : none ModelMap mmap
+
+   POST    /exception/report/export
+           Java Method : export()
+           Return Type : void
+           Param       : none XmExceptionReport xmExceptionReport
+
+   POST    /exception/report/handle
+           Java Method : handle()
+           Return Type : String
+           Param       : none String exceptionId
+           Param       : none String handlerId
+           Param       : none String handlerName
+           Param       : none String handleResult
+
+   GET     /exception/report/handle/{exceptionId}
+           Java Method : handle()
+           Return Type : String
+           Param       : @PathVariable String exceptionId
+           Param       : none ModelMap mmap
+
+   POST    /exception/report/ignore
+           Java Method : ignore()
+           Return Type : String
+           Param       : none String exceptionId
+           Param       : none String handlerId
+           Param       : none String handlerName
+
+   GET     /exception/report/list
+           Java Method : list()
+           Return Type : String
+           Param       : none XmExceptionReport xmExceptionReport
+           Param       : none ModelMap mmap
+
+   GET     /exception/report/personal
+           Java Method : personal()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /exception/report/remove
+           Java Method : remove()
+           Return Type : String
+           Parameters  : (none)
+
+   GET     /exception/report/unhandled
+           Java Method : unhandled()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+==========================================================================================
+[XmFinanceLedgerEntryController.java] (Class: XmFinanceLedgerEntryController)
+   Base Path: /xm/finance/ledger
+------------------------------------------------------------------------------------------
+
+   POST    /xm/finance/ledger/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmFinanceLedgerEntry xmFinanceLedgerEntry
+
+   GET     /xm/finance/ledger/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmFinanceLedgerEntry xmFinanceLedgerEntry
+
+   GET     /xm/finance/ledger/summary
+           Java Method : summary()
+           Return Type : AjaxResult
+           Param       : none public AjaxResult
+
+   POST    /xm/finance/ledger/summary/export
+           Java Method : exportSummary()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none public void
+
+   DELETE  /xm/finance/ledger/{entryIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/finance/ledger/{entryId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String entryId
+
+==========================================================================================
+[XmFruitGradeConfigController.java] (Class: XmFruitGradeConfigController)
+   Base Path: /xm/sorting/grade
+------------------------------------------------------------------------------------------
+
+   POST    /xm/sorting/grade/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmFruitGradeConfig xmFruitGradeConfig
+
+   GET     /xm/sorting/grade/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmFruitGradeConfig xmFruitGradeConfig
+
+   DELETE  /xm/sorting/grade/{gradeIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/sorting/grade/{gradeId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String gradeId
+
+==========================================================================================
+[XmFruitInventoryController.java] (Class: XmFruitInventoryController)
+   Base Path: /xm/fruit_inventory
+------------------------------------------------------------------------------------------
+
+   POST    /xm/fruit_inventory/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmFruitInventory xmFruitInventory
+
+   GET     /xm/fruit_inventory/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmFruitInventory xmFruitInventory
+
+   DELETE  /xm/fruit_inventory/{inventoryIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/fruit_inventory/{inventoryId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String inventoryId
+
+==========================================================================================
+[XmFruitQualityReviewController.java] (Class: XmFruitQualityReviewController)
+   Base Path: /xm/sorting/review
+------------------------------------------------------------------------------------------
+
+   POST    /xm/sorting/review/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmFruitQualityReview xmFruitQualityReview
+
+   GET     /xm/sorting/review/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmFruitQualityReview xmFruitQualityReview
+
+   DELETE  /xm/sorting/review/{reviewIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/sorting/review/{reviewId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String reviewId
+
+==========================================================================================
+[XmFruitSortingController.java] (Class: XmFruitSortingController)
+   Base Path: /xm/sorting
+------------------------------------------------------------------------------------------
+
+   GET     /xm/sorting/full/{taskId}
+           Java Method : full()
+           Return Type : AjaxResult
+           Param       : @PathVariable String taskId
+
+==========================================================================================
+[XmFruitSortingResultController.java] (Class: XmFruitSortingResultController)
+   Base Path: /xm/sorting/result
+------------------------------------------------------------------------------------------
+
+   POST    /xm/sorting/result/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmFruitSortingResult xmFruitSortingResult
+
+   GET     /xm/sorting/result/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmFruitSortingResult xmFruitSortingResult
+
+   DELETE  /xm/sorting/result/{resultIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/sorting/result/{resultId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String resultId
+
+==========================================================================================
+[XmFruitSortingRoughController.java] (Class: XmFruitSortingRoughController)
+   Base Path: /xm/rough
+------------------------------------------------------------------------------------------
+
+   POST    /xm/rough/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmFruitSortingRough xmFruitSortingRough
+
+   GET     /xm/rough/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmFruitSortingRough xmFruitSortingRough
+
+   GET     /xm/rough/summary/{taskId}
+           Java Method : summary()
+           Return Type : AjaxResult
+           Param       : @PathVariable String taskId
+
+   DELETE  /xm/rough/{roughIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/rough/{roughId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String roughId
+
+==========================================================================================
+[XmFruitSortingTaskController.java] (Class: XmFruitSortingTaskController)
+   Base Path: /xm/sorting/task
+------------------------------------------------------------------------------------------
+
+   POST    /xm/sorting/task/accept
+           Java Method : acceptTask()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /xm/sorting/task/all-phase-summary
+           Java Method : getAllPhaseSummary()
+           Return Type : AjaxResult
+           Param       : @RequestParam String taskId
+
+   PUT     /xm/sorting/task/assign
+           Java Method : assign()
+           Return Type : AjaxResult
+           Param       : @RequestBody XmFruitSortingTask xmFruitSortingTask
+
+   POST    /xm/sorting/task/batch-report-phase1
+           Java Method : batchReportPhase1()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/sorting/task/batch-report-phase2
+           Java Method : batchReportPhase2()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/sorting/task/complete
+           Java Method : completeTask()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/sorting/task/confirm-complete
+           Java Method : confirmComplete()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/sorting/task/escalate
+           Java Method : escalateToDirector()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/sorting/task/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmFruitSortingTask xmFruitSortingTask
+
+   GET     /xm/sorting/task/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmFruitSortingTask xmFruitSortingTask
+
+   GET     /xm/sorting/task/my-tasks
+           Java Method : myTasks()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/sorting/task/pending-tasks
+           Java Method : pendingTasks()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/sorting/task/phase-summary
+           Java Method : getPhaseSummary()
+           Return Type : AjaxResult
+           Param       : @RequestParam String taskId
+           Param       : @RequestParam String sortPhase
+           Param       : @RequestParam String taskId
+
+   POST    /xm/sorting/task/reject
+           Java Method : rejectTask()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/sorting/task/report-exception
+           Java Method : reportException()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/sorting/task/report-grade
+           Java Method : reportGradeResult()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/sorting/task/start
+           Java Method : startTask()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /xm/sorting/task/validate-phase-weight
+           Java Method : validatePhaseWeight()
+           Return Type : AjaxResult
+           Param       : @RequestParam String taskId
+           Param       : @RequestParam BigDecimal reportedWeight
+           Param       : @RequestParam String sortPhase
+           Param       : @RequestBody Map body
+
+   DELETE  /xm/sorting/task/{taskIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/sorting/task/{taskId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String taskId
+
+==========================================================================================
+[XmHarvesterTaskController.java] (Class: XmHarvesterTaskController)
+   Base Path: /harvester/task
+------------------------------------------------------------------------------------------
+
+   GET     /harvester/task/calculate-salary
+           Java Method : calculateSalary()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   POST    /harvester/task/complete
+           Java Method : complete()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /harvester/task/detail/{taskId}
+           Java Method : detail()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   GET     /harvester/task/generate-qr/{taskId}
+           Java Method : generateQR()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /harvester/task/list
+           Java Method : list()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   GET     /harvester/task/my-salary-today
+           Java Method : mySalaryToday()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /harvester/task/pending-tasks
+           Java Method : pendingTasks()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /harvester/task/report-exception
+           Java Method : reportException()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   POST    /harvester/task/report-exception-with-photo
+           Java Method : reportExceptionWithPhoto()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /harvester/task/report-exception/{taskId}
+           Java Method : reportException()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /harvester/task/report-progress
+           Java Method : reportProgress()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   POST    /harvester/task/report-progress-with-photo
+           Java Method : reportProgressWithPhoto()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /harvester/task/report-progress/{taskId}
+           Java Method : reportProgress()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   GET     /harvester/task/scan-handover
+           Java Method : scanHandover()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /harvester/task/scan-handover
+           Java Method : scanHandover()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /harvester/task/schedule
+           Java Method : schedule()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /harvester/task/start
+           Java Method : start()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /harvester/task/today-tasks
+           Java Method : todayTasks()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   GET     /harvester/task/workload
+           Java Method : workload()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+==========================================================================================
+[XmLogisticsController.java] (Class: XmLogisticsController)
+   Base Path: /xm/logistics
+------------------------------------------------------------------------------------------
+
+   POST    /xm/logistics/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmLogistics xmLogistics
+
+   GET     /xm/logistics/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmLogistics xmLogistics
+
+   DELETE  /xm/logistics/{logisticsIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/logistics/{logisticsId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String logisticsId
+
+==========================================================================================
+[XmLossRecordAuditController.java] (Class: XmLossRecordAuditController)
+   Base Path: /loss/audit
+------------------------------------------------------------------------------------------
+
+   POST    /loss/audit/audit
+           Java Method : audit()
+           Return Type : String
+           Param       : none String lossId
+           Param       : none String auditStatus
+           Param       : none String auditReason
+
+   POST    /loss/audit/export
+           Java Method : export()
+           Return Type : void
+           Param       : none XmLossRecord xmLossRecord
+
+   GET     /loss/audit/list
+           Java Method : list()
+           Return Type : String
+           Param       : none XmLossRecord xmLossRecord
+           Param       : none ModelMap mmap
+
+==========================================================================================
+[XmLossRecordController.java] (Class: XmLossRecordController)
+   Base Path: /xm/loss_record
+------------------------------------------------------------------------------------------
+
+   POST    /xm/loss_record/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmLossRecord xmLossRecord
+
+   GET     /xm/loss_record/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmLossRecord xmLossRecord
+
+   DELETE  /xm/loss_record/{lossIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/loss_record/{lossId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String lossId
+
+==========================================================================================
+[XmOrderItemController.java] (Class: XmOrderItemController)
+   Base Path: /xm/item
+------------------------------------------------------------------------------------------
+
+   POST    /xm/item/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmOrderItem xmOrderItem
+
+   GET     /xm/item/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmOrderItem xmOrderItem
+
+   DELETE  /xm/item/{itemIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/item/{itemId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable Long itemId
+
+==========================================================================================
+[XmOrderMainController.java] (Class: XmOrderMainController)
+   Base Path: /xm/main
+------------------------------------------------------------------------------------------
+
+   POST    /xm/main/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmOrderMain xmOrderMain
+
+   GET     /xm/main/lifecycle/{orderId}
+           Java Method : getLifecycle()
+           Return Type : AjaxResult
+           Param       : @PathVariable String orderId
+
+   GET     /xm/main/lifecycleFull/{orderId}
+           Java Method : getLifecycleFull()
+           Return Type : AjaxResult
+           Param       : @PathVariable String orderId
+
+   GET     /xm/main/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmOrderMain xmOrderMain
+
+   DELETE  /xm/main/{orderIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/main/{orderId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String orderId
+
+==========================================================================================
+[XmOrderReceiveController.java] (Class: XmOrderReceiveController)
+   Base Path: /xm/receive
+------------------------------------------------------------------------------------------
+
+   POST    /xm/receive/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmOrderReceive xmOrderReceive
+
+   GET     /xm/receive/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmOrderReceive xmOrderReceive
+
+   DELETE  /xm/receive/{receiveIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/receive/{receiveId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable Long receiveId
+
+==========================================================================================
+[XmPackerTaskController.java] (Class: XmPackerTaskController)
+   Base Path: /packer/task
+------------------------------------------------------------------------------------------
+
+   POST    /packer/task/accept
+           Java Method : acceptTask()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /packer/task/complete
+           Java Method : completePacking()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /packer/task/consumable-stock
+           Java Method : getConsumableStock()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   POST    /packer/task/handover
+           Java Method : handoverToCourier()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /packer/task/my-tasks
+           Java Method : getMyTasks()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /packer/task/pending-tasks
+           Java Method : getPendingTasks()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   POST    /packer/task/replenish-request
+           Java Method : requestReplenish()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /packer/task/report-exception
+           Java Method : reportException()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /packer/task/start
+           Java Method : startPacking()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /packer/task/today-tasks
+           Java Method : getTodayTasks()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /packer/task/workload
+           Java Method : getWorkload()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /packer/task/{detailId}
+           Java Method : getTaskDetail()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+==========================================================================================
+[XmPackingBoxController.java] (Class: XmPackingBoxController)
+   Base Path: /xm/packing/box
+------------------------------------------------------------------------------------------
+
+   POST    /xm/packing/box/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmPackingBox xmPackingBox
+
+   GET     /xm/packing/box/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmPackingBox xmPackingBox
+
+   GET     /xm/packing/box/manifest/{taskId}
+           Java Method : manifest()
+           Return Type : AjaxResult
+           Param       : @PathVariable String taskId
+
+   DELETE  /xm/packing/box/{boxIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/packing/box/{boxId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String boxId
+
+==========================================================================================
+[XmPartnerInfoAuditController.java] (Class: XmPartnerInfoAuditController)
+   Base Path: /partner/audit
+------------------------------------------------------------------------------------------
+
+   POST    /partner/audit/audit
+           Java Method : audit()
+           Return Type : String
+           Param       : none String partnerId
+           Param       : none String auditStatus
+           Param       : none String auditReason
+
+   POST    /partner/audit/export
+           Java Method : export()
+           Return Type : void
+           Param       : none XmPartnerInfo xmPartnerInfo
+
+   GET     /partner/audit/list
+           Java Method : list()
+           Return Type : String
+           Param       : none XmPartnerInfo xmPartnerInfo
+           Param       : none ModelMap mmap
+
+==========================================================================================
+[XmPartnerInfoController.java] (Class: XmPartnerInfoController)
+   Base Path: /xm/partner
+------------------------------------------------------------------------------------------
+
+   GET     /xm/partner/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmPartnerInfo xmPartnerInfo
+
+   DELETE  /xm/partner/{partnerIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/partner/{partnerId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String partnerId
+
+==========================================================================================
+[XmPartnerSettlementController.java] (Class: XmPartnerSettlementController)
+   Base Path: /xm/partner/settlement
+------------------------------------------------------------------------------------------
+
+   POST    /xm/partner/settlement/confirm
+           Java Method : confirm()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/partner/settlement/generate
+           Java Method : generate()
+           Return Type : AjaxResult
+           Param       : @RequestParam String partnerId
+           Param       : @RequestParam String month
+           Param       : @RequestParam String partnerId
+           Param       : @RequestParam String month
+
+   POST    /xm/partner/settlement/invoice
+           Java Method : invoice()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /xm/partner/settlement/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmPartnerSettlement xmPartnerSettlement
+
+   POST    /xm/partner/settlement/pay
+           Java Method : pay()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /xm/partner/settlement/{settlementId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String settlementId
+
+==========================================================================================
+[XmPartnerTaskRelationController.java] (Class: XmPartnerTaskRelationController)
+   Base Path: /xm/partner/task
+------------------------------------------------------------------------------------------
+
+   POST    /xm/partner/task/assign
+           Java Method : assign()
+           Return Type : AjaxResult
+           Param       : @RequestBody XmPartnerTaskRelation xmPartnerTaskRelation
+
+   POST    /xm/partner/task/complete
+           Java Method : completeTask()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/partner/task/confirm-reconciliation
+           Java Method : confirmReconciliation()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/partner/task/dispute
+           Java Method : reportDispute()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/partner/task/handover
+           Java Method : handover()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /xm/partner/task/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmPartnerTaskRelation xmPartnerTaskRelation
+
+   GET     /xm/partner/task/my-tasks
+           Java Method : myTasks()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   POST    /xm/partner/task/receive
+           Java Method : receiveTask()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/partner/task/report-capacity
+           Java Method : reportCapacity()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   DELETE  /xm/partner/task/{ids}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/partner/task/{id}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable Long id
+
+==========================================================================================
+[XmPorterTaskController.java] (Class: XmPorterTaskController)
+   Base Path: /porter/task
+------------------------------------------------------------------------------------------
+
+   POST    /porter/task/accept
+           Java Method : acceptTask()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /porter/task/complete
+           Java Method : completeTask()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /porter/task/handover-history
+           Java Method : getHandoverHistory()
+           Return Type : AjaxResult
+           Param       : @RequestParam String taskId
+
+   GET     /porter/task/my-tasks
+           Java Method : getMyTasks()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /porter/task/pending-tasks
+           Java Method : getPendingTasks()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   POST    /porter/task/report-exception
+           Java Method : reportException()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /porter/task/scan-load
+           Java Method : scanLoad()
+           Return Type : AjaxResult
+           Param       : @RequestBody XmBoxHandoverScan scan
+
+   POST    /porter/task/scan-unload
+           Java Method : scanUnload()
+           Return Type : AjaxResult
+           Param       : @RequestBody XmBoxHandoverScan scan
+
+   POST    /porter/task/start
+           Java Method : startTask()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /porter/task/today-tasks
+           Java Method : getTodayTasks()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /porter/task/workload
+           Java Method : getWorkload()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /porter/task/{taskId}
+           Java Method : getTaskDetail()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+==========================================================================================
+[XmProductController.java] (Class: XmProductController)
+   Base Path: /xm/product
+------------------------------------------------------------------------------------------
+
+   GET     /xm/product/availableStock/{grade}
+           Java Method : getAvailableStock()
+           Return Type : AjaxResult
+           Param       : @PathVariable String grade
+
+   PUT     /xm/product/batchAdjustPrice
+           Java Method : batchAdjustPrice()
+           Return Type : AjaxResult
+           Param       : @RequestBody AdjustPriceRequest request
+
+   PUT     /xm/product/batchOffShelf
+           Java Method : batchOffShelf()
+           Return Type : AjaxResult
+           Param       : @RequestBody Long body
+
+   PUT     /xm/product/batchOnShelf
+           Java Method : batchOnShelf()
+           Return Type : AjaxResult
+           Param       : @RequestBody Long body
+
+   GET     /xm/product/code/{productCode}
+           Java Method : getInfoByCode()
+           Return Type : AjaxResult
+           Param       : @PathVariable String productCode
+
+   POST    /xm/product/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmProduct xmProduct
+
+   GET     /xm/product/generateCode
+           Java Method : generateCode()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/product/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmProduct xmProduct
+
+   DELETE  /xm/product/{ids}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/product/{id}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable Long id
+
+==========================================================================================
+[XmSalaryConfigController.java] (Class: XmSalaryConfigController)
+   Base Path: /xm/config
+------------------------------------------------------------------------------------------
+
+   POST    /xm/config/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmSalaryConfig xmSalaryConfig
+
+   GET     /xm/config/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmSalaryConfig xmSalaryConfig
+
+   DELETE  /xm/config/{configIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/config/{configId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String configId
+
+==========================================================================================
+[XmSalaryConfigTaskRelationController.java] (Class: XmSalaryConfigTaskRelationController)
+   Base Path: /xm/salary_relation
+------------------------------------------------------------------------------------------
+
+   POST    /xm/salary_relation/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmSalaryConfigTaskRelation xmSalaryConfigTaskRelation
+
+   GET     /xm/salary_relation/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmSalaryConfigTaskRelation xmSalaryConfigTaskRelation
+
+   DELETE  /xm/salary_relation/{ids}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/salary_relation/{id}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable Long id
+
+==========================================================================================
+[XmSalaryPayrollController.java] (Class: XmSalaryPayrollController)
+   Base Path: /xm/salary/payroll
+------------------------------------------------------------------------------------------
+
+   GET     /xm/salary/payroll/audit-role-salary
+           Java Method : auditRoleSalary()
+           Return Type : AjaxResult
+           Param       : @RequestParam String roleId
+           Param       : @RequestParam String salaryMonth
+           Param       : @RequestParam String salaryMonth
+
+   POST    /xm/salary/payroll/auto-generate
+           Java Method : autoGeneratePayroll()
+           Return Type : AjaxResult
+           Param       : @RequestParam String salaryMonth
+
+   GET     /xm/salary/payroll/calculate-employee-salary
+           Java Method : calculateEmployeeSalary()
+           Return Type : AjaxResult
+           Param       : @RequestParam String xmUserId
+           Param       : @RequestParam String salaryMonth
+           Param       : @RequestParam String roleId
+           Param       : @RequestParam String salaryMonth
+
+   POST    /xm/salary/payroll/check
+           Java Method : check()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /xm/salary/payroll/collect-work-summary
+           Java Method : autoCollectWorkSummary()
+           Return Type : AjaxResult
+           Param       : @RequestParam String salaryMonth
+
+   GET     /xm/salary/payroll/export
+           Java Method : exportPayroll()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : @RequestParam String salaryMonth
+
+   POST    /xm/salary/payroll/generate
+           Java Method : generate()
+           Return Type : AjaxResult
+           Param       : @RequestParam String salaryMonth
+           Param       : @RequestParam String salaryMonth
+
+   GET     /xm/salary/payroll/my/list
+           Java Method : myList()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   POST    /xm/salary/payroll/pay
+           Java Method : pay()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/salary/payroll/reject
+           Java Method : reject()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /xm/salary/payroll/slip/{salaryId}
+           Java Method : slip()
+           Return Type : AjaxResult
+           Param       : @PathVariable String salaryId
+
+   POST    /xm/salary/payroll/submit-approval
+           Java Method : submitForApproval()
+           Return Type : AjaxResult
+           Param       : @RequestParam String salaryMonth
+
+==========================================================================================
+[XmSalaryRecordController.java] (Class: XmSalaryRecordController)
+   Base Path: /xm/salary_record
+------------------------------------------------------------------------------------------
+
+   POST    /xm/salary_record/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmSalaryRecord xmSalaryRecord
+
+   GET     /xm/salary_record/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmSalaryRecord xmSalaryRecord
+
+   DELETE  /xm/salary_record/{salaryIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/salary_record/{salaryId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String salaryId
+
+==========================================================================================
+[XmScanHandoverController.java] (Class: XmScanHandoverController)
+   Base Path: /scan/handover
+------------------------------------------------------------------------------------------
+
+   GET     /scan/handover/add
+           Java Method : add()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /scan/handover/add
+           Java Method : add()
+           Return Type : String
+           Param       : none XmScanHandover xmScanHandover
+
+   POST    /scan/handover/confirm
+           Java Method : confirm()
+           Return Type : String
+           Param       : none String handoverId
+           Param       : none String receiverId
+           Param       : none String receiverName
+
+   GET     /scan/handover/confirm/{handoverId}
+           Java Method : confirm()
+           Return Type : String
+           Param       : @PathVariable String handoverId
+           Param       : none ModelMap mmap
+
+   POST    /scan/handover/edit
+           Java Method : edit()
+           Return Type : String
+           Param       : none XmScanHandover xmScanHandover
+
+   GET     /scan/handover/edit/{handoverId}
+           Java Method : edit()
+           Return Type : String
+           Param       : @PathVariable String handoverId
+           Param       : none ModelMap mmap
+
+   POST    /scan/handover/exception
+           Java Method : exception()
+           Return Type : String
+           Param       : none String handoverId
+           Param       : none String remark
+
+   GET     /scan/handover/exception/{handoverId}
+           Java Method : exception()
+           Return Type : String
+           Param       : @PathVariable String handoverId
+           Param       : none ModelMap mmap
+
+   POST    /scan/handover/export
+           Java Method : export()
+           Return Type : void
+           Param       : none XmScanHandover xmScanHandover
+
+   GET     /scan/handover/list
+           Java Method : list()
+           Return Type : String
+           Param       : none XmScanHandover xmScanHandover
+           Param       : none ModelMap mmap
+
+   POST    /scan/handover/remove
+           Java Method : remove()
+           Return Type : String
+           Parameters  : (none)
+
+   GET     /scan/handover/scan
+           Java Method : scan()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /scan/handover/scan
+           Java Method : scan()
+           Return Type : String
+           Param       : none String scanCode
+           Param       : none String handoverPersonId
+           Param       : none String handoverPersonName
+           Param       : none String handoverType
+           Param       : none String handoverNode
+           Param       : none Double handoverWeight
+
+   GET     /scan/handover/statistics
+           Java Method : statistics()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   GET     /scan/handover/task/{allocationId}
+           Java Method : taskHandover()
+           Return Type : String
+           Param       : @PathVariable String allocationId
+           Param       : none ModelMap mmap
+
+==========================================================================================
+[XmSysOperationLogController.java] (Class: XmSysOperationLogController)
+   Base Path: /xm/log
+------------------------------------------------------------------------------------------
+
+   POST    /xm/log/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmSysOperationLog xmSysOperationLog
+
+   GET     /xm/log/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmSysOperationLog xmSysOperationLog
+
+   DELETE  /xm/log/{logIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/log/{logId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String logId
+
+==========================================================================================
+[XmSysPermissionController.java] (Class: XmSysPermissionController)
+   Base Path: /xm/permission
+------------------------------------------------------------------------------------------
+
+   POST    /xm/permission/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmSysPermission xmSysPermission
+
+   GET     /xm/permission/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmSysPermission xmSysPermission
+
+   DELETE  /xm/permission/{permissionIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/permission/{permissionId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String permissionId
+
+==========================================================================================
+[XmSysRoleController.java] (Class: XmSysRoleController)
+   Base Path: /xm/role
+------------------------------------------------------------------------------------------
+
+   POST    /xm/role/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmSysRole xmSysRole
+
+   GET     /xm/role/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmSysRole xmSysRole
+
+   DELETE  /xm/role/{roleIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/role/{roleId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String roleId
+
+==========================================================================================
+[XmSysRolePermissionController.java] (Class: XmSysRolePermissionController)
+   Base Path: /xm/role_permission
+------------------------------------------------------------------------------------------
+
+   POST    /xm/role_permission/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmSysRolePermission xmSysRolePermission
+
+   GET     /xm/role_permission/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmSysRolePermission xmSysRolePermission
+
+   DELETE  /xm/role_permission/{ids}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/role_permission/{id}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable Long id
+
+==========================================================================================
+[XmSysUserController.java] (Class: XmSysUserController)
+   Base Path: /xm/user
+------------------------------------------------------------------------------------------
+
+   GET     /xm/user/detail/{userId}
+           Java Method : getDetail()
+           Return Type : AjaxResult
+           Param       : @PathVariable String userId
+
+   POST    /xm/user/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmSysUser xmSysUser
+
+   GET     /xm/user/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmSysUser xmSysUser
+
+   GET     /xm/user/listDetail
+           Java Method : listDetail()
+           Return Type : TableDataInfo
+           Param       : none XmSysUserVo query
+
+   GET     /xm/user/listMyDetail
+           Java Method : listMyDetail()
+           Return Type : TableDataInfo
+           Param       : none XmSysUserVo query
+
+   POST    /xm/user/login
+           Java Method : login()
+           Return Type : AjaxResult
+           Param       : @RequestBody XmLoginRequest request
+
+   GET     /xm/user/logout
+           Java Method : logout()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   DELETE  /xm/user/{userIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/user/{userId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String userId
+
+==========================================================================================
+[XmTaskAllocationController.java] (Class: XmTaskAllocationController)
+   Base Path: /task/allocation
+------------------------------------------------------------------------------------------
+
+   GET     /task/allocation/add
+           Java Method : add()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /task/allocation/add
+           Java Method : add()
+           Return Type : String
+           Param       : none XmTaskAllocation xmTaskAllocation
+
+   POST    /task/allocation/allocate
+           Java Method : allocate()
+           Return Type : String
+           Param       : none XmTaskAllocation xmTaskAllocation
+
+   POST    /task/allocation/batch-allocate
+           Java Method : batchAllocate()
+           Return Type : String
+           Param       : none List<XmTaskAllocation> allocations
+
+   POST    /task/allocation/batch-assign-devices
+           Java Method : batchAssignDevices()
+           Return Type : Map<String, Object>
+           Param       : @RequestBody Map body
+
+   POST    /task/allocation/batch-assign-workers
+           Java Method : batchAssignWorkers()
+           Return Type : Map<String, Object>
+           Param       : @RequestBody Map body
+
+   POST    /task/allocation/complete
+           Java Method : complete()
+           Return Type : String
+           Param       : none String allocationId
+
+   GET     /task/allocation/decompose/{planId}
+           Java Method : decompose()
+           Return Type : String
+           Param       : @PathVariable String planId
+           Param       : none ModelMap mmap
+
+   GET     /task/allocation/detail/{allocationId}
+           Java Method : detail()
+           Return Type : String
+           Param       : @PathVariable String allocationId
+           Param       : none ModelMap mmap
+
+   POST    /task/allocation/edit
+           Java Method : edit()
+           Return Type : String
+           Param       : none XmTaskAllocation xmTaskAllocation
+
+   GET     /task/allocation/edit/{allocationId}
+           Java Method : edit()
+           Return Type : String
+           Param       : @PathVariable String allocationId
+           Param       : none ModelMap mmap
+
+   POST    /task/allocation/export
+           Java Method : export()
+           Return Type : void
+           Param       : none XmTaskAllocation xmTaskAllocation
+
+   GET     /task/allocation/list
+           Java Method : list()
+           Return Type : String
+           Param       : none XmTaskAllocation xmTaskAllocation
+           Param       : none ModelMap mmap
+
+   GET     /task/allocation/progress-by-area
+           Java Method : getProgressByArea()
+           Return Type : List<Map<String, Object>>
+           Parameters  : (none)
+
+   GET     /task/allocation/progress-by-device
+           Java Method : getProgressByDevice()
+           Return Type : List<Map<String, Object>>
+           Parameters  : (none)
+
+   GET     /task/allocation/progress-by-person
+           Java Method : getProgressByPerson()
+           Return Type : List<Map<String, Object>>
+           Parameters  : (none)
+
+   GET     /task/allocation/realtime-progress
+           Java Method : getRealtimeProgress()
+           Return Type : Map<String, Object>
+           Parameters  : (none)
+
+   POST    /task/allocation/remove
+           Java Method : remove()
+           Return Type : String
+           Parameters  : (none)
+
+   POST    /task/allocation/start
+           Java Method : start()
+           Return Type : String
+           Param       : none String allocationId
+
+==========================================================================================
+[XmTaskController.java] (Class: XmTaskController)
+   Base Path: /xm/task
+------------------------------------------------------------------------------------------
+
+   POST    /xm/task/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmTask xmTask
+
+   GET     /xm/task/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmTask xmTask
+
+   DELETE  /xm/task/{taskIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/task/{taskId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String taskId
+
+==========================================================================================
+[XmTaskDroneTransportController.java] (Class: XmTaskDroneTransportController)
+   Base Path: /xm/transport
+------------------------------------------------------------------------------------------
+
+   POST    /xm/transport/accept
+           Java Method : acceptTask()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /xm/transport/available-drones
+           Java Method : getAvailableDrones()
+           Return Type : AjaxResult
+           Param       : @RequestParam String taskType
+           Param       : @RequestParam Integer loadRequirement
+
+   POST    /xm/transport/checklist
+           Java Method : submitChecklist()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/transport/checkpoint
+           Java Method : recordFlightCheckpoint()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/transport/complete-confirm
+           Java Method : completeTaskWithConfirmation()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/transport/complete-flight
+           Java Method : completeFlight()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/transport/exception-detail
+           Java Method : reportExceptionDetail()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/transport/exception-handle
+           Java Method : handleException()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/transport/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmTaskDroneTransport xmTaskDroneTransport
+
+   POST    /xm/transport/flight-data
+           Java Method : updateFlightData()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /xm/transport/flight-log/{taskId}
+           Java Method : getFlightLog()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/transport/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmTaskDroneTransport xmTaskDroneTransport
+
+   GET     /xm/transport/my-tasks
+           Java Method : myTasks()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/transport/pending-tasks
+           Java Method : pendingTasks()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   POST    /xm/transport/preflight-check
+           Java Method : preflightCheck()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/transport/reject
+           Java Method : rejectTask()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/transport/report-exception
+           Java Method : reportException()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   POST    /xm/transport/start-flight
+           Java Method : startFlight()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   GET     /xm/transport/task-detail/{taskId}
+           Java Method : getTaskDetailWithDrone()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   POST    /xm/transport/trajectory
+           Java Method : updateFlightTrajectory()
+           Return Type : AjaxResult
+           Param       : @RequestBody Map body
+
+   DELETE  /xm/transport/{taskIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/transport/{taskId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String taskId
+
+==========================================================================================
+[XmTaskHarvestingController.java] (Class: XmTaskHarvestingController)
+   Base Path: /xm/harvesting
+------------------------------------------------------------------------------------------
+
+   POST    /xm/harvesting/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmTaskHarvesting xmTaskHarvesting
+
+   GET     /xm/harvesting/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmTaskHarvesting xmTaskHarvesting
+
+   DELETE  /xm/harvesting/{taskIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/harvesting/{taskId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String taskId
+
+==========================================================================================
+[XmTaskPackingController.java] (Class: XmTaskPackingController)
+   Base Path: /xm/packing
+------------------------------------------------------------------------------------------
+
+   POST    /xm/packing/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmTaskPacking xmTaskPacking
+
+   GET     /xm/packing/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmTaskPacking xmTaskPacking
+
+   DELETE  /xm/packing/{detailIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/packing/{detailId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String detailId
+
+==========================================================================================
+[XmTaskPlanController.java] (Class: XmTaskPlanController)
+   Base Path: /xm/plan
+------------------------------------------------------------------------------------------
+
+   POST    /xm/plan/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmTaskPlan xmTaskPlan
+
+   GET     /xm/plan/full/{planId}
+           Java Method : full()
+           Return Type : AjaxResult
+           Param       : @PathVariable String planId
+
+   GET     /xm/plan/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmTaskPlan xmTaskPlan
+
+   GET     /xm/plan/progress/{planId}
+           Java Method : progress()
+           Return Type : AjaxResult
+           Param       : @PathVariable String planId
+
+   DELETE  /xm/plan/{planIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/plan/{planId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String planId
+
+==========================================================================================
+[XmTaskProgressController.java] (Class: XmTaskProgressController)
+   Base Path: /task/progress
+------------------------------------------------------------------------------------------
+
+   GET     /task/progress/add
+           Java Method : add()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /task/progress/add
+           Java Method : add()
+           Return Type : String
+           Param       : none XmTaskProgress xmTaskProgress
+
+   GET     /task/progress/area
+           Java Method : areaProgress()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /task/progress/edit
+           Java Method : edit()
+           Return Type : String
+           Param       : none XmTaskProgress xmTaskProgress
+
+   GET     /task/progress/edit/{progressId}
+           Java Method : edit()
+           Return Type : String
+           Param       : @PathVariable String progressId
+           Param       : none ModelMap mmap
+
+   POST    /task/progress/export
+           Java Method : export()
+           Return Type : void
+           Param       : none XmTaskProgress xmTaskProgress
+
+   GET     /task/progress/list
+           Java Method : list()
+           Return Type : String
+           Param       : none XmTaskProgress xmTaskProgress
+           Param       : none ModelMap mmap
+
+   GET     /task/progress/monitoring
+           Java Method : monitoring()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   GET     /task/progress/personal
+           Java Method : personalProgress()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /task/progress/remove
+           Java Method : remove()
+           Return Type : String
+           Parameters  : (none)
+
+==========================================================================================
+[XmTaskVehicleFactoryToPlantController.java] (Class: XmTaskVehicleFactoryToPlantController)
+   Base Path: /xm/plant
+------------------------------------------------------------------------------------------
+
+   POST    /xm/plant/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmTaskVehicleFactoryToPlant xmTaskVehicleFactoryToPlant
+
+   GET     /xm/plant/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmTaskVehicleFactoryToPlant xmTaskVehicleFactoryToPlant
+
+   DELETE  /xm/plant/{taskIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/plant/{taskId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String taskId
+
+==========================================================================================
+[XmTaskVehicleOrchardToFactoryController.java] (Class: XmTaskVehicleOrchardToFactoryController)
+   Base Path: /xm/factory
+------------------------------------------------------------------------------------------
+
+   POST    /xm/factory/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmTaskVehicleOrchardToFactory xmTaskVehicleOrchardToFactory
+
+   GET     /xm/factory/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmTaskVehicleOrchardToFactory xmTaskVehicleOrchardToFactory
+
+   DELETE  /xm/factory/{taskIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/factory/{taskId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String taskId
+
+==========================================================================================
+[XmTransportChainController.java] (Class: XmTransportChainController)
+   Base Path: /xm/transport/chain
+------------------------------------------------------------------------------------------
+
+   GET     /xm/transport/chain/{transportTaskId}
+           Java Method : getChain()
+           Return Type : AjaxResult
+           Param       : @PathVariable String transportTaskId
+
+==========================================================================================
+[XmTransportNodeController.java] (Class: XmTransportNodeController)
+   Base Path: /xm/transport/node
+------------------------------------------------------------------------------------------
+
+   POST    /xm/transport/node/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmTransportNode xmTransportNode
+
+   GET     /xm/transport/node/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmTransportNode xmTransportNode
+
+   DELETE  /xm/transport/node/{nodeIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/transport/node/{nodeId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String nodeId
+
+==========================================================================================
+[XmTransportPodController.java] (Class: XmTransportPodController)
+   Base Path: /xm/transport/pod
+------------------------------------------------------------------------------------------
+
+   GET     /xm/transport/pod/byTask/{transportTaskId}
+           Java Method : getByTask()
+           Return Type : AjaxResult
+           Param       : @PathVariable String transportTaskId
+
+   POST    /xm/transport/pod/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmTransportPod xmTransportPod
+
+   GET     /xm/transport/pod/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmTransportPod xmTransportPod
+
+   DELETE  /xm/transport/pod/{podIds}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/transport/pod/{podId}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable String podId
+
+==========================================================================================
+[XmUserTaskRelationController.java] (Class: XmUserTaskRelationController)
+   Base Path: /xm/user_relation
+------------------------------------------------------------------------------------------
+
+   POST    /xm/user_relation/export
+           Java Method : export()
+           Return Type : void
+           Param       : none HttpServletResponse response
+           Param       : none XmUserTaskRelation xmUserTaskRelation
+
+   GET     /xm/user_relation/list
+           Java Method : list()
+           Return Type : TableDataInfo
+           Param       : none XmUserTaskRelation xmUserTaskRelation
+
+   DELETE  /xm/user_relation/{ids}
+           Java Method : remove()
+           Return Type : AjaxResult
+           Parameters  : (none)
+
+   GET     /xm/user_relation/{id}
+           Java Method : getInfo()
+           Return Type : AjaxResult
+           Param       : @PathVariable Long id
+
+==========================================================================================
+[XmWorkScheduleController.java] (Class: XmWorkScheduleController)
+   Base Path: /work/schedule
+------------------------------------------------------------------------------------------
+
+   GET     /work/schedule/add
+           Java Method : add()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /work/schedule/add
+           Java Method : add()
+           Return Type : String
+           Param       : none XmWorkSchedule xmWorkSchedule
+
+   POST    /work/schedule/confirm
+           Java Method : confirm()
+           Return Type : String
+           Param       : none String scheduleId
+
+   POST    /work/schedule/edit
+           Java Method : edit()
+           Return Type : String
+           Param       : none XmWorkSchedule xmWorkSchedule
+
+   GET     /work/schedule/edit/{scheduleId}
+           Java Method : edit()
+           Return Type : String
+           Param       : @PathVariable String scheduleId
+           Param       : none ModelMap mmap
+
+   POST    /work/schedule/export
+           Java Method : export()
+           Return Type : void
+           Param       : none XmWorkSchedule xmWorkSchedule
+
+   GET     /work/schedule/list
+           Java Method : list()
+           Return Type : String
+           Param       : none XmWorkSchedule xmWorkSchedule
+           Param       : none ModelMap mmap
+
+   GET     /work/schedule/personal
+           Java Method : personalSchedule()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   GET     /work/schedule/progress-monitoring
+           Java Method : progressMonitoring()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   POST    /work/schedule/remove
+           Java Method : remove()
+           Return Type : String
+           Parameters  : (none)
+
+   GET     /work/schedule/resource-allocation
+           Java Method : resourceAllocation()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   GET     /work/schedule/task-decomposition
+           Java Method : taskDecomposition()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   GET     /work/schedule/timeline
+           Java Method : timeline()
+           Return Type : String
+           Param       : none ModelMap mmap
+
+   GET     /work/schedule/today-tomorrow
+           Java Method : todayTomorrowSchedule()
+           Return Type : String
+           Param       : none ModelMap mmap

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmFinanceLedgerEntryMapper">
+
+    <resultMap type="com.domain.XmFinanceLedgerEntry" id="XmFinanceLedgerEntryResult">
+        <result property="entryId" column="entry_id" />
+        <result property="entryType" column="entry_type" />
+        <result property="category" column="category" />
+        <result property="amount" column="amount" />
+        <result property="bizDate" column="biz_date" />
+        <result property="relatedTaskId" column="related_task_id" />
+        <result property="remark" column="remark" />
+        <result property="createUserId" column="create_user_id" />
+    </resultMap>
+
+    <sql id="selectXmFinanceLedgerEntryVo">
+        select entry_id, entry_type, category, amount, biz_date, related_task_id, remark, create_user_id
+        from xm_finance_ledger_entry
+    </sql>
+
+    <select id="selectXmFinanceLedgerEntryList" parameterType="com.domain.XmFinanceLedgerEntry" resultMap="XmFinanceLedgerEntryResult">
+        <include refid="selectXmFinanceLedgerEntryVo"/>
+        <where>
+            <if test="entryType != null and entryType != ''"> and entry_type = #{entryType}</if>
+            <if test="category != null and category != ''"> and category like concat('%', #{category}, '%')</if>
+            <if test="bizDate != null"> and biz_date = #{bizDate}</if>
+            <if test="relatedTaskId != null and relatedTaskId != ''"> and related_task_id = #{relatedTaskId}</if>
+            <if test="remark != null and remark != ''"> and remark like concat('%', #{remark}, '%')</if>
+            <if test="createUserId != null and createUserId != ''"> and create_user_id = #{createUserId}</if>
+        </where>
+        order by biz_date desc
+    </select>
+
+    <select id="selectXmFinanceLedgerEntryByEntryId" parameterType="String" resultMap="XmFinanceLedgerEntryResult">
+        <include refid="selectXmFinanceLedgerEntryVo"/>
+        where entry_id = #{entryId}
+    </select>
+
+    <insert id="insertXmFinanceLedgerEntry" parameterType="com.domain.XmFinanceLedgerEntry">
+        insert into xm_finance_ledger_entry
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="entryId != null">entry_id,</if>
+            <if test="entryType != null and entryType != ''">entry_type,</if>
+            <if test="category != null and category != ''">category,</if>
+            <if test="amount != null">amount,</if>
+            <if test="bizDate != null">biz_date,</if>
+            <if test="relatedTaskId != null and relatedTaskId != ''">related_task_id,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="createUserId != null and createUserId != ''">create_user_id,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="entryId != null">#{entryId},</if>
+            <if test="entryType != null and entryType != ''">#{entryType},</if>
+            <if test="category != null and category != ''">#{category},</if>
+            <if test="amount != null">#{amount},</if>
+            <if test="bizDate != null">#{bizDate},</if>
+            <if test="relatedTaskId != null and relatedTaskId != ''">#{relatedTaskId},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="createUserId != null and createUserId != ''">#{createUserId},</if>
+        </trim>
+    </insert>
+
+    <update id="updateXmFinanceLedgerEntry" parameterType="com.domain.XmFinanceLedgerEntry">
+        update xm_finance_ledger_entry
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="entryType != null and entryType != ''">entry_type = #{entryType},</if>
+            <if test="category != null and category != ''">category = #{category},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="bizDate != null">biz_date = #{bizDate},</if>
+            <if test="relatedTaskId != null">related_task_id = #{relatedTaskId},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where entry_id = #{entryId}
+    </update>
+
+    <delete id="deleteXmFinanceLedgerEntryByEntryId" parameterType="String">
+        delete from xm_finance_ledger_entry where entry_id = #{entryId}
+    </delete>
+
+    <delete id="deleteXmFinanceLedgerEntryByEntryIds" parameterType="String">
+        delete from xm_finance_ledger_entry where entry_id in
+        <foreach item="entryId" collection="array" open="(" separator="," close=")">
+            #{entryId}
+        </foreach>
+    </delete>
+
+    <select id="selectProfitLossSummary" resultType="com.domain.vo.XmFinanceProfitLossVo">
+        select
+            date_format(biz_date, '%Y-%m') as month,
+            sum(case when entry_type = 'INCOME' then amount else 0 end) as income,
+            sum(case when entry_type = 'EXPENSE' then amount else 0 end) as expense,
+            (sum(case when entry_type = 'INCOME' then amount else 0 end) - sum(case when entry_type = 'EXPENSE' then amount else 0 end)) as profit
+        from xm_finance_ledger_entry
+        <where>
+            <if test="startDate != null"> and biz_date &gt;= #{startDate}</if>
+            <if test="endDate != null"> and biz_date &lt; #{endDate}</if>
+        </where>
+        group by date_format(biz_date, '%Y-%m')
+        order by month asc
+    </select>
+
+</mapper>

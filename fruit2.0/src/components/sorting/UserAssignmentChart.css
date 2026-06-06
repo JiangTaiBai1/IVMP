@@ -1,0 +1,21 @@
+.user-assignment-chart {
+  margin-bottom: 16px;
+}
+
+.user-assignment-chart .ant-card-head {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.user-assignment-chart .ant-card-head-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.user-assignment-chart .recharts-legend-item {
+  margin-right: 24px;
+}
+
+.user-assignment-chart .recharts-legend-item-text {
+  font-size: 14px;
+  color: #333;
+}

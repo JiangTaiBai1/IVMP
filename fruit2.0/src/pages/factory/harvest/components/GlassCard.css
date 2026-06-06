@@ -1,0 +1,83 @@
+.glass-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.glass-card.hoverable {
+    cursor: pointer;
+}
+
+.glass-card.hoverable:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.25);
+    background: rgba(255, 255, 255, 0.35);
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+    .glass-card {
+        background: rgba(30, 30, 50, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    .glass-card.hoverable:hover {
+        background: rgba(30, 30, 50, 0.5);
+        box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+    }
+}
+
+/* Flip card styles */
+.glass-card-container {
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.glass-card-flipper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.glass-card-flipper.flipped {
+    transform: rotateY(180deg);
+}
+
+.glass-card-front,
+.glass-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+.glass-card-back {
+    transform: rotateY(180deg);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+@media (prefers-color-scheme: dark) {
+    .glass-card-front,
+    .glass-card-back {
+        background: rgba(30, 30, 50, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-card-back {
+        background: rgba(30, 30, 50, 0.5);
+    }
+}

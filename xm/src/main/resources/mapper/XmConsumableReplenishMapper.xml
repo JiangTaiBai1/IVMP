@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmConsumableReplenishMapper">
+    
+    <resultMap type="com.domain.XmConsumableReplenish" id="XmConsumableReplenishResult">
+        <result property="applyId"    column="apply_id"    />
+        <result property="applicantId"    column="applicant_id"    />
+        <result property="consumableType"    column="consumable_type"    />
+        <result property="applyQuantity"    column="apply_quantity"    />
+        <result property="applyTime"    column="apply_time"    />
+        <result property="status"    column="status"    />
+        <result property="handlerId"    column="handler_id"    />
+        <result property="handleTime"    column="handle_time"    />
+        <result property="createTime"     column="create_time"     />
+        <result property="updateTime"     column="update_time"     />
+        <result property="applyReason"    column="apply_reason"    />
+    </resultMap>
+
+    <sql id="selectXmConsumableReplenishVo">
+        select apply_id, applicant_id, consumable_type, apply_quantity, apply_time, status, handler_id, handle_time,
+               create_time, update_time, apply_reason
+        from xm_consumable_replenish
+    </sql>
+
+    <select id="selectXmConsumableReplenishList" parameterType="com.domain.XmConsumableReplenish" resultMap="XmConsumableReplenishResult">
+        <include refid="selectXmConsumableReplenishVo"/>
+        <where>  
+            <if test="applicantId != null  and applicantId != ''"> and applicant_id = #{applicantId}</if>
+            <if test="consumableType != null  and consumableType != ''"> and consumable_type = #{consumableType}</if>
+            <if test="applyQuantity != null "> and apply_quantity = #{applyQuantity}</if>
+            <if test="applyTime != null "> and apply_time = #{applyTime}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+            <if test="handlerId != null  and handlerId != ''"> and handler_id = #{handlerId}</if>
+            <if test="handleTime != null "> and handle_time = #{handleTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmConsumableReplenishByApplyId" parameterType="String" resultMap="XmConsumableReplenishResult">
+        <include refid="selectXmConsumableReplenishVo"/>
+        where apply_id = #{applyId}
+    </select>
+
+    <insert id="insertXmConsumableReplenish" parameterType="com.domain.XmConsumableReplenish">
+        insert into xm_consumable_replenish
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="applyId != null">apply_id,</if>
+            <if test="applicantId != null and applicantId != ''">applicant_id,</if>
+            <if test="consumableType != null and consumableType != ''">consumable_type,</if>
+            <if test="applyQuantity != null">apply_quantity,</if>
+            <if test="applyTime != null">apply_time,</if>
+            <if test="status != null">status,</if>
+            <if test="handlerId != null">handler_id,</if>
+            <if test="handleTime != null">handle_time,</if>
+            <if test="applyReason != null and applyReason != ''">apply_reason,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="applyId != null">#{applyId},</if>
+            <if test="applicantId != null and applicantId != ''">#{applicantId},</if>
+            <if test="consumableType != null and consumableType != ''">#{consumableType},</if>
+            <if test="applyQuantity != null">#{applyQuantity},</if>
+            <if test="applyTime != null">#{applyTime},</if>
+            <if test="status != null">#{status},</if>
+            <if test="handlerId != null">#{handlerId},</if>
+            <if test="handleTime != null">#{handleTime},</if>
+            <if test="applyReason != null and applyReason != ''">#{applyReason},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmConsumableReplenish" parameterType="com.domain.XmConsumableReplenish">
+        update xm_consumable_replenish
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="applicantId != null and applicantId != ''">applicant_id = #{applicantId},</if>
+            <if test="consumableType != null and consumableType != ''">consumable_type = #{consumableType},</if>
+            <if test="applyQuantity != null">apply_quantity = #{applyQuantity},</if>
+            <if test="applyTime != null">apply_time = #{applyTime},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="handlerId != null">handler_id = #{handlerId},</if>
+            <if test="handleTime != null">handle_time = #{handleTime},</if>
+            <if test="applyReason != null and applyReason != ''">apply_reason = #{applyReason},</if>
+        </trim>
+        where apply_id = #{applyId}
+    </update>
+
+    <delete id="deleteXmConsumableReplenishByApplyId" parameterType="String">
+        delete from xm_consumable_replenish where apply_id = #{applyId}
+    </delete>
+
+    <delete id="deleteXmConsumableReplenishByApplyIds" parameterType="String">
+        delete from xm_consumable_replenish where apply_id in 
+        <foreach item="applyId" collection="array" open="(" separator="," close=")">
+            #{applyId}
+        </foreach>
+    </delete>
+</mapper>

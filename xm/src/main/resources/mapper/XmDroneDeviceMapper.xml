@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmDroneDeviceMapper">
+    
+    <resultMap type="com.domain.XmDroneDevice" id="XmDroneDeviceResult">
+        <result property="droneId"              column="drone_id"              />
+        <result property="droneModel"           column="drone_model"           />
+        <result property="status"               column="status"                />
+        <result property="maintenanceLog"       column="maintenance_log"       />
+        <result property="operatorId"           column="operator_id"           />
+        <result property="updateTime"           column="update_time"           />
+        <result property="safeStock"            column="safe_stock"            />
+        <result property="currentStock"         column="current_stock"         />
+        <result property="location"             column="location"              />
+        <result property="lastOutTime"          column="last_out_time"         />
+        <result property="lastInTime"           column="last_in_time"          />
+        <result property="batteryLevel"         column="battery_level"         />
+        <result property="loadCapacity"         column="load_capacity"         />
+        <result property="estimatedDuration"    column="estimated_duration"    />
+        <result property="currentLocation"      column="current_location"      />
+        <result property="maintenanceStatus"    column="maintenance_status"    />
+        <result property="nextMaintenanceDate"  column="next_maintenance_date" />
+    </resultMap>
+
+    <sql id="selectXmDroneDeviceVo">
+        select drone_id, drone_model, status, maintenance_log, operator_id, update_time,
+               safe_stock, current_stock, location, last_out_time, last_in_time,
+               battery_level, load_capacity, estimated_duration, current_location,
+               maintenance_status, next_maintenance_date
+        from xm_drone_device
+    </sql>
+
+    <select id="selectXmDroneDeviceList" parameterType="com.domain.XmDroneDevice" resultMap="XmDroneDeviceResult">
+        <include refid="selectXmDroneDeviceVo"/>
+        <where>  
+            <if test="droneModel != null and droneModel != ''"> and drone_model = #{droneModel}</if>
+            <if test="status != null and status != ''"> and status = #{status}</if>
+            <if test="maintenanceLog != null and maintenanceLog != ''"> and maintenance_log = #{maintenanceLog}</if>
+            <if test="operatorId != null and operatorId != ''"> and operator_id = #{operatorId}</if>
+            <if test="maintenanceStatus != null and maintenanceStatus != ''"> and maintenance_status = #{maintenanceStatus}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmDroneDeviceByDroneId" parameterType="String" resultMap="XmDroneDeviceResult">
+        <include refid="selectXmDroneDeviceVo"/>
+        where drone_id = #{droneId}
+    </select>
+
+    <insert id="insertXmDroneDevice" parameterType="com.domain.XmDroneDevice">
+        insert into xm_drone_device
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="droneId != null">drone_id,</if>
+            <if test="droneModel != null and droneModel != ''">drone_model,</if>
+            <if test="status != null">status,</if>
+            <if test="maintenanceLog != null">maintenance_log,</if>
+            <if test="operatorId != null">operator_id,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="safeStock != null">safe_stock,</if>
+            <if test="currentStock != null">current_stock,</if>
+            <if test="location != null">location,</if>
+            <if test="lastOutTime != null">last_out_time,</if>
+            <if test="lastInTime != null">last_in_time,</if>
+            <if test="batteryLevel != null">battery_level,</if>
+            <if test="loadCapacity != null">load_capacity,</if>
+            <if test="estimatedDuration != null">estimated_duration,</if>
+            <if test="currentLocation != null">current_location,</if>
+            <if test="maintenanceStatus != null">maintenance_status,</if>
+            <if test="nextMaintenanceDate != null">next_maintenance_date,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="droneId != null">#{droneId},</if>
+            <if test="droneModel != null and droneModel != ''">#{droneModel},</if>
+            <if test="status != null">#{status},</if>
+            <if test="maintenanceLog != null">#{maintenanceLog},</if>
+            <if test="operatorId != null">#{operatorId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="safeStock != null">#{safeStock},</if>
+            <if test="currentStock != null">#{currentStock},</if>
+            <if test="location != null">#{location},</if>
+            <if test="lastOutTime != null">#{lastOutTime},</if>
+            <if test="lastInTime != null">#{lastInTime},</if>
+            <if test="batteryLevel != null">#{batteryLevel},</if>
+            <if test="loadCapacity != null">#{loadCapacity},</if>
+            <if test="estimatedDuration != null">#{estimatedDuration},</if>
+            <if test="currentLocation != null">#{currentLocation},</if>
+            <if test="maintenanceStatus != null">#{maintenanceStatus},</if>
+            <if test="nextMaintenanceDate != null">#{nextMaintenanceDate},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmDroneDevice" parameterType="com.domain.XmDroneDevice">
+        update xm_drone_device
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="droneModel != null and droneModel != ''">drone_model = #{droneModel},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="maintenanceLog != null">maintenance_log = #{maintenanceLog},</if>
+            <if test="operatorId != null">operator_id = #{operatorId},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="safeStock != null">safe_stock = #{safeStock},</if>
+            <if test="currentStock != null">current_stock = #{currentStock},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="lastOutTime != null">last_out_time = #{lastOutTime},</if>
+            <if test="lastInTime != null">last_in_time = #{lastInTime},</if>
+            <if test="batteryLevel != null">battery_level = #{batteryLevel},</if>
+            <if test="loadCapacity != null">load_capacity = #{loadCapacity},</if>
+            <if test="estimatedDuration != null">estimated_duration = #{estimatedDuration},</if>
+            <if test="currentLocation != null">current_location = #{currentLocation},</if>
+            <if test="maintenanceStatus != null">maintenance_status = #{maintenanceStatus},</if>
+            <if test="nextMaintenanceDate != null">next_maintenance_date = #{nextMaintenanceDate},</if>
+        </trim>
+        where drone_id = #{droneId}
+    </update>
+
+    <delete id="deleteXmDroneDeviceByDroneId" parameterType="String">
+        delete from xm_drone_device where drone_id = #{droneId}
+    </delete>
+
+    <delete id="deleteXmDroneDeviceByDroneIds" parameterType="String">
+        delete from xm_drone_device where drone_id in 
+        <foreach item="droneId" collection="array" open="(" separator="," close=")">
+            #{droneId}
+        </foreach>
+    </delete>
+</mapper>

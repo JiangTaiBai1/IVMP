@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmExceptionReportMapper">
+
+    <resultMap type="com.domain.XmExceptionReport" id="XmExceptionReportResult">
+        <result property="exceptionId"          column="exception_id"    />
+        <result property="allocationId"         column="allocation_id"   />
+        <result property="userId"               column="user_id"         />
+        <result property="userName"             column="user_name"       />
+        <result property="exceptionType"        column="exception_type"  />
+        <result property="exceptionDescription" column="exception_description" />
+        <result property="reportTime"           column="report_time"     />
+        <result property="handleStatus"         column="handle_status"   />
+        <result property="handlerId"            column="handler_id"      />
+        <result property="handlerName"          column="handler_name"    />
+        <result property="handleTime"           column="handle_time"     />
+        <result property="handleResult"         column="handle_result"   />
+        <result property="workArea"             column="work_area"       />
+        <result property="remark"               column="remark"          />
+        <result property="photoUrls"            column="photo_urls"      />
+        <result property="taskId"               column="task_id"         />
+        <result property="plotCode"             column="plot_code"       />
+        <result property="escalateLevel"        column="escalate_level"  />
+        <result property="escalateTime"         column="escalate_time"   />
+        <result property="escalateReason"       column="escalate_reason" />
+        <result property="createTime"           column="create_time"     />
+        <result property="updateTime"           column="update_time"     />
+    </resultMap>
+
+    <sql id="selectXmExceptionReportVo">
+        select e.exception_id, e.allocation_id, e.user_id, e.user_name, e.exception_type,
+               e.exception_description, e.report_time, e.handle_status, e.handler_id,
+               e.handler_name, e.handle_time, e.handle_result, e.work_area, e.remark,
+               e.photo_urls, e.task_id, e.plot_code,
+               e.escalate_level, e.escalate_time, e.escalate_reason,
+               e.create_time, e.update_time
+        from xm_exception_report e
+    </sql>
+
+    <select id="selectXmExceptionReportList" parameterType="com.domain.XmExceptionReport" resultMap="XmExceptionReportResult">
+        <include refid="selectXmExceptionReportVo"/>
+        <where>
+            <if test="exceptionType != null and exceptionType != ''">
+                AND e.exception_type = #{exceptionType}
+            </if>
+            <if test="handleStatus != null and handleStatus != ''">
+                AND e.handle_status = #{handleStatus}
+            </if>
+            <if test="userId != null and userId != ''">
+                AND e.user_id = #{userId}
+            </if>
+            <if test="allocationId != null and allocationId != ''">
+                AND e.allocation_id = #{allocationId}
+            </if>
+        </where>
+        order by e.create_time desc
+    </select>
+
+    <select id="selectXmExceptionReportByExceptionId" parameterType="String" resultMap="XmExceptionReportResult">
+        <include refid="selectXmExceptionReportVo"/>
+        where e.exception_id = #{exceptionId}
+    </select>
+
+    <insert id="insertXmExceptionReport" parameterType="com.domain.XmExceptionReport">
+        insert into xm_exception_report
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="exceptionId != null">exception_id,</if>
+            <if test="allocationId != null">allocation_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="userName != null">user_name,</if>
+            <if test="exceptionType != null">exception_type,</if>
+            <if test="exceptionDescription != null">exception_description,</if>
+            <if test="reportTime != null">report_time,</if>
+            <if test="handleStatus != null">handle_status,</if>
+            <if test="handlerId != null">handler_id,</if>
+            <if test="handlerName != null">handler_name,</if>
+            <if test="handleTime != null">handle_time,</if>
+            <if test="handleResult != null">handle_result,</if>
+            <if test="workArea != null">work_area,</if>
+            <if test="remark != null">remark,</if>
+            <if test="photoUrls != null">photo_urls,</if>
+            <if test="taskId != null">task_id,</if>
+            <if test="plotCode != null">plot_code,</if>
+            <if test="escalateLevel != null">escalate_level,</if>
+            <if test="escalateTime != null">escalate_time,</if>
+            <if test="escalateReason != null">escalate_reason,</if>
+            <if test="createTime != null">create_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="exceptionId != null">#{exceptionId},</if>
+            <if test="allocationId != null">#{allocationId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="userName != null">#{userName},</if>
+            <if test="exceptionType != null">#{exceptionType},</if>
+            <if test="exceptionDescription != null">#{exceptionDescription},</if>
+            <if test="reportTime != null">#{reportTime},</if>
+            <if test="handleStatus != null">#{handleStatus},</if>
+            <if test="handlerId != null">#{handlerId},</if>
+            <if test="handlerName != null">#{handlerName},</if>
+            <if test="handleTime != null">#{handleTime},</if>
+            <if test="handleResult != null">#{handleResult},</if>
+            <if test="workArea != null">#{workArea},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="photoUrls != null">#{photoUrls},</if>
+            <if test="taskId != null">#{taskId},</if>
+            <if test="plotCode != null">#{plotCode},</if>
+            <if test="escalateLevel != null">#{escalateLevel},</if>
+            <if test="escalateTime != null">#{escalateTime},</if>
+            <if test="escalateReason != null">#{escalateReason},</if>
+            <if test="createTime != null">#{createTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateXmExceptionReport" parameterType="com.domain.XmExceptionReport">
+        update xm_exception_report
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="exceptionType != null">exception_type = #{exceptionType},</if>
+            <if test="exceptionDescription != null">exception_description = #{exceptionDescription},</if>
+            <if test="handleStatus != null">handle_status = #{handleStatus},</if>
+            <if test="handlerId != null">handler_id = #{handlerId},</if>
+            <if test="handlerName != null">handler_name = #{handlerName},</if>
+            <if test="handleTime != null">handle_time = #{handleTime},</if>
+            <if test="handleResult != null">handle_result = #{handleResult},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="photoUrls != null">photo_urls = #{photoUrls},</if>
+            <if test="escalateLevel != null">escalate_level = #{escalateLevel},</if>
+            <if test="escalateReason != null">escalate_reason = #{escalateReason},</if>
+            <if test="escalateTime != null">escalate_time = #{escalateTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where exception_id = #{exceptionId}
+    </update>
+
+    <delete id="deleteXmExceptionReportByExceptionId" parameterType="String">
+        delete from xm_exception_report where exception_id = #{exceptionId}
+    </delete>
+
+    <delete id="deleteXmExceptionReportByExceptionIds" parameterType="String">
+        delete from xm_exception_report where exception_id in
+        <foreach item="exceptionId" collection="exceptionIds" open="(" separator="," close=")">
+            #{exceptionId}
+        </foreach>
+    </delete>
+
+    <select id="selectByAllocationId" parameterType="String" resultMap="XmExceptionReportResult">
+        <include refid="selectXmExceptionReportVo"/>
+        where e.allocation_id = #{allocationId}
+        order by e.create_time desc
+    </select>
+
+    <select id="selectByUserIdAndTimeRange" resultMap="XmExceptionReportResult">
+        <include refid="selectXmExceptionReportVo"/>
+        where e.user_id = #{userId}
+        <if test="startTime != null">
+            AND e.report_time &gt;= #{startTime}
+        </if>
+        <if test="endTime != null">
+            AND e.report_time &lt;= #{endTime}
+        </if>
+        order by e.create_time desc
+    </select>
+
+    <select id="selectUnHandledExceptions" resultMap="XmExceptionReportResult">
+        <include refid="selectXmExceptionReportVo"/>
+        where e.handle_status = '0'
+        order by e.create_time desc
+    </select>
+
+</mapper>

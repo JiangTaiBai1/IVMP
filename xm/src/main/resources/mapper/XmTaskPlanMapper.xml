@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmTaskPlanMapper">
+    
+    <resultMap type="com.domain.XmTaskPlan" id="XmTaskPlanResult">
+        <result property="planId"    column="plan_id"    />
+        <result property="demandContent"    column="demand_content"    />
+        <result property="totalTaskQuantity"    column="total_task_quantity"    />
+        <result property="planStatus"    column="plan_status"    />
+        <result property="planCreateTime"    column="plan_create_time"    />
+        <result property="createUserId"    column="create_user_id"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="taskBatch"    column="task_batch"    />
+        <result property="estimatedYield"    column="estimated_yield"    />
+        <result property="harvestStartTime"    column="harvest_start_time"    />
+        <result property="harvestEndTime"    column="harvest_end_time"    />
+        <result property="qualityStandard"    column="quality_standard"    />
+        <result property="badFruitRateLimit"    column="bad_fruit_rate_limit"    />
+        <result property="harvestArea"    column="harvest_area"    />
+        <result property="allocationStatus"    column="allocation_status"    />
+        <result property="fruitLarge"    column="fruit_large"    />
+        <result property="fruitMid"    column="fruit_mid"    />
+        <result property="fruitSmall"    column="fruit_small"    />
+        <result property="terrainFactor"    column="terrain_factor"    />
+        <result property="priority"    column="priority"    />
+        <result property="estimatedWeight"    column="estimated_weight"    />
+        <result property="recommendWorkers"    column="recommend_workers"    />
+        <result property="recommendDrones"    column="recommend_drones"    />
+        <result property="recommendTrucks"    column="recommend_trucks"    />
+        <result property="recommendBoxes"    column="recommend_boxes"    />
+        <result property="recommendDays"    column="recommend_days"    />
+        <result property="taskName"    column="task_name"    />
+        <result property="managerId"    column="manager_id"    />
+    </resultMap>
+
+    <sql id="selectXmTaskPlanVo">
+        select plan_id, demand_content, total_task_quantity, plan_status, plan_create_time, 
+               create_user_id, update_time, task_batch, estimated_yield, harvest_start_time,
+               harvest_end_time, quality_standard, bad_fruit_rate_limit, harvest_area, allocation_status,
+               fruit_large, fruit_mid, fruit_small, terrain_factor, priority, estimated_weight,
+               recommend_workers, recommend_drones, recommend_trucks, recommend_boxes, recommend_days,
+               task_name, manager_id
+        from xm_task_plan
+    </sql>
+
+    <select id="selectXmTaskPlanList" parameterType="com.domain.XmTaskPlan" resultMap="XmTaskPlanResult">
+        <include refid="selectXmTaskPlanVo"/>
+        <where>  
+            <if test="demandContent != null  and demandContent != ''"> and demand_content = #{demandContent}</if>
+            <if test="totalTaskQuantity != null "> and total_task_quantity = #{totalTaskQuantity}</if>
+            <if test="planStatus != null  and planStatus != ''"> and plan_status = #{planStatus}</if>
+            <if test="planCreateTime != null "> and plan_create_time = #{planCreateTime}</if>
+            <if test="createUserId != null  and createUserId != ''"> and create_user_id = #{createUserId}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmTaskPlanByPlanId" parameterType="String" resultMap="XmTaskPlanResult">
+        <include refid="selectXmTaskPlanVo"/>
+        where plan_id = #{planId}
+    </select>
+
+    <insert id="insertXmTaskPlan" parameterType="com.domain.XmTaskPlan">
+        insert into xm_task_plan
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="planId != null">plan_id,</if>
+            <if test="demandContent != null and demandContent != ''">demand_content,</if>
+            <if test="totalTaskQuantity != null">total_task_quantity,</if>
+            <if test="planStatus != null">plan_status,</if>
+            <if test="planCreateTime != null">plan_create_time,</if>
+            <if test="createUserId != null and createUserId != ''">create_user_id,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="taskBatch != null">task_batch,</if>
+            <if test="estimatedYield != null">estimated_yield,</if>
+            <if test="harvestStartTime != null">harvest_start_time,</if>
+            <if test="harvestEndTime != null">harvest_end_time,</if>
+            <if test="qualityStandard != null">quality_standard,</if>
+            <if test="badFruitRateLimit != null">bad_fruit_rate_limit,</if>
+            <if test="harvestArea != null">harvest_area,</if>
+            <if test="allocationStatus != null">allocation_status,</if>
+            <if test="fruitLarge != null">fruit_large,</if>
+            <if test="fruitMid != null">fruit_mid,</if>
+            <if test="fruitSmall != null">fruit_small,</if>
+            <if test="terrainFactor != null">terrain_factor,</if>
+            <if test="priority != null">priority,</if>
+            <if test="estimatedWeight != null">estimated_weight,</if>
+            <if test="recommendWorkers != null">recommend_workers,</if>
+            <if test="recommendDrones != null">recommend_drones,</if>
+            <if test="recommendTrucks != null">recommend_trucks,</if>
+            <if test="recommendBoxes != null">recommend_boxes,</if>
+            <if test="recommendDays != null">recommend_days,</if>
+            <if test="taskName != null">task_name,</if>
+            <if test="managerId != null">manager_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="planId != null">#{planId},</if>
+            <if test="demandContent != null and demandContent != ''">#{demandContent},</if>
+            <if test="totalTaskQuantity != null">#{totalTaskQuantity},</if>
+            <if test="planStatus != null">#{planStatus},</if>
+            <if test="planCreateTime != null">#{planCreateTime},</if>
+            <if test="createUserId != null and createUserId != ''">#{createUserId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="taskBatch != null">#{taskBatch},</if>
+            <if test="estimatedYield != null">#{estimatedYield},</if>
+            <if test="harvestStartTime != null">#{harvestStartTime},</if>
+            <if test="harvestEndTime != null">#{harvestEndTime},</if>
+            <if test="qualityStandard != null">#{qualityStandard},</if>
+            <if test="badFruitRateLimit != null">#{badFruitRateLimit},</if>
+            <if test="harvestArea != null">#{harvestArea},</if>
+            <if test="allocationStatus != null">#{allocationStatus},</if>
+            <if test="fruitLarge != null">#{fruitLarge},</if>
+            <if test="fruitMid != null">#{fruitMid},</if>
+            <if test="fruitSmall != null">#{fruitSmall},</if>
+            <if test="terrainFactor != null">#{terrainFactor},</if>
+            <if test="priority != null">#{priority},</if>
+            <if test="estimatedWeight != null">#{estimatedWeight},</if>
+            <if test="recommendWorkers != null">#{recommendWorkers},</if>
+            <if test="recommendDrones != null">#{recommendDrones},</if>
+            <if test="recommendTrucks != null">#{recommendTrucks},</if>
+            <if test="recommendBoxes != null">#{recommendBoxes},</if>
+            <if test="recommendDays != null">#{recommendDays},</if>
+            <if test="taskName != null">#{taskName},</if>
+            <if test="managerId != null">#{managerId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmTaskPlan" parameterType="com.domain.XmTaskPlan">
+        update xm_task_plan
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="demandContent != null and demandContent != ''">demand_content = #{demandContent},</if>
+            <if test="totalTaskQuantity != null">total_task_quantity = #{totalTaskQuantity},</if>
+            <if test="planStatus != null">plan_status = #{planStatus},</if>
+            <if test="planCreateTime != null">plan_create_time = #{planCreateTime},</if>
+            <if test="createUserId != null and createUserId != ''">create_user_id = #{createUserId},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="taskBatch != null">task_batch = #{taskBatch},</if>
+            <if test="estimatedYield != null">estimated_yield = #{estimatedYield},</if>
+            <if test="harvestStartTime != null">harvest_start_time = #{harvestStartTime},</if>
+            <if test="harvestEndTime != null">harvest_end_time = #{harvestEndTime},</if>
+            <if test="qualityStandard != null">quality_standard = #{qualityStandard},</if>
+            <if test="badFruitRateLimit != null">bad_fruit_rate_limit = #{badFruitRateLimit},</if>
+            <if test="harvestArea != null">harvest_area = #{harvestArea},</if>
+            <if test="allocationStatus != null">allocation_status = #{allocationStatus},</if>
+            <if test="fruitLarge != null">fruit_large = #{fruitLarge},</if>
+            <if test="fruitMid != null">fruit_mid = #{fruitMid},</if>
+            <if test="fruitSmall != null">fruit_small = #{fruitSmall},</if>
+            <if test="terrainFactor != null">terrain_factor = #{terrainFactor},</if>
+            <if test="priority != null">priority = #{priority},</if>
+            <if test="estimatedWeight != null">estimated_weight = #{estimatedWeight},</if>
+            <if test="recommendWorkers != null">recommend_workers = #{recommendWorkers},</if>
+            <if test="recommendDrones != null">recommend_drones = #{recommendDrones},</if>
+            <if test="recommendTrucks != null">recommend_trucks = #{recommendTrucks},</if>
+            <if test="recommendBoxes != null">recommend_boxes = #{recommendBoxes},</if>
+            <if test="recommendDays != null">recommend_days = #{recommendDays},</if>
+            <if test="taskName != null">task_name = #{taskName},</if>
+            <if test="managerId != null">manager_id = #{managerId},</if>
+        </trim>
+        where plan_id = #{planId}
+    </update>
+
+    <delete id="deleteXmTaskPlanByPlanId" parameterType="String">
+        delete from xm_task_plan where plan_id = #{planId}
+    </delete>
+
+    <delete id="deleteXmTaskPlanByPlanIds" parameterType="String">
+        delete from xm_task_plan where plan_id in 
+        <foreach item="planId" collection="array" open="(" separator="," close=")">
+            #{planId}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,84 @@
+.weather-widget {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37) !important;
+    border: none !important;
+}
+
+.weather-widget .ant-card-body {
+    padding: 20px;
+}
+
+.weather-location-time {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 12px;
+    opacity: 0.9;
+    padding: 8px 0;
+}
+
+.weather-header {
+    display: flex;
+    align-items: center;
+    padding: 16px 0;
+}
+
+.weather-icon {
+    margin-right: 16px;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.weather-info {
+    flex: 1;
+}
+
+.weather-info h4 {
+    color: white !important;
+}
+
+.suitability-section {
+    margin-top: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.suitability-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .weather-location-time {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
+.suitability-header .ant-typography {
+    color: white !important;
+}
+
+.suitability-reason {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .weather-widget {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+}

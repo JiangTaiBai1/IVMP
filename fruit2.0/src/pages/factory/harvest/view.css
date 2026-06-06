@@ -1,0 +1,168 @@
+/* Glass morphism card styles */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15) !important;
+  transition: all 0.3s ease !important;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.25) !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Heatmap warning animation */
+.heatmap-cell-warning {
+  animation: warning-pulse 2s infinite;
+}
+
+@keyframes warning-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 77, 79, 0);
+  }
+}
+
+.warning-ripple {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  animation: ripple-scale 1.5s infinite;
+}
+
+@keyframes ripple-scale {
+
+  0%,
+  100% {
+    transform: translateY(-50%) scale(1);
+  }
+
+  50% {
+    transform: translateY(-50%) scale(1.2);
+  }
+}
+
+/* Command palette styles */
+.command-palette .ant-modal-content {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.command-item:hover {
+  background: rgba(24, 144, 255, 0.1) !important;
+}
+
+/* Heatmap cell hover */
+.heatmap-cell:hover {
+  transform: scale(1.1);
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Table row light sweep effect - 注释掉避免影响表格布局 */
+/*.ant-table-row {
+  position: relative;
+  overflow: hidden;
+}
+
+.ant-table-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.ant-table-row:hover::before {
+  left: 150%;
+}*/
+
+/* Click ripple effect - 注释掉避免影响表格布局 */
+/*.ant-table-row:active {
+  transform: scale(0.995);
+}*/
+
+/* Selected row glow - 注释掉避免影响表格布局 */
+/*.ant-table-row-selected {
+  box-shadow: inset 0 0 20px rgba(24, 144, 255, 0.1) !important;
+}*/
+
+/* Card hover lift effect */
+.dashboard-card:hover {
+  transform: translateY(-3px) scale(1.01);
+}
+
+/* Mini chart animation */
+.mini-chart {
+  transition: all 0.3s ease;
+}
+
+.dashboard-card:hover .mini-chart {
+  transform: scale(1.05);
+}
+
+/* Table row hover animation - 注释掉避免影响表格布局 */
+/*.ant-table-row {
+  transition: all 0.3s ease;
+}
+
+.ant-table-row:hover {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%) !important;
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}*/
+
+/* Animated number styles */
+.animated-number {
+  font-variant-numeric: tabular-nums;
+  transition: all 0.3s ease;
+}
+
+/* Timeline styles */
+.timeline-card {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .glass-card {
+    margin-bottom: 16px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .glass-card {
+    background: rgba(30, 30, 50, 0.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .glass-card:hover {
+    background: rgba(30, 30, 50, 0.7) !important;
+  }
+
+  .ant-table-row:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%) !important;
+  }
+}

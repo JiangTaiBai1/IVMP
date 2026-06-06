@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmLogisticsNodeMapper">
+
+    <resultMap type="com.domain.XmLogisticsNode" id="XmLogisticsNodeResult">
+        <result property="nodeId" column="node_id" />
+        <result property="orderId" column="order_id" />
+        <result property="logisticsId" column="logistics_id" />
+        <result property="nodeTime" column="node_time" />
+        <result property="nodeStatus" column="node_status" />
+        <result property="nodeDesc" column="node_desc" />
+        <result property="location" column="location" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="selectXmLogisticsNodeVo">
+        select node_id, order_id, logistics_id, node_time, node_status, node_desc, location, create_time, update_time
+        from xm_logistics_node
+    </sql>
+
+    <select id="selectXmLogisticsNodeByNodeId" parameterType="String" resultMap="XmLogisticsNodeResult">
+        <include refid="selectXmLogisticsNodeVo"/>
+        where node_id = #{nodeId}
+    </select>
+
+    <select id="selectXmLogisticsNodeList" parameterType="com.domain.XmLogisticsNode" resultMap="XmLogisticsNodeResult">
+        <include refid="selectXmLogisticsNodeVo"/>
+        <where>
+            <if test="nodeId != null and nodeId != ''"> and node_id = #{nodeId}</if>
+            <if test="orderId != null and orderId != ''"> and order_id = #{orderId}</if>
+            <if test="logisticsId != null and logisticsId != ''"> and logistics_id = #{logisticsId}</if>
+        </where>
+        order by node_time asc
+    </select>
+
+    <insert id="insertXmLogisticsNode" parameterType="com.domain.XmLogisticsNode">
+        insert into xm_logistics_node
+        (node_id, order_id, logistics_id, node_time, node_status, node_desc, location, create_time, update_time)
+        values
+        (#{nodeId}, #{orderId}, #{logisticsId}, #{nodeTime}, #{nodeStatus}, #{nodeDesc}, #{location}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="updateXmLogisticsNode" parameterType="com.domain.XmLogisticsNode">
+        update xm_logistics_node
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="orderId != null and orderId != ''">order_id = #{orderId},</if>
+            <if test="logisticsId != null and logisticsId != ''">logistics_id = #{logisticsId},</if>
+            <if test="nodeTime != null">node_time = #{nodeTime},</if>
+            <if test="nodeStatus != null">node_status = #{nodeStatus},</if>
+            <if test="nodeDesc != null">node_desc = #{nodeDesc},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where node_id = #{nodeId}
+    </update>
+
+    <delete id="deleteXmLogisticsNodeByNodeId" parameterType="String">
+        delete from xm_logistics_node where node_id = #{nodeId}
+    </delete>
+
+    <delete id="deleteXmLogisticsNodeByNodeIds" parameterType="String">
+        delete from xm_logistics_node where node_id in
+        <foreach item="nodeId" collection="array" open="(" separator="," close=")">
+            #{nodeId}
+        </foreach>
+    </delete>
+
+</mapper>

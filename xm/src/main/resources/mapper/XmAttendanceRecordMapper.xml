@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmAttendanceRecordMapper">
+
+    <resultMap type="com.domain.XmAttendanceRecord" id="XmAttendanceRecordResult">
+        <result property="recordId" column="record_id" />
+        <result property="userId" column="user_id" />
+        <result property="punchDate" column="punch_date" />
+        <result property="punchTime" column="punch_time" />
+        <result property="punchType" column="punch_type" />
+        <result property="latitude" column="latitude" />
+        <result property="longitude" column="longitude" />
+        <result property="address" column="address" />
+        <result property="deviceInfo" column="device_info" />
+        <result property="source" column="source" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="selectXmAttendanceRecordVo">
+        select record_id, user_id, punch_date, punch_time, punch_type,
+               latitude, longitude, address, device_info, source, create_time, update_time
+        from xm_attendance_record
+    </sql>
+
+    <select id="selectXmAttendanceRecordList" parameterType="com.domain.XmAttendanceRecord" resultMap="XmAttendanceRecordResult">
+        <include refid="selectXmAttendanceRecordVo"/>
+        <where>
+            <if test="userId != null and userId != ''"> and user_id = #{userId}</if>
+            <if test="punchType != null and punchType != ''"> and punch_type = #{punchType}</if>
+            <if test="punchDate != null"> and punch_date = #{punchDate}</if>
+        </where>
+        order by punch_time desc
+    </select>
+
+    <select id="selectXmAttendanceRecordByRecordId" parameterType="String" resultMap="XmAttendanceRecordResult">
+        <include refid="selectXmAttendanceRecordVo"/>
+        where record_id = #{recordId}
+    </select>
+
+    <select id="selectUserPunchesInRange" resultMap="XmAttendanceRecordResult">
+        <include refid="selectXmAttendanceRecordVo"/>
+        where user_id = #{userId}
+          <if test="startTime != null"> and punch_time &gt;= #{startTime}</if>
+          <if test="endTime != null"> and punch_time &lt; #{endTime}</if>
+        order by punch_time asc
+    </select>
+
+    <insert id="upsertXmAttendanceRecord" parameterType="com.domain.XmAttendanceRecord">
+        insert into xm_attendance_record (record_id, user_id, punch_date, punch_time, punch_type, latitude, longitude, address, device_info, source)
+        values (#{recordId}, #{userId}, #{punchDate}, #{punchTime}, #{punchType}, #{latitude}, #{longitude}, #{address}, #{deviceInfo}, #{source})
+        on duplicate key update
+            punch_time = values(punch_time),
+            latitude = values(latitude),
+            longitude = values(longitude),
+            address = values(address),
+            device_info = values(device_info),
+            source = values(source),
+            update_time = current_timestamp
+    </insert>
+
+    <select id="selectUserAttendanceDaysInRange" resultType="com.domain.vo.XmKeyValueCountVo">
+        select user_id as `key`, count(distinct punch_date) as `count`
+        from xm_attendance_record
+        where punch_type = 'IN'
+          <if test="startTime != null"> and punch_time &gt;= #{startTime}</if>
+          <if test="endTime != null"> and punch_time &lt; #{endTime}</if>
+        group by user_id
+    </select>
+
+        <select id="selectUserAttendanceDaysByUserInRange" resultType="java.lang.Long">
+                select count(distinct punch_date)
+                from xm_attendance_record
+                where user_id = #{userId}
+                    and punch_type = 'IN'
+                    <if test="startTime != null"> and punch_time &gt;= #{startTime}</if>
+                    <if test="endTime != null"> and punch_time &lt; #{endTime}</if>
+        </select>
+
+    <delete id="deleteXmAttendanceRecordByRecordId" parameterType="String">
+        delete from xm_attendance_record where record_id = #{recordId}
+    </delete>
+
+    <delete id="deleteXmAttendanceRecordByRecordIds" parameterType="String">
+        delete from xm_attendance_record where record_id in
+        <foreach item="recordId" collection="array" open="(" separator="," close=")">
+            #{recordId}
+        </foreach>
+    </delete>
+
+</mapper>

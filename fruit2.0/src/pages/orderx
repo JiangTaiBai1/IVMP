@@ -1,0 +1,935 @@
+import React, { useState, useEffect, useRef } from "react";
+import {
+  Table,
+  Button,
+  Space,
+  Input,
+  Select,
+  message,
+  Card,
+  Spin,
+  Row,
+  Col,
+  Tag,
+  Dropdown,
+  Modal,
+  Drawer,
+  Timeline,
+  Progress,
+  DatePicker,
+  Checkbox,
+  Tooltip,
+  Badge,
+} from "antd";
+import {
+  SearchOutlined,
+  PlusOutlined,
+  DeleteOutlined,
+  DownloadOutlined,
+  UploadOutlined,
+  PrinterOutlined,
+  MoreOutlined,
+  FileTextOutlined,
+  SettingOutlined,
+  CheckCircleOutlined,
+  ClockCircleOutlined,
+  CarOutlined,
+  WarningOutlined,
+  EyeOutlined,
+  EditOutlined,
+  UserOutlined,
+  DollarOutlined,
+  ShoppingCartOutlined,
+  environmentOutlined,
+  ArrowUpOutlined,
+  ArrowDownOutlined,
+  CalendarOutlined,
+  FilterOutlined,
+  AppstoreOutlined,
+} from "@ant-design/icons";
+import * as echarts from "echarts";
+import { orderApi } from "@/services/xm/orderApi";
+import { useNavigate } from "umi";
+import dayjs from "dayjs";
+
+const { RangePicker } = DatePicker;
+
+const OrderList = () => {
+  const navigate = useNavigate();
+  const trendChartRef = useRef(null);
+  const statusChartRef = useRef(null);
+
+  // 状态管理
+  const [list, setList] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [selectedRowKeys, setSelectedRowKeys] = useState([]);
+  const [selectedRows, setSelectedRows] = useState([]);
+  const [lifecycleVisible, setLifecycleVisible] = useState(false);
+  const [lifecycleData, setLifecycleData] = useState(null);
+  const [orderDetailVisible, setOrderDetailVisible] = useState(false);
+  const [orderDetail, setOrderDetail] = useState(null);
+  const [params, setParams] = useState({
+    pageNum: 1,
+    pageSize: 10,
+    orderNo: "",
+    status: "",
+    buyerName: "",
+    dateRange: [],
+  });
+
+  // 统计数据
+  const [statistics, setStatistics] = useState({
+    todayOrders: 0,
+    pendingOrders: 0,
+    completedOrders: 0,
+    monthlyAmount: 0,
+    avgOrderAmount: 0,
+    todayOrdersTrend: 8.3,
+    monthlyAmountProgress: 65,
+  });
+
+  // 高级筛选展开状态
+  const [advancedFilterVisible, setAdvancedFilterVisible] = useState(false);
+
+  // 快捷筛选标签
+  const quickFilters = [
+    { label: "全部", value: "" },
+    { label: "待付款", value: "0" },
+    { label: "已付款", value: "1" },
+    { label: "已发货", value: "2" },
+    { label: "已完成", value: "3" },
+    { label: "售后中", value: "4" },
+  ];
+
+  // 获取订单列表
+  const fetchOrderList = async () => {
+    setLoading(true);
+    try {
+      const res = await orderApi.getOrderList(params);
+      setList(res.list || []);
+      setTotal(res.total || 0);
+    } catch (error) {
+      message.error("获取订单列表失败！");
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // 获取统计数据
+  const fetchStatistics = async () => {
+    try {
+      const res = await orderApi.getOrderStatistics?.() || {};
+      setStatistics({
+        todayOrders: res.todayOrders || 28,
+        pendingOrders: res.pendingOrders || 12,
+        completedOrders: res.completedOrders || 156,
+        monthlyAmount: res.monthlyAmount || 123000,
+        avgOrderAmount: res.avgOrderAmount || 356,
+        todayOrdersTrend: res.todayOrdersTrend || 8.3,
+        monthlyAmountProgress: res.monthlyAmountProgress || 65,
+      });
+    } catch (error) {
+      console.error("获取统计数据失败", error);
+    }
+  };
+
+  // 初始化图表
+  useEffect(() => {
+    fetchOrderList();
+    fetchStatistics();
+  }, []);
+
+  useEffect(() => {
+    if (list.length > 0) {
+      setTimeout(() => {
+        initTrendChart();
+        initStatusChart();
+      }, 100);
+    }
+
+    return () => {
+      if (trendChartRef.current) {
+        const chart = echarts.getInstanceByDom(trendChartRef.current);
+        if (chart) chart.dispose();
+      }
+      if (statusChartRef.current) {
+        const chart = echarts.getInstanceByDom(statusChartRef.current);
+        if (chart) chart.dispose();
+      }
+    };
+  }, [list]);
+
+  // 订单趋势图
+  const initTrendChart = () => {
+    if (!trendChartRef.current) return;
+    const chart = echarts.init(trendChartRef.current);
+
+    const dates = Array.from({ length: 7 }, (_, i) => {
+      return dayjs().subtract(6 - i, "day").format("MM-DD");
+    });
+    const data = [12, 15, 18, 22, 19, 25, 28];
+
+    const option = {
+      tooltip: {
+        trigger: "axis",
+      },
+      grid: {
+        left: "3%",
+        right: "4%",
+        bottom: "3%",
+        containLabel: true,
+      },
+      xAxis: {
+        type: "category",
+        boundaryGap: false,
+        data: dates,
+      },
+      yAxis: {
+        type: "value",
+      },
+      series: [
+        {
+          name: "订单量",
+          type: "line",
+          smooth: true,
+          areaStyle: {
+            opacity: 0.3,
+          },
+          data: data,
+        },
+      ],
+    };
+    chart.setOption(option);
+  };
+
+  // 状态分布图
+  const initStatusChart = () => {
+    if (!statusChartRef.current) return;
+    const chart = echarts.init(statusChartRef.current);
+
+    const statusData = [
+      { name: "待付款", value: 8, color: "#fa8c16" },
+      { name: "已付款", value: 15, color: "#1890ff" },
+      { name: "已发货", value: 22, color: "#52c41a" },
+      { name: "已完成", value: 45, color: "#13c2c2" },
+      { name: "售后中", value: 5, color: "#ff4d4f" },
+    ];
+
+    const option = {
+      tooltip: {
+        trigger: "item",
+      },
+      series: [
+        {
+          name: "订单状态",
+          type: "pie",
+          radius: ["40%", "70%"],
+          avoidLabelOverlap: false,
+          itemStyle: {
+            borderRadius: 10,
+            borderColor: "#fff",
+            borderWidth: 2,
+          },
+          label: {
+            show: false,
+            position: "center",
+          },
+          emphasis: {
+            label: {
+              show: true,
+              fontSize: 14,
+              fontWeight: "bold",
+            },
+          },
+          labelLine: {
+            show: false,
+          },
+          data: statusData.map((item) => ({
+            value: item.value,
+            name: item.name,
+            itemStyle: { color: item.color },
+          })),
+        },
+      ],
+    };
+    chart.setOption(option);
+  };
+
+  // 搜索/重置
+  const handleSearch = () => {
+    params.pageNum = 1;
+    fetchOrderList();
+  };
+  const handleReset = () => {
+    setParams({
+      pageNum: 1,
+      pageSize: 10,
+      orderNo: "",
+      status: "",
+      buyerName: "",
+      dateRange: [],
+    });
+    fetchOrderList();
+  };
+
+  // 分页切换
+  const handleTableChange = (pagination) => {
+    setParams({
+      ...params,
+      pageNum: pagination.current,
+      pageSize: pagination.pageSize,
+    });
+    fetchOrderList();
+  };
+
+  // 新增订单
+  const handleAdd = () => {
+    navigate("/order/add");
+  };
+
+  // 删除订单
+  const handleDelete = (orderId) => {
+    Modal.confirm({
+      title: "确认删除",
+      content: "确定要删除该订单吗？",
+      onOk: () => {
+        orderApi
+          .deleteOrder(orderId)
+          .then(() => {
+            message.success("删除成功！");
+            fetchOrderList();
+          })
+          .catch(() => {
+            message.error("删除失败！");
+          });
+      },
+    });
+  };
+
+  // 批量删除
+  const handleBatchDelete = () => {
+    Modal.confirm({
+      title: "确认批量删除",
+      content: `确定要删除选中的 ${selectedRows.length} 个订单吗？`,
+      onOk: () => {
+        message.success(`已删除 ${selectedRows.length} 个订单`);
+        setSelectedRowKeys([]);
+        setSelectedRows([]);
+        fetchOrderList();
+      },
+    });
+  };
+
+  // 导出订单
+  const handleExport = () => {
+    orderApi.exportOrder(params).then((res) => {
+      const blob = new Blob([res], { type: "application/vnd.ms-excel" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `订单列表_${new Date().getTime()}.xlsx`;
+      a.click();
+      URL.revokeObjectURL(url);
+      message.success("导出成功！");
+    });
+  };
+
+  // 查看订单生命周期
+  const handleLifecycle = (record) => {
+    orderApi.getOrderLifecycle(record.orderId).then((res) => {
+      setLifecycleData({
+        orderNo: record.orderNo,
+        buyerName: record.buyerName,
+        status: record.status,
+        timeline: res || [
+          { time: "2024-01-15 14:30", action: "创建订单", operator: "系统" },
+          { time: "2024-01-15 14:35", action: "等待付款", operator: "系统" },
+          { time: "2024-01-16 09:00", action: "已付款", operator: "用户" },
+        ],
+      });
+      setLifecycleVisible(true);
+    });
+  };
+
+  // 查看订单详情
+  const handleViewDetail = (record) => {
+    setOrderDetail(record);
+    setOrderDetailVisible(true);
+  };
+
+  // 快捷筛选
+  const handleQuickFilter = (status) => {
+    setParams({ ...params, status, pageNum: 1 });
+    fetchOrderList();
+  };
+
+  // 订单状态映射
+  const statusMap = {
+    "0": { text: "待付款", color: "orange" },
+    "1": { text: "已付款", color: "blue" },
+    "2": { text: "已发货", color: "green" },
+    "3": { text: "已完成", color: "default" },
+    "4": { text: "售后中", color: "red" },
+  };
+
+  // 表格列配置
+  const columns = [
+    {
+      title: "订单编号",
+      dataIndex: "orderNo",
+      key: "orderNo",
+      fixed: "left",
+      width: 160,
+    },
+    {
+      title: "买家信息",
+      key: "buyer",
+      width: 150,
+      render: (_, record) => (
+        <div>
+          <div>{record.buyerName}</div>
+          <div style={{ fontSize: "12px", color: "#999" }}>{record.buyerPhone}</div>
+        </div>
+      ),
+    },
+    {
+      title: "商品信息",
+      key: "product",
+      width: 180,
+      render: (_, record) => (
+        <div>
+          <div style={{ display: "flex", alignItems: "center" }}>
+            <ShoppingCartOutlined style={{ marginRight: 4 }} />
+            <span>商品名称</span>
+          </div>
+          <div style={{ fontSize: "12px", color: "#999" }}>数量: {record.productCount || 1}</div>
+        </div>
+      ),
+    },
+    {
+      title: "订单金额",
+      dataIndex: "amount",
+      key: "amount",
+      width: 120,
+      render: (v) => (
+        <div>
+          <div style={{ fontWeight: "bold" }}>¥{v?.toFixed(2)}</div>
+          <Progress
+            percent={((v || 0) / 1000) * 100}
+            size="small"
+            strokeColor="#1890ff"
+            showInfo={false}
+            style={{ width: 80, margin: 0 }}
+          />
+        </div>
+      ),
+    },
+    {
+      title: "订单状态",
+      dataIndex: "status",
+      key: "status",
+      width: 120,
+      render: (v) => {
+        const status = statusMap[v] || { text: "未知", color: "default" };
+        return (
+          <Tag color={status.color}>
+            <Badge status={v === "0" ? "warning" : v === "1" ? "processing" : "success"} />
+            {status.text}
+          </Tag>
+        );
+      },
+    },
+    {
+      title: "支付方式",
+      key: "payment",
+      width: 100,
+      render: () => (
+        <Tag icon={<UserOutlined />}>微信支付</Tag>
+      ),
+    },
+    {
+      title: "快递信息",
+      key: "express",
+      width: 150,
+      render: (_, record) => (
+        record.expressNo ? (
+          <div>
+            <div style={{ display: "flex", alignItems: "center" }}>
+              <CarOutlined style={{ marginRight: 4 }} />
+              <span>中通快递</span>
+            </div>
+            <div style={{ fontSize: "12px", color: "#1890ff", cursor: "pointer" }}>
+              {record.expressNo?.slice(-4)}
+            </div>
+          </div>
+        ) : (
+          <span style={{ color: "#999" }}>-</span>
+        )
+      ),
+    },
+    {
+      title: "下单时间",
+      dataIndex: "createTime",
+      key: "createTime",
+      width: 160,
+    },
+    {
+      title: "操作",
+      key: "action",
+      fixed: "right",
+      width: 150,
+      render: (_, record) => (
+        <Space size="small">
+          <Tooltip title="查看详情">
+            <Button
+              type="link"
+              size="small"
+              icon={<EyeOutlined />}
+              onClick={() => handleViewDetail(record)}
+            />
+          </Tooltip>
+          <Tooltip title="生命周期">
+            <Button
+              type="link"
+              size="small"
+              icon={<ClockCircleOutlined />}
+              onClick={() => handleLifecycle(record)}
+            />
+          </Tooltip>
+          <Dropdown
+            menu={{
+              items: [
+                {
+                  key: "edit",
+                  label: "编辑订单",
+                  icon: <EditOutlined />,
+                },
+                {
+                  key: "print",
+                  label: "打印发货单",
+                  icon: <PrinterOutlined />,
+                },
+                { type: "divider" },
+                {
+                  key: "delete",
+                  label: "删除订单",
+                  icon: <DeleteOutlined />,
+                  danger: true,
+                  onClick: () => handleDelete(record.orderId),
+                },
+              ],
+            }}
+            trigger={["click"]}
+          >
+            <Button type="link" size="small" icon={<MoreOutlined />} />
+          </Dropdown>
+        </Space>
+      ),
+    },
+  ];
+
+  // 行选择配置
+  const rowSelection = {
+    selectedRowKeys,
+    onChange: (keys, rows) => {
+      setSelectedRowKeys(keys);
+      setSelectedRows(rows);
+    },
+  };
+
+  return (
+    <div style={{ padding: 20, background: "#f5f5f5", minHeight: "100vh" }}>
+      {/* 顶部KPI卡片区 */}
+      <Row gutter={16} style={{ marginBottom: 16 }}>
+        <Col span={6}>
+          <Card
+            hoverable
+            style={{ borderRadius: 8 }}
+            bodyStyle={{ padding: "20px" }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div>
+                <div style={{ color: "#999", fontSize: 14, marginBottom: 8 }}>今日订单</div>
+                <div style={{ fontSize: 28, fontWeight: "bold", color: "#1890ff" }}>
+                  {statistics.todayOrders}
+                </div>
+                <div style={{ color: "#52c41a", fontSize: 12, marginTop: 4 }}>
+                  <ArrowUpOutlined /> 环比 {statistics.todayOrdersTrend}%
+                </div>
+              </div>
+              <div style={{ fontSize: 40, color: "#e6f7ff" }}>
+                <FileTextOutlined />
+              </div>
+            </div>
+          </Card>
+        </Col>
+        <Col span={6}>
+          <Card
+            hoverable
+            style={{ borderRadius: 8 }}
+            bodyStyle={{ padding: "20px" }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div>
+                <div style={{ color: "#999", fontSize: 14, marginBottom: 8 }}>待处理订单</div>
+                <div style={{ fontSize: 28, fontWeight: "bold", color: "#fa8c16" }}>
+                  {statistics.pendingOrders}
+                </div>
+                <div style={{ color: "#ff4d4f", fontSize: 12, marginTop: 4 }}>
+                  <WarningOutlined /> 需要尽快处理
+                </div>
+              </div>
+              <div style={{ fontSize: 40, color: "#fff7e6" }}>
+                <ClockCircleOutlined />
+              </div>
+            </div>
+          </Card>
+        </Col>
+        <Col span={6}>
+          <Card
+            hoverable
+            style={{ borderRadius: 8 }}
+            bodyStyle={{ padding: "20px" }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div>
+                <div style={{ color: "#999", fontSize: 14, marginBottom: 8 }}>本月成交额</div>
+                <div style={{ fontSize: 28, fontWeight: "bold", color: "#52c41a" }}>
+                  ¥{(statistics.monthlyAmount / 10000).toFixed(1)}w
+                </div>
+                <Progress
+                  percent={statistics.monthlyAmountProgress}
+                  size="small"
+                  strokeColor="#52c41a"
+                  style={{ width: 100, marginTop: 4 }}
+                />
+                <div style={{ fontSize: 10, color: "#999", marginTop: 2 }}>
+                  完成目标 {statistics.monthlyAmountProgress}%
+                </div>
+              </div>
+              <div style={{ fontSize: 40, color: "#f6ffed" }}>
+                <DollarOutlined />
+              </div>
+            </div>
+          </Card>
+        </Col>
+        <Col span={6}>
+          <Card
+            hoverable
+            style={{ borderRadius: 8 }}
+            bodyStyle={{ padding: "20px" }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div>
+                <div style={{ color: "#999", fontSize: 14, marginBottom: 8 }}>平均客单价</div>
+                <div style={{ fontSize: 28, fontWeight: "bold", color: "#722ed1" }}>
+                  ¥{statistics.avgOrderAmount}
+                </div>
+                <div style={{ color: "#52c41a", fontSize: 12, marginTop: 4 }}>
+                  <ArrowUpOutlined /> 较上周 +5.2%
+                </div>
+              </div>
+              <div style={{ fontSize: 40, color: "#f9f0ff" }}>
+                <UserOutlined />
+              </div>
+            </div>
+          </Card>
+        </Col>
+      </Row>
+
+      {/* 微型趋势图和状态分布图 */}
+      <Row gutter={16} style={{ marginBottom: 16 }}>
+        <Col span={16}>
+          <Card
+            title="近7天订单趋势"
+            extra={<a>查看详情</a>}
+            size="small"
+            style={{ borderRadius: 8 }}
+          >
+            <div ref={trendChartRef} style={{ height: 150 }} />
+          </Card>
+        </Col>
+        <Col span={8}>
+          <Card
+            title="订单状态分布"
+            extra={<a>查看详情</a>}
+            size="small"
+            style={{ borderRadius: 8 }}
+          >
+            <div ref={statusChartRef} style={{ height: 150 }} />
+          </Card>
+        </Col>
+      </Row>
+
+      {/* 快捷筛选标签 */}
+      <Card size="small" style={{ marginBottom: 16, borderRadius: 8 }}>
+        <Space size="middle">
+          {quickFilters.map((filter) => (
+            <Button
+              key={filter.value}
+              type={params.status === filter.value ? "primary" : "default"}
+              onClick={() => handleQuickFilter(filter.value)}
+            >
+              {filter.label}
+            </Button>
+          ))}
+        </Space>
+      </Card>
+
+      {/* 搜索栏 */}
+      <Card style={{ marginBottom: 16, borderRadius: 8 }}>
+        <Space direction="vertical" style={{ width: "100%" }}>
+          {/* 第一行：快速搜索 */}
+          <Space wrap>
+            <Input
+              placeholder="订单编号搜索"
+              value={params.orderNo}
+              onChange={(e) => setParams({ ...params, orderNo: e.target.value })}
+              style={{ width: 180 }}
+              prefix={<SearchOutlined />}
+            />
+            <Input
+              placeholder="买家姓名/电话"
+              value={params.buyerName}
+              onChange={(e) => setParams({ ...params, buyerName: e.target.value })}
+              style={{ width: 180 }}
+            />
+            <Select
+              placeholder="订单状态"
+              value={params.status}
+              onChange={(v) => setParams({ ...params, status: v })}
+              style={{ width: 120 }}
+              options={quickFilters}
+              allowClear
+            />
+            <RangePicker
+              value={params.dateRange}
+              onChange={(dates) => setParams({ ...params, dateRange: dates })}
+            />
+            <Button type="primary" icon={<SearchOutlined />} onClick={handleSearch}>
+              查询
+            </Button>
+            <Button onClick={handleReset}>重置</Button>
+            <Button
+              icon={<FilterOutlined />}
+              onClick={() => setAdvancedFilterVisible(!advancedFilterVisible)}
+            >
+              高级筛选
+            </Button>
+          </Space>
+
+          {/* 第二行：高级筛选 */}
+          {advancedFilterVisible && (
+            <div style={{ padding: "16px 0", borderTop: "1px solid #f0f0f0" }}>
+              <Space wrap>
+                <div>
+                  <div style={{ marginBottom: 4, fontSize: 12 }}>支付方式</div>
+                  <Select
+                    placeholder="全部"
+                    style={{ width: 120 }}
+                    options={[
+                      { label: "微信支付", value: "wechat" },
+                      { label: "支付宝", value: "alipay" },
+                      { label: "银行卡", value: "bank" },
+                    ]}
+                    allowClear
+                  />
+                </div>
+                <div>
+                  <div style={{ marginBottom: 4, fontSize: 12 }}>金额范围</div>
+                  <Space>
+                    <Input placeholder="最小" style={{ width: 80 }} />
+                    <span>-</span>
+                    <Input placeholder="最大" style={{ width: 80 }} />
+                  </Space>
+                </div>
+                <div>
+                  <div style={{ marginBottom: 4, fontSize: 12 }}>商品关键词</div>
+                  <Input placeholder="商品名称" style={{ width: 120 }} />
+                </div>
+              </Space>
+            </div>
+          )}
+
+          {/* 第三行：快捷操作 */}
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <Space>
+              <Button type="primary" icon={<PlusOutlined />} onClick={handleAdd}>
+                新增订单
+              </Button>
+              <Button icon={<UploadOutlined />}>导入订单</Button>
+              <Button icon={<PrinterOutlined />}>打印发货单</Button>
+            </Space>
+            <Space>
+              <Button icon={<DownloadOutlined />} onClick={handleExport}>
+                导出订单
+              </Button>
+              <Button icon={<SettingOutlined />}>列设置</Button>
+            </Space>
+          </div>
+        </Space>
+      </Card>
+
+      {/* 批量操作栏 */}
+      {selectedRowKeys.length > 0 && (
+        <Card
+          style={{ marginBottom: 16, borderRadius: 8, border: "1px solid #1890ff" }}
+          bodyStyle={{ padding: "12px 16px" }}
+        >
+          <Space>
+            <span style={{ fontWeight: "bold" }}>已选择 {selectedRowKeys.length} 项</span>
+            <span style={{ color: "#999" }}>|</span>
+            <span>总金额: ¥{selectedRows.reduce((sum, r) => sum + (r.amount || 0), 0).toFixed(2)}</span>
+            <span style={{ color: "#999" }}>|</span>
+            <Button size="small">批量修改状态</Button>
+            <Button size="small">批量打印</Button>
+            <Button size="small" danger icon={<DeleteOutlined />} onClick={handleBatchDelete}>
+              批量删除
+            </Button>
+          </Space>
+        </Card>
+      )}
+
+      {/* 订单表格 */}
+      <Card style={{ borderRadius: 8 }}>
+        <Spin spinning={loading}>
+          <Table
+            columns={columns}
+            dataSource={list}
+            rowKey="orderId"
+            rowSelection={rowSelection}
+            scroll={{ x: 1500 }}
+            pagination={{
+              current: params.pageNum,
+              pageSize: params.pageSize,
+              total: total,
+              showTotal: (total) => `共 ${total} 条记录`,
+              showSizeChanger: true,
+              showQuickJumper: true,
+            }}
+            onChange={handleTableChange}
+            onRow={(record) => ({
+              onDoubleClick: () => handleViewDetail(record),
+            })}
+          />
+        </Spin>
+      </Card>
+
+      {/* 订单生命周期抽屉 */}
+      <Drawer
+        title="订单生命周期"
+        placement="right"
+        width={500}
+        open={lifecycleVisible}
+        onClose={() => setLifecycleVisible(false)}
+      >
+        {lifecycleData && (
+          <div>
+            <Card size="small" style={{ marginBottom: 16 }}>
+              <Row gutter={16}>
+                <Col span={12}>
+                  <div style={{ color: "#999", fontSize: 12 }}>订单编号</div>
+                  <div style={{ fontWeight: "bold" }}>{lifecycleData.orderNo}</div>
+                </Col>
+                <Col span={12}>
+                  <div style={{ color: "#999", fontSize: 12 }}>买家</div>
+                  <div style={{ fontWeight: "bold" }}>{lifecycleData.buyerName}</div>
+                </Col>
+              </Row>
+            </Card>
+            <Timeline
+              items={lifecycleData.timeline?.map((item) => ({
+                color: item.action.includes("取消") || item.action.includes("退款") ? "red" : "green",
+                children: (
+                  <div>
+                    <div style={{ fontWeight: "bold" }}>{item.action}</div>
+                    <div style={{ fontSize: 12, color: "#999" }}>
+                      {item.time} · {item.operator}
+                    </div>
+                  </div>
+                ),
+              }))}
+            />
+          </div>
+        )}
+      </Drawer>
+
+      {/* 订单详情抽屉 */}
+      <Drawer
+        title="订单详情"
+        placement="right"
+        width={600}
+        open={orderDetailVisible}
+        onClose={() => setOrderDetailVisible(false)}
+      >
+        {orderDetail && (
+          <div>
+            <Card size="small" title="基本信息" style={{ marginBottom: 16 }}>
+              <Row gutter={16}>
+                <Col span={12}>
+                  <div style={{ color: "#999", fontSize: 12 }}>订单编号</div>
+                  <div>{orderDetail.orderNo}</div>
+                </Col>
+                <Col span={12}>
+                  <div style={{ color: "#999", fontSize: 12 }}>订单状态</div>
+                  <Tag color={statusMap[orderDetail.status]?.color}>
+                    {statusMap[orderDetail.status]?.text}
+                  </Tag>
+                </Col>
+                <Col span={12}>
+                  <div style={{ color: "#999", fontSize: 12, marginTop: 12 }}>买家姓名</div>
+                  <div>{orderDetail.buyerName}</div>
+                </Col>
+                <Col span={12}>
+                  <div style={{ color: "#999", fontSize: 12, marginTop: 12 }}>买家电话</div>
+                  <div>{orderDetail.buyerPhone}</div>
+                </Col>
+                <Col span={12}>
+                  <div style={{ color: "#999", fontSize: 12, marginTop: 12 }}>订单金额</div>
+                  <div style={{ fontWeight: "bold", color: "#ff4d4f" }}>
+                    ¥{orderDetail.amount?.toFixed(2)}
+                  </div>
+                </Col>
+                <Col span={12}>
+                  <div style={{ color: "#999", fontSize: 12, marginTop: 12 }}>创建时间</div>
+                  <div>{orderDetail.createTime}</div>
+                </Col>
+              </Row>
+            </Card>
+            <Card size="small" title="商品信息" style={{ marginBottom: 16 }}>
+              <div style={{ display: "flex", alignItems: "center", padding: "8px 0" }}>
+                <div
+                  style={{
+                    width: 60,
+                    height: 60,
+                    background: "#f5f5f5",
+                    borderRadius: 4,
+                    marginRight: 12,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <ShoppingCartOutlined style={{ fontSize: 24, color: "#999" }} />
+                </div>
+                <div>
+                  <div style={{ fontWeight: "bold" }}>商品名称</div>
+                  <div style={{ fontSize: 12, color: "#999" }}>数量: 1 · ¥99.00</div>
+                </div>
+              </div>
+            </Card>
+            <Card size="small" title="收货地址">
+              <div style={{ color: "#666" }}>
+                浙江省杭州市余杭区xxx街道xxx小区xxx栋xxx室
+              </div>
+            </Card>
+          </div>
+        )}
+      </Drawer>
+    </div>
+  );
+};
+
+export default OrderList;

@@ -1,0 +1,557 @@
+.real-time-weight-monitor {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  padding: 8px !important;
+}
+
+.real-time-weight-monitor:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* 状态样式 */
+.real-time-weight-monitor.normal {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+}
+
+.real-time-weight-monitor.warning {
+  background: linear-gradient(135deg, #faad14 0%, #ff7e47 100%);
+  animation: pulse-warning 2s infinite;
+}
+
+.real-time-weight-monitor.alert {
+  background: linear-gradient(135deg, #ff4d4f 0%, #ff7875 100%);
+  animation: pulse-alert 1s infinite;
+}
+
+/* 动画效果 */
+@keyframes pulse-warning {
+  0% {
+    box-shadow: 0 2px 8px rgba(250, 173, 20, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 4px 16px rgba(250, 173, 20, 0.5);
+  }
+
+  100% {
+    box-shadow: 0 2px 8px rgba(250, 173, 20, 0.3);
+  }
+}
+
+@keyframes pulse-alert {
+  0% {
+    box-shadow: 0 2px 8px rgba(255, 77, 79, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 4px 16px rgba(255, 77, 79, 0.7);
+  }
+
+  100% {
+    box-shadow: 0 2px 8px rgba(255, 77, 79, 0.4);
+  }
+}
+
+/* 秤盘容器 */
+.scale-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 8px 0;
+}
+
+/* 秤盘动画 */
+.scale-dial {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8px;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.scale-dial::before {
+  content: '';
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.scale-dial::after {
+  content: '';
+  position: absolute;
+  width: 60%;
+  height: 60%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.scale-pointer {
+  position: absolute;
+  width: 2px;
+  height: 35%;
+  background: white;
+  border-radius: 2px;
+  bottom: 50%;
+  transform-origin: bottom center;
+  transition: transform 0.8s ease-in-out;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+}
+
+.scale-pointer::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+}
+
+/* 重量显示 */
+.weight-display {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  position: relative;
+  margin: 8px 0;
+  transition: all 0.3s ease;
+}
+
+.real-time-weight-monitor.animating .weight-display {
+  transform: scale(1.05);
+}
+
+.weight-display text {
+  font-family: 'Orbitron', 'Courier New', monospace;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* 重量波纹效果 */
+.weight-ripple {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  animation: ripple 1s ease-out;
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* 冲刺模式 */
+.weight-display.sprint-mode {
+  animation: breathe 1.5s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 任务信息 */
+.task-info {
+  text-align: center;
+  margin-bottom: 12px;
+  opacity: 0.9;
+}
+
+/* 速度和预测 */
+.speed-prediction {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  backdrop-filter: blur(10px);
+}
+
+/* 分果节奏建议 */
+.speed-suggestion {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 12px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  border-left: 4px solid rgba(255, 255, 255, 0.5);
+}
+
+/* 进度条容器 */
+.progress-container {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.progress-container .ant-space {
+  margin-bottom: 8px;
+}
+
+/* 里程碑进度条 */
+.milestone-progress {
+  position: relative;
+  margin-top: 12px;
+}
+
+.milestone-marker {
+  position: absolute;
+  top: -16px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+
+.milestone-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2px;
+  backdrop-filter: blur(5px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.milestone-icon:hover {
+  transform: scale(1.2);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 进度条 */
+.progress-container .ant-progress {
+  margin-top: 8px;
+}
+
+.progress-container .ant-progress-bg {
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+/* 重量曲线 */
+.weight-chart {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 12px;
+  backdrop-filter: blur(10px);
+}
+
+/* 团队成员 */
+.team-member {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 6px;
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+}
+
+.team-member:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateX(5px);
+}
+
+/* 团队PK模式 */
+.pk-mode {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 12px;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.pk-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  flex: 1;
+  margin: 0 6px;
+}
+
+.pk-result {
+  text-align: center;
+  margin-top: 12px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+/* 热力图 */
+.heatmap-container {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+  backdrop-filter: blur(10px);
+}
+
+.heatmap-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.heatmap-row {
+  display: flex;
+  gap: 4px;
+}
+
+.heatmap-cell {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.1);
+}
+
+.heatmap-cell.low {
+  background: rgba(255, 77, 79, 0.3);
+}
+
+.heatmap-cell.medium {
+  background: rgba(250, 173, 20, 0.5);
+}
+
+.heatmap-cell.high {
+  background: rgba(82, 196, 26, 0.7);
+}
+
+/* 卡片标题 */
+.real-time-weight-monitor .ant-card-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.real-time-weight-monitor .ant-card-head-title {
+  color: white;
+  font-weight: bold;
+}
+
+/* 卡片内容样式 */
+.real-time-weight-monitor .ant-card-body {
+  color: white;
+}
+
+.real-time-weight-monitor .ant-space-item text {
+  color: white;
+}
+
+.real-time-weight-monitor .ant-progress-text {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.real-time-weight-monitor .ant-tabs-tab {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.real-time-weight-monitor .ant-tabs-tab-active {
+  color: white;
+}
+
+.real-time-weight-monitor .ant-tabs-ink-bar {
+  background: white;
+}
+
+.real-time-weight-monitor .ant-select-selector {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: white !important;
+}
+
+.real-time-weight-monitor .ant-select-dropdown {
+  background: rgba(0, 0, 0, 0.8) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.real-time-weight-monitor .ant-select-item {
+  color: white !important;
+}
+
+.real-time-weight-monitor .ant-select-item-selected {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .weight-display text {
+    font-size: 28px !important;
+  }
+
+  .scale-dial {
+    width: 100px;
+    height: 100px;
+  }
+
+  .progress-container {
+    padding: 12px;
+  }
+
+  .real-time-weight-monitor {
+    margin-bottom: 20px;
+  }
+
+  .speed-prediction {
+    padding: 12px;
+  }
+
+  .speed-prediction .ant-space {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* 数字跳动动画 */
+@keyframes numberJump {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.real-time-weight-monitor.animating .weight-display text {
+  animation: numberJump 0.5s ease;
+}
+
+/* 渐变背景动画 */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.real-time-weight-monitor {
+  background-size: 200% 200%;
+  animation: gradientShift 15s ease infinite;
+}
+
+/* 加载动画 */
+.real-time-weight-monitor.loading {
+  position: relative;
+}
+
+.real-time-weight-monitor.loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.real-time-weight-monitor.loading::before {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  z-index: 11;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* 冲刺模式 */
+.real-time-weight-monitor.sprint-mode {
+  background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+  animation: sprint-pulse 1s ease-in-out infinite;
+}
+
+@keyframes sprint-pulse {
+  0% {
+    box-shadow: 0 0 20px rgba(255, 126, 95, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(255, 126, 95, 0.8);
+  }
+
+  100% {
+    box-shadow: 0 0 20px rgba(255, 126, 95, 0.5);
+  }
+}

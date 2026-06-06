@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmFruitSortingRoughMapper">
+    
+    <resultMap type="com.domain.XmFruitSortingRough" id="XmFruitSortingRoughResult">
+        <result property="roughId"    column="rough_id"    />
+        <result property="taskId"    column="task_id"    />
+        <result property="bigWeight"    column="big_weight"    />
+        <result property="mediumWeight"    column="medium_weight"    />
+        <result property="smallWeight"    column="small_weight"    />
+        <result property="badWeight"    column="bad_weight"    />
+        <result property="recordUserId"    column="record_user_id"    />
+        <result property="recordTime"    column="record_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectXmFruitSortingRoughVo">
+        select rough_id, task_id, big_weight, medium_weight, small_weight, bad_weight, record_user_id, record_time, remark from xm_fruit_sorting_rough
+    </sql>
+
+    <select id="selectXmFruitSortingRoughList" parameterType="com.domain.XmFruitSortingRough" resultMap="XmFruitSortingRoughResult">
+        <include refid="selectXmFruitSortingRoughVo"/>
+        <where>  
+            <if test="taskId != null  and taskId != ''"> and task_id = #{taskId}</if>
+            <if test="bigWeight != null "> and big_weight = #{bigWeight}</if>
+            <if test="mediumWeight != null "> and medium_weight = #{mediumWeight}</if>
+            <if test="smallWeight != null "> and small_weight = #{smallWeight}</if>
+            <if test="badWeight != null "> and bad_weight = #{badWeight}</if>
+            <if test="recordUserId != null  and recordUserId != ''"> and record_user_id = #{recordUserId}</if>
+            <if test="recordTime != null "> and record_time = #{recordTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmFruitSortingRoughByRoughId" parameterType="String" resultMap="XmFruitSortingRoughResult">
+        <include refid="selectXmFruitSortingRoughVo"/>
+        where rough_id = #{roughId}
+    </select>
+
+    <insert id="insertXmFruitSortingRough" parameterType="com.domain.XmFruitSortingRough">
+        insert into xm_fruit_sorting_rough
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="roughId != null">rough_id,</if>
+            <if test="taskId != null and taskId != ''">task_id,</if>
+            <if test="bigWeight != null">big_weight,</if>
+            <if test="mediumWeight != null">medium_weight,</if>
+            <if test="smallWeight != null">small_weight,</if>
+            <if test="badWeight != null">bad_weight,</if>
+            <if test="recordUserId != null and recordUserId != ''">record_user_id,</if>
+            <if test="recordTime != null">record_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="roughId != null">#{roughId},</if>
+            <if test="taskId != null and taskId != ''">#{taskId},</if>
+            <if test="bigWeight != null">#{bigWeight},</if>
+            <if test="mediumWeight != null">#{mediumWeight},</if>
+            <if test="smallWeight != null">#{smallWeight},</if>
+            <if test="badWeight != null">#{badWeight},</if>
+            <if test="recordUserId != null and recordUserId != ''">#{recordUserId},</if>
+            <if test="recordTime != null">#{recordTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmFruitSortingRough" parameterType="com.domain.XmFruitSortingRough">
+        update xm_fruit_sorting_rough
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="taskId != null and taskId != ''">task_id = #{taskId},</if>
+            <if test="bigWeight != null">big_weight = #{bigWeight},</if>
+            <if test="mediumWeight != null">medium_weight = #{mediumWeight},</if>
+            <if test="smallWeight != null">small_weight = #{smallWeight},</if>
+            <if test="badWeight != null">bad_weight = #{badWeight},</if>
+            <if test="recordUserId != null and recordUserId != ''">record_user_id = #{recordUserId},</if>
+            <if test="recordTime != null">record_time = #{recordTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where rough_id = #{roughId}
+    </update>
+
+    <delete id="deleteXmFruitSortingRoughByRoughId" parameterType="String">
+        delete from xm_fruit_sorting_rough where rough_id = #{roughId}
+    </delete>
+
+    <delete id="deleteXmFruitSortingRoughByRoughIds" parameterType="String">
+        delete from xm_fruit_sorting_rough where rough_id in 
+        <foreach item="roughId" collection="array" open="(" separator="," close=")">
+            #{roughId}
+        </foreach>
+    </delete>
+</mapper>

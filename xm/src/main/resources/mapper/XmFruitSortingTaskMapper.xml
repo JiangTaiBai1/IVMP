@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmFruitSortingTaskMapper">
+
+    <resultMap type="com.domain.XmFruitSortingTask" id="XmFruitSortingTaskResult">
+        <result property="taskId" column="task_id" />
+        <result property="fruitType" column="fruit_type" />
+        <result property="batchNo" column="batch_no" />
+        <result property="sortStatus" column="sort_status" />
+        <result property="assignUserId" column="assign_user_id" />
+        <result property="startTime" column="start_time" />
+        <result property="endTime" column="end_time" />
+        <result property="estimatedCompletionTime" column="estimated_completion_time" />
+        <result property="sortPhase" column="sort_phase" />
+        <result property="assignStatus" column="assign_status" />
+        <result property="rejectReason" column="reject_reason" />
+        <result property="actualStartTime" column="actual_start_time" />
+        <result property="actualEndTime" column="actual_end_time" />
+        <result property="exceptionDescription" column="exception_description" />
+        <result property="exceptionType" column="exception_type" />
+        <result property="exceptionStatus" column="exception_status" />
+        <result property="escalateStatus" column="escalate_status" />
+        <result property="taskName" column="task_name" />
+        <result property="estimatedWeight" column="estimated_weight" />
+        <result property="completedWeight" column="completed_weight" />
+        <result property="badWeight" column="bad_weight" />
+        <result property="badRate" column="bad_rate" />
+        <result property="remark" column="remark" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="selectXmFruitSortingTaskVo">
+        select task_id, task_name, fruit_type, batch_no, sort_status, assign_user_id, start_time, end_time, 
+               estimated_completion_time, sort_phase, assign_status, reject_reason, 
+               actual_start_time, actual_end_time, exception_description, exception_type, 
+               exception_status, escalate_status, estimated_weight, completed_weight, 
+               bad_weight, bad_rate, remark, create_time, update_time
+        from xm_fruit_sorting_task
+    </sql>
+
+    <select id="selectXmFruitSortingTaskByTaskId" parameterType="String" resultMap="XmFruitSortingTaskResult">
+        <include refid="selectXmFruitSortingTaskVo"/>
+        where task_id = #{taskId}
+    </select>
+
+    <select id="selectXmFruitSortingTaskList" parameterType="com.domain.XmFruitSortingTask" resultMap="XmFruitSortingTaskResult">
+        <include refid="selectXmFruitSortingTaskVo"/>
+        <where>
+            <if test="taskId != null and taskId != ''"> and task_id = #{taskId}</if>
+            <if test="fruitType != null and fruitType != ''"> and fruit_type = #{fruitType}</if>
+            <if test="batchNo != null and batchNo != ''"> and batch_no = #{batchNo}</if>
+            <if test="sortStatus != null and sortStatus != ''"> and sort_status = #{sortStatus}</if>
+            <if test="assignUserId != null and assignUserId != ''"> and assign_user_id = #{assignUserId}</if>
+        </where>
+        order by start_time desc
+    </select>
+    
+    <select id="selectByAssignUserId" parameterType="String" resultMap="XmFruitSortingTaskResult">
+        <include refid="selectXmFruitSortingTaskVo"/>
+        where assign_user_id = #{assignUserId}
+        order by start_time desc
+    </select>
+    
+    <select id="selectPendingByAssignUserId" parameterType="String" resultMap="XmFruitSortingTaskResult">
+        <include refid="selectXmFruitSortingTaskVo"/>
+        where assign_user_id = #{assignUserId}
+        and (sort_status = '0' or assign_status = '0')
+        order by start_time desc
+    </select>
+
+    <insert id="insertXmFruitSortingTask" parameterType="com.domain.XmFruitSortingTask">
+        insert into xm_fruit_sorting_task
+        (task_id, task_name, fruit_type, batch_no, sort_status, assign_user_id, start_time, end_time, 
+         estimated_weight, completed_weight, bad_weight, bad_rate, remark, create_time, update_time,
+         estimated_completion_time, sort_phase, assign_status, reject_reason, actual_start_time, actual_end_time,
+         exception_type, exception_description, exception_status, escalate_status)
+        values
+        (#{taskId}, #{taskName}, #{fruitType}, #{batchNo}, #{sortStatus}, #{assignUserId}, #{startTime}, #{endTime}, 
+         #{estimatedWeight}, #{completedWeight}, #{badWeight}, #{badRate}, #{remark}, #{createTime}, #{updateTime},
+         #{estimatedCompletionTime}, #{sortPhase}, #{assignStatus}, #{rejectReason}, #{actualStartTime}, #{actualEndTime},
+         #{exceptionType}, #{exceptionDescription}, #{exceptionStatus}, #{escalateStatus})
+    </insert>
+
+    <update id="updateXmFruitSortingTask" parameterType="com.domain.XmFruitSortingTask">
+        update xm_fruit_sorting_task
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="fruitType != null">fruit_type = #{fruitType},</if>
+            <if test="batchNo != null">batch_no = #{batchNo},</if>
+            <if test="sortStatus != null">sort_status = #{sortStatus},</if>
+            <if test="assignUserId != null">assign_user_id = #{assignUserId},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="estimatedCompletionTime != null">estimated_completion_time = #{estimatedCompletionTime},</if>
+            <if test="sortPhase != null">sort_phase = #{sortPhase},</if>
+            <if test="assignStatus != null">assign_status = #{assignStatus},</if>
+            <if test="rejectReason != null">reject_reason = #{rejectReason},</if>
+            <if test="actualStartTime != null">actual_start_time = #{actualStartTime},</if>
+            <if test="actualEndTime != null">actual_end_time = #{actualEndTime},</if>
+            <if test="exceptionDescription != null">exception_description = #{exceptionDescription},</if>
+            <if test="exceptionType != null">exception_type = #{exceptionType},</if>
+            <if test="exceptionStatus != null">exception_status = #{exceptionStatus},</if>
+            <if test="escalateStatus != null">escalate_status = #{escalateStatus},</if>
+            <if test="taskName != null">task_name = #{taskName},</if>
+            <if test="estimatedWeight != null">estimated_weight = #{estimatedWeight},</if>
+            <if test="completedWeight != null">completed_weight = #{completedWeight},</if>
+            <if test="badWeight != null">bad_weight = #{badWeight},</if>
+            <if test="badRate != null">bad_rate = #{badRate},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where task_id = #{taskId}
+    </update>
+
+    <delete id="deleteXmFruitSortingTaskByTaskId" parameterType="String">
+        delete from xm_fruit_sorting_task where task_id = #{taskId}
+    </delete>
+
+    <delete id="deleteXmFruitSortingTaskByTaskIds" parameterType="String">
+        delete from xm_fruit_sorting_task where task_id in
+        <foreach item="taskId" collection="array" open="(" separator="," close=")">
+            #{taskId}
+        </foreach>
+    </delete>
+
+</mapper>

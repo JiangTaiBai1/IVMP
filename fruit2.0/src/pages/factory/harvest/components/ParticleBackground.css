@@ -1,0 +1,16 @@
+.particle-background {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .particle-background {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  }
+}
+
+/* Ensure content is above background */
+.page-content {
+  position: relative;
+  z-index: 1;
+}

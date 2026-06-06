@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmDailyReportMapper">
+
+    <resultMap type="com.domain.XmDailyReport" id="XmDailyReportResult">
+        <result property="reportId"               column="report_id" />
+        <result property="reportDate"             column="report_date" />
+        <result property="reporterId"             column="report_user_id" />
+        <result property="reporterName"           column="reporter_name" />
+        <result property="reportStatus"           column="report_status" />
+        <result property="equipmentConfirmStatus" column="equipment_confirm_status" />
+        <result property="overallProgress"        column="overall_progress" />
+        <result property="stageSummary"           column="stage_summary" />
+        <result property="harvesterCount"         column="harvester_count" />
+        <result property="porterCount"            column="porter_count" />
+        <result property="droneOperatorCount"     column="drone_operator_count" />
+        <result property="driverCount"            column="driver_count" />
+        <result property="droneCount"             column="drone_count" />
+        <result property="vehicleCount"           column="vehicle_count" />
+        <result property="exceptionSituation"     column="exception_situation" />
+        <result property="handlingMeasures"       column="handling_measures" />
+        <result property="tomorrowPlan"           column="tomorrow_plan" />
+        <result property="remark"                 column="remark" />
+        <result property="reportType"             column="report_type" />
+        <result property="reportContent"          column="report_content" />
+        <result property="workSummary"            column="work_summary" />
+        <result property="createTime"             column="create_time" />
+        <result property="updateTime"             column="update_time" />
+        <result property="planId"                 column="plan_id" />
+        <result property="reportTime"             column="report_time" />
+        <result property="badQuantity"            column="bad_quantity" />
+        <!-- 附加字段（DB 中存在但 domain 未单独声明，通过 BaseEntity 或查询使用） -->
+        <result property="directorId"      column="director_id" />
+        <result property="directorName"    column="director_name" />
+        <result property="submitTime"      column="submit_time" />
+        <result property="reviewTime"      column="review_time" />
+        <result property="reviewResult"    column="review_result" />
+        <result property="plotId"          column="plot_id" />
+        <result property="totalQuantity"   column="total_quantity" />
+        <result property="equipmentConfirmTime" column="equipment_confirm_time" />
+    </resultMap>
+
+    <sql id="selectXmDailyReportVo">
+        select report_id, report_date, report_user_id, reporter_name, report_status,
+               equipment_confirm_status, overall_progress, stage_summary,
+               harvester_count, porter_count, drone_operator_count, driver_count,
+               drone_count, vehicle_count, exception_situation, handling_measures,
+               tomorrow_plan, remark, report_type, report_content, work_summary,
+               create_time, update_time,
+               plan_id, director_id, director_name, submit_time, review_time,
+               review_result, report_time, plot_id, total_quantity, bad_quantity, equipment_confirm_time
+        from xm_daily_report
+    </sql>
+
+    <select id="selectXmDailyReportList" parameterType="com.domain.XmDailyReport" resultMap="XmDailyReportResult">
+        <include refid="selectXmDailyReportVo"/>
+        <where>
+            <if test="reporterId != null and reporterId != ''"> and report_user_id = #{reporterId}</if>
+            <if test="reportStatus != null and reportStatus != ''"> and report_status = #{reportStatus}</if>
+            <if test="equipmentConfirmStatus != null and equipmentConfirmStatus != ''"> and equipment_confirm_status = #{equipmentConfirmStatus}</if>
+            <if test="reportDate != null"> and report_date = #{reportDate}</if>
+            <if test="planId != null and planId != ''"> and plan_id = #{planId}</if>
+            <if test="reportType != null and reportType != ''"> and report_type = #{reportType}</if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectXmDailyReportByReportId" parameterType="String" resultMap="XmDailyReportResult">
+        <include refid="selectXmDailyReportVo"/>
+        where report_id = #{reportId}
+    </select>
+
+    <select id="selectByReportDate" resultMap="XmDailyReportResult">
+        <include refid="selectXmDailyReportVo"/>
+        where report_date = #{reportDate}
+        order by create_time desc
+        limit 1
+    </select>
+
+    <select id="selectByReporterIdAndTimeRange" resultMap="XmDailyReportResult">
+        <include refid="selectXmDailyReportVo"/>
+        where report_user_id = #{reporterId}
+        <if test="startTime != null"> and create_time &gt;= #{startTime}</if>
+        <if test="endTime != null"> and create_time &lt; #{endTime}</if>
+        order by create_time desc
+    </select>
+
+    <select id="selectByReportStatus" resultMap="XmDailyReportResult">
+        <include refid="selectXmDailyReportVo"/>
+        where report_status = #{reportStatus}
+        order by create_time desc
+    </select>
+
+    <select id="selectByEquipmentConfirmStatus" resultMap="XmDailyReportResult">
+        <include refid="selectXmDailyReportVo"/>
+        where equipment_confirm_status = #{equipmentConfirmStatus}
+        order by create_time desc
+    </select>
+
+    <insert id="insertXmDailyReport" parameterType="com.domain.XmDailyReport">
+        insert into xm_daily_report
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="reportId != null and reportId != ''">report_id,</if>
+            <if test="reportDate != null">report_date,</if>
+            <if test="planId != null and planId != ''">plan_id,</if>
+            <if test="reportTime != null">report_time,</if>
+            <if test="reporterId != null and reporterId != ''">report_user_id,</if>
+            <if test="reporterName != null">reporter_name,</if>
+            <if test="reportStatus != null">report_status,</if>
+            <if test="equipmentConfirmStatus != null">equipment_confirm_status,</if>
+            <if test="overallProgress != null">overall_progress,</if>
+            <if test="badQuantity != null">bad_quantity,</if>
+            <if test="stageSummary != null">stage_summary,</if>
+            <if test="harvesterCount != null">harvester_count,</if>
+            <if test="porterCount != null">porter_count,</if>
+            <if test="droneOperatorCount != null">drone_operator_count,</if>
+            <if test="driverCount != null">driver_count,</if>
+            <if test="droneCount != null">drone_count,</if>
+            <if test="vehicleCount != null">vehicle_count,</if>
+            <if test="exceptionSituation != null">exception_situation,</if>
+            <if test="handlingMeasures != null">handling_measures,</if>
+            <if test="tomorrowPlan != null">tomorrow_plan,</if>
+            <if test="remark != null">remark,</if>
+            <if test="directorId != null and directorId != ''">director_id,</if>
+            <if test="directorName != null and directorName != ''">director_name,</if>
+            <if test="submitTime != null">submit_time,</if>
+            <if test="reviewTime != null">review_time,</if>
+            <if test="reviewResult != null and reviewResult != ''">review_result,</if>
+            <if test="plotId != null and plotId != ''">plot_id,</if>
+            <if test="totalQuantity != null">total_quantity,</if>
+            <if test="reportType != null">report_type,</if>
+            <if test="reportContent != null">report_content,</if>
+            <if test="workSummary != null">work_summary,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="reportId != null and reportId != ''">#{reportId},</if>
+            <if test="reportDate != null">#{reportDate},</if>
+            <if test="planId != null and planId != ''">#{planId},</if>
+            <if test="reportTime != null">#{reportTime},</if>
+            <if test="reporterId != null and reporterId != ''">#{reporterId},</if>
+            <if test="reporterName != null">#{reporterName},</if>
+            <if test="reportStatus != null">#{reportStatus},</if>
+            <if test="equipmentConfirmStatus != null">#{equipmentConfirmStatus},</if>
+            <if test="overallProgress != null">#{overallProgress},</if>
+            <if test="badQuantity != null">#{badQuantity},</if>
+            <if test="stageSummary != null">#{stageSummary},</if>
+            <if test="harvesterCount != null">#{harvesterCount},</if>
+            <if test="porterCount != null">#{porterCount},</if>
+            <if test="droneOperatorCount != null">#{droneOperatorCount},</if>
+            <if test="driverCount != null">#{driverCount},</if>
+            <if test="droneCount != null">#{droneCount},</if>
+            <if test="vehicleCount != null">#{vehicleCount},</if>
+            <if test="exceptionSituation != null">#{exceptionSituation},</if>
+            <if test="handlingMeasures != null">#{handlingMeasures},</if>
+            <if test="tomorrowPlan != null">#{tomorrowPlan},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="directorId != null and directorId != ''">#{directorId},</if>
+            <if test="directorName != null and directorName != ''">#{directorName},</if>
+            <if test="submitTime != null">#{submitTime},</if>
+            <if test="reviewTime != null">#{reviewTime},</if>
+            <if test="reviewResult != null and reviewResult != ''">#{reviewResult},</if>
+            <if test="plotId != null and plotId != ''">#{plotId},</if>
+            <if test="totalQuantity != null">#{totalQuantity},</if>
+            <if test="reportType != null">#{reportType},</if>
+            <if test="reportContent != null">#{reportContent},</if>
+            <if test="workSummary != null">#{workSummary},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateXmDailyReport" parameterType="com.domain.XmDailyReport">
+        update xm_daily_report
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="reportDate != null">report_date = #{reportDate},</if>
+            <if test="planId != null">plan_id = #{planId},</if>
+            <if test="reportTime != null">report_time = #{reportTime},</if>
+            <if test="reporterId != null">report_user_id = #{reporterId},</if>
+            <if test="reporterName != null">reporter_name = #{reporterName},</if>
+            <if test="reportStatus != null">report_status = #{reportStatus},</if>
+            <if test="equipmentConfirmStatus != null">equipment_confirm_status = #{equipmentConfirmStatus},</if>
+            <if test="overallProgress != null">overall_progress = #{overallProgress},</if>
+            <if test="badQuantity != null">bad_quantity = #{badQuantity},</if>
+            <if test="stageSummary != null">stage_summary = #{stageSummary},</if>
+            <if test="harvesterCount != null">harvester_count = #{harvesterCount},</if>
+            <if test="porterCount != null">porter_count = #{porterCount},</if>
+            <if test="droneOperatorCount != null">drone_operator_count = #{droneOperatorCount},</if>
+            <if test="driverCount != null">driver_count = #{driverCount},</if>
+            <if test="droneCount != null">drone_count = #{droneCount},</if>
+            <if test="vehicleCount != null">vehicle_count = #{vehicleCount},</if>
+            <if test="exceptionSituation != null">exception_situation = #{exceptionSituation},</if>
+            <if test="handlingMeasures != null">handling_measures = #{handlingMeasures},</if>
+            <if test="tomorrowPlan != null">tomorrow_plan = #{tomorrowPlan},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="directorId != null and directorId != ''">director_id = #{directorId},</if>
+            <if test="directorName != null and directorName != ''">director_name = #{directorName},</if>
+            <if test="submitTime != null">submit_time = #{submitTime},</if>
+            <if test="reviewTime != null">review_time = #{reviewTime},</if>
+            <if test="reviewResult != null and reviewResult != ''">review_result = #{reviewResult},</if>
+            <if test="plotId != null and plotId != ''">plot_id = #{plotId},</if>
+            <if test="totalQuantity != null">total_quantity = #{totalQuantity},</if>
+            <if test="reportType != null">report_type = #{reportType},</if>
+            <if test="reportContent != null">report_content = #{reportContent},</if>
+            <if test="workSummary != null">work_summary = #{workSummary},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where report_id = #{reportId}
+    </update>
+
+    <delete id="deleteXmDailyReportByReportId" parameterType="String">
+        delete from xm_daily_report where report_id = #{reportId}
+    </delete>
+
+    <delete id="deleteXmDailyReportByReportIds" parameterType="String">
+        delete from xm_daily_report where report_id in
+        <foreach item="reportId" collection="reportIds" open="(" separator="," close=")">
+            #{reportId}
+        </foreach>
+    </delete>
+
+</mapper>

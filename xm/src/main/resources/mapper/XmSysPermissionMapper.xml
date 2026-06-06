@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmSysPermissionMapper">
+    
+    <resultMap type="com.domain.XmSysPermission" id="XmSysPermissionResult">
+        <result property="permissionId"    column="permission_id"    />
+        <result property="permissionName"    column="permission_name"    />
+        <result property="permissionContent"    column="permission_content"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectXmSysPermissionVo">
+        select permission_id, permission_name, permission_content, create_time, update_time from xm_sys_permission
+    </sql>
+
+    <select id="selectXmSysPermissionList" parameterType="com.domain.XmSysPermission" resultMap="XmSysPermissionResult">
+        <include refid="selectXmSysPermissionVo"/>
+        <where>  
+            <if test="permissionName != null  and permissionName != ''"> and permission_name like concat('%', #{permissionName}, '%')</if>
+            <if test="permissionContent != null  and permissionContent != ''"> and permission_content = #{permissionContent}</if>
+        </where>
+    </select>
+    
+    <select id="selectXmSysPermissionByPermissionId" parameterType="String" resultMap="XmSysPermissionResult">
+        <include refid="selectXmSysPermissionVo"/>
+        where permission_id = #{permissionId}
+    </select>
+
+    <insert id="insertXmSysPermission" parameterType="com.domain.XmSysPermission">
+        insert into xm_sys_permission
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="permissionId != null">permission_id,</if>
+            <if test="permissionName != null and permissionName != ''">permission_name,</if>
+            <if test="permissionContent != null">permission_content,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="permissionId != null">#{permissionId},</if>
+            <if test="permissionName != null and permissionName != ''">#{permissionName},</if>
+            <if test="permissionContent != null">#{permissionContent},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateXmSysPermission" parameterType="com.domain.XmSysPermission">
+        update xm_sys_permission
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="permissionName != null and permissionName != ''">permission_name = #{permissionName},</if>
+            <if test="permissionContent != null">permission_content = #{permissionContent},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where permission_id = #{permissionId}
+    </update>
+
+    <delete id="deleteXmSysPermissionByPermissionId" parameterType="String">
+        delete from xm_sys_permission where permission_id = #{permissionId}
+    </delete>
+
+    <delete id="deleteXmSysPermissionByPermissionIds" parameterType="String">
+        delete from xm_sys_permission where permission_id in 
+        <foreach item="permissionId" collection="array" open="(" separator="," close=")">
+            #{permissionId}
+        </foreach>
+    </delete>
+</mapper>

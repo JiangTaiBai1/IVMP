@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmPartnerSettlementMapper">
+
+    <resultMap type="com.domain.XmPartnerSettlement" id="XmPartnerSettlementResult">
+        <result property="settlementId" column="settlement_id" />
+        <result property="partnerId" column="partner_id" />
+        <result property="settlementNo" column="settlement_no" />
+        <result property="settlementMonth" column="settlement_month" />
+        <result property="totalTaskAmount" column="total_task_amount" />
+        <result property="deductionAmount" column="deduction_amount" />
+        <result property="settlementAmount" column="settlement_amount" />
+        <result property="settlementStatus" column="settlement_status" />
+        <result property="invoiceNo" column="invoice_no" />
+        <result property="applyUserId" column="apply_user_id" />
+        <result property="applyTime" column="apply_time" />
+        <result property="checkUserId" column="check_user_id" />
+        <result property="checkTime" column="check_time" />
+        <result property="payTime" column="pay_time" />
+        <result property="createTime" column="create_time" />
+    </resultMap>
+
+    <sql id="selectXmPartnerSettlementVo">
+        select settlement_id, partner_id, settlement_no, settlement_month,
+               total_task_amount, deduction_amount, settlement_amount, settlement_status,
+               invoice_no, apply_user_id, apply_time, check_user_id, check_time, pay_time, create_time
+        from xm_partner_settlement
+    </sql>
+
+    <select id="selectXmPartnerSettlementList" parameterType="com.domain.XmPartnerSettlement" resultMap="XmPartnerSettlementResult">
+        <include refid="selectXmPartnerSettlementVo"/>
+        <where>
+            <if test="partnerId != null and partnerId != ''"> and partner_id = #{partnerId}</if>
+            <if test="settlementNo != null and settlementNo != ''"> and settlement_no = #{settlementNo}</if>
+            <if test="settlementMonth != null and settlementMonth != ''"> and settlement_month = #{settlementMonth}</if>
+            <if test="settlementStatus != null and settlementStatus != ''"> and settlement_status = #{settlementStatus}</if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectXmPartnerSettlementBySettlementId" parameterType="String" resultMap="XmPartnerSettlementResult">
+        <include refid="selectXmPartnerSettlementVo"/>
+        where settlement_id = #{settlementId}
+    </select>
+
+    <select id="selectXmPartnerSettlementByPartnerIdAndMonth" resultMap="XmPartnerSettlementResult">
+        <include refid="selectXmPartnerSettlementVo"/>
+        where partner_id = #{partnerId} and settlement_month = #{settlementMonth}
+        limit 1
+    </select>
+
+    <insert id="insertXmPartnerSettlement" parameterType="com.domain.XmPartnerSettlement">
+        insert into xm_partner_settlement
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="settlementId != null">settlement_id,</if>
+            <if test="partnerId != null and partnerId != ''">partner_id,</if>
+            <if test="settlementNo != null and settlementNo != ''">settlement_no,</if>
+            <if test="settlementMonth != null and settlementMonth != ''">settlement_month,</if>
+            <if test="totalTaskAmount != null">total_task_amount,</if>
+            <if test="deductionAmount != null">deduction_amount,</if>
+            <if test="settlementAmount != null">settlement_amount,</if>
+            <if test="settlementStatus != null and settlementStatus != ''">settlement_status,</if>
+            <if test="invoiceNo != null">invoice_no,</if>
+            <if test="applyUserId != null">apply_user_id,</if>
+            <if test="applyTime != null">apply_time,</if>
+            <if test="checkUserId != null">check_user_id,</if>
+            <if test="checkTime != null">check_time,</if>
+            <if test="payTime != null">pay_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="settlementId != null">#{settlementId},</if>
+            <if test="partnerId != null and partnerId != ''">#{partnerId},</if>
+            <if test="settlementNo != null and settlementNo != ''">#{settlementNo},</if>
+            <if test="settlementMonth != null and settlementMonth != ''">#{settlementMonth},</if>
+            <if test="totalTaskAmount != null">#{totalTaskAmount},</if>
+            <if test="deductionAmount != null">#{deductionAmount},</if>
+            <if test="settlementAmount != null">#{settlementAmount},</if>
+            <if test="settlementStatus != null and settlementStatus != ''">#{settlementStatus},</if>
+            <if test="invoiceNo != null">#{invoiceNo},</if>
+            <if test="applyUserId != null">#{applyUserId},</if>
+            <if test="applyTime != null">#{applyTime},</if>
+            <if test="checkUserId != null">#{checkUserId},</if>
+            <if test="checkTime != null">#{checkTime},</if>
+            <if test="payTime != null">#{payTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateXmPartnerSettlement" parameterType="com.domain.XmPartnerSettlement">
+        update xm_partner_settlement
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="totalTaskAmount != null">total_task_amount = #{totalTaskAmount},</if>
+            <if test="deductionAmount != null">deduction_amount = #{deductionAmount},</if>
+            <if test="settlementAmount != null">settlement_amount = #{settlementAmount},</if>
+            <if test="settlementStatus != null">settlement_status = #{settlementStatus},</if>
+            <if test="invoiceNo != null">invoice_no = #{invoiceNo},</if>
+            <if test="applyUserId != null">apply_user_id = #{applyUserId},</if>
+            <if test="applyTime != null">apply_time = #{applyTime},</if>
+            <if test="checkUserId != null">check_user_id = #{checkUserId},</if>
+            <if test="checkTime != null">check_time = #{checkTime},</if>
+            <if test="payTime != null">pay_time = #{payTime},</if>
+        </trim>
+        where settlement_id = #{settlementId}
+    </update>
+
+    <delete id="deleteXmPartnerSettlementBySettlementId" parameterType="String">
+        delete from xm_partner_settlement where settlement_id = #{settlementId}
+    </delete>
+
+    <delete id="deleteXmPartnerSettlementBySettlementIds" parameterType="String">
+        delete from xm_partner_settlement where settlement_id in
+        <foreach item="settlementId" collection="array" open="(" separator="," close=")">
+            #{settlementId}
+        </foreach>
+    </delete>
+
+</mapper>

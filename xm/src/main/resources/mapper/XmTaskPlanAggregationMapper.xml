@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmTaskPlanAggregationMapper">
+
+    <select id="selectScheduleDetailByPlanId" parameterType="String" resultType="com.domain.vo.XmPlanScheduleDetailVo">
+        select
+            s.schedule_id as scheduleId,
+            s.plan_id as planId,
+            s.task_id as taskId,
+            s.plot_id as plotId,
+            p.plot_name as plotName,
+            s.schedule_date as scheduleDate,
+            s.start_time as startTime,
+            s.end_time as endTime,
+            s.route_no as routeNo
+        from xm_plan_schedule s
+        left join xm_land_plot p on p.plot_id = s.plot_id
+        where s.plan_id = #{planId}
+        order by s.schedule_date asc, s.start_time asc
+    </select>
+
+    <select id="selectProgressRecordByPlanId" parameterType="String" resultType="com.domain.vo.XmTaskProgressRecordVo">
+        select
+            r.record_id as recordId,
+            r.plan_id as planId,
+            r.task_id as taskId,
+            t.task_type as taskType,
+            r.user_id as userId,
+            u.user_name as userName,
+            r.progress_quantity as progressQuantity,
+            r.progress_status as progressStatus,
+            r.record_time as recordTime,
+            r.remark as remark
+        from xm_task_progress_record r
+        left join xm_task t on t.task_id = r.task_id
+        left join xm_sys_user u on u.user_id = r.user_id
+        where r.plan_id = #{planId}
+        order by r.record_time desc
+    </select>
+
+    <select id="selectDailyReportsByPlanId" parameterType="String" resultType="com.domain.vo.XmDailyReportVo">
+        select
+            d.report_id as reportId,
+            d.plan_id as planId,
+            d.report_date as reportDate,
+            d.plot_id as plotId,
+            p.plot_name as plotName,
+            d.total_quantity as totalQuantity,
+            d.bad_quantity as badQuantity,
+            d.report_user_id as reportUserId,
+            u.user_name as reportUserName,
+            d.report_time as reportTime,
+            d.remark as remark
+        from xm_daily_report d
+        left join xm_land_plot p on p.plot_id = d.plot_id
+        left join xm_sys_user u on u.user_id = d.report_user_id
+        where d.plan_id = #{planId}
+        order by d.report_date desc, d.report_time desc
+    </select>
+
+</mapper>

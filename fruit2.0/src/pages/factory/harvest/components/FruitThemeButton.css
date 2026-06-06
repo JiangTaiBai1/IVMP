@@ -1,0 +1,97 @@
+.fruit-btn {
+  position: relative;
+  border-radius: 25px !important;
+  border: none !important;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  overflow: visible;
+}
+
+.fruit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.fruit-btn:active {
+  transform: translateY(0);
+}
+
+/* Apple style - Red */
+.fruit-btn-apple {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%) !important;
+  color: white !important;
+}
+
+.fruit-btn-apple:hover {
+  background: linear-gradient(135deg, #ff8585 0%, #ff6b6b 100%) !important;
+}
+
+/* Orange style - Orange */
+.fruit-btn-orange {
+  background: linear-gradient(135deg, #ffa502 0%, #ff7f00 100%) !important;
+  color: white !important;
+}
+
+.fruit-btn-orange:hover {
+  background: linear-gradient(135deg, #ffb624 0%, #ffa502 100%) !important;
+}
+
+/* Pear style - Green */
+.fruit-btn-pear {
+  background: linear-gradient(135deg, #7bed9f 0%, #2ed573 100%) !important;
+  color: white !important;
+}
+
+.fruit-btn-pear:hover {
+  background: linear-gradient(135deg, #98fb98 0%, #7bed9f 100%) !important;
+}
+
+/* Leaf decoration */
+.fruit-leaf {
+  position: absolute;
+  top: -8px;
+  right: 10px;
+  font-size: 14px;
+  transform: rotate(15deg);
+  animation: leaf-sway 3s infinite ease-in-out;
+}
+
+@keyframes leaf-sway {
+  0%, 100% {
+    transform: rotate(15deg);
+  }
+  50% {
+    transform: rotate(25deg);
+  }
+}
+
+/* Sizes */
+.fruit-btn-small {
+  padding: 4px 16px !important;
+  font-size: 12px;
+}
+
+.fruit-btn-small .fruit-leaf {
+  font-size: 10px;
+  top: -6px;
+}
+
+.fruit-btn-middle {
+  padding: 8px 24px !important;
+  font-size: 14px;
+}
+
+.fruit-btn-large {
+  padding: 12px 32px !important;
+  font-size: 16px;
+}
+
+.fruit-btn-large .fruit-leaf {
+  font-size: 18px;
+  top: -10px;
+}
+
+/* Content spacing */
+.btn-content {
+  margin-left: 4px;
+}

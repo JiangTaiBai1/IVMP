@@ -1,0 +1,28 @@
+{
+  "src": [
+    "pages/Login",
+    "pages/IndexSorter",
+    "pages/IndexPartner",
+    "pages/IndexPicker",
+    "pages/IndexDrone",
+    "pages/IndexPacker",
+    "pages/IndexDriver",
+    "pages/IndexMover",
+    "pages/TaskDetail",
+    "pages/QualityInput",
+    "pages/ExceptionReport",
+    "pages/QualityReview",
+    "pages/QualityHandover",
+    "pages/CapacityReport",
+    "pages/Reconciliation",
+    "pages/TaskAssign",
+    "pages/OrderReceive",
+    "pages/Profile",
+    "pages/TransportList",
+    "pages/SettingsPage",
+    "pages/SalaryDetail",
+    "pages/AttendanceRecord",
+    "pages/DroneListPage",
+    "pages/ScanPage"
+  ]
+}

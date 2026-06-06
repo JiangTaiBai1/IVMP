@@ -1,0 +1,71 @@
+/* Glass card styles for assignment page */
+.glass-card {
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15) !important;
+    transition: all 0.3s ease !important;
+}
+
+.glass-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.25) !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .glass-card {
+        background: rgba(30, 30, 50, 0.6) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
+    }
+
+    .glass-card:hover {
+        background: rgba(30, 30, 50, 0.7) !important;
+        box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4) !important;
+    }
+}
+
+/* Smooth transitions for all cards */
+.ant-card {
+    transition: all 0.3s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Animation for page elements */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ant-row {
+    animation: fadeInUp 0.5s ease-out;
+}

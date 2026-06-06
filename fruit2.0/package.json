@@ -1,0 +1,45 @@
+{
+  "private": true,
+  "author": "廖梦雪 <15798795+liao-mengxue@user.noreply.gitee.com>",
+  "scripts": {
+    "dev": "max dev",
+    "build": "max build",
+    "postinstall": "max setup",
+    "setup": "max setup",
+    "start": "npm run dev"
+  },
+  "dependencies": {
+    "@ant-design/charts": "^2.6.7",
+    "@ant-design/icons": "^6.1.0",
+    "@ant-design/pro-form": "^2.32.0",
+    "@ant-design/pro-table": "^3.21.0",
+    "@element-plus/icons-vue": "^2.3.2",
+    "@react-three/drei": "^9.114.5",
+    "@react-three/fiber": "^8.15.12",
+    "antd": "^6.3.1",
+    "axios": "^1.13.6",
+    "dayjs": "^1.11.19",
+    "echarts": "^6.0.0",
+    "echarts-for-react": "^3.0.6",
+    "echarts-liquidfill": "^3.1.0",
+    "element-plus": "^2.13.3",
+    "marked": "^18.0.3",
+    "react-markdown": "^10.1.0",
+    "react-quill": "^2.0.0",
+    "react-say": "^2.2.1",
+    "recharts": "^2.15.4",
+    "remark-gfm": "^4.0.1",
+    "three": "^0.160.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/dom-speech-recognition": "^0.0.9",
+    "@types/react": "^18.0.33",
+    "@types/react-dom": "^18.0.11",
+    "@umijs/max": "^4.6.29",
+    "dotenv": "^17.3.1",
+    "typescript": "^5.0.3",
+    "unplugin-auto-import": "^21.0.0",
+    "unplugin-vue-components": "^31.0.0"
+  }
+}

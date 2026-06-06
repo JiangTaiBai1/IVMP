@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmOrderPaymentRecordMapper">
+
+    <resultMap type="com.domain.XmOrderPaymentRecord" id="XmOrderPaymentRecordResult">
+        <result property="recordId" column="record_id" />
+        <result property="orderId" column="order_id" />
+        <result property="payNo" column="pay_no" />
+        <result property="channelTradeNo" column="channel_trade_no" />
+        <result property="payMethod" column="pay_method" />
+        <result property="payAmount" column="pay_amount" />
+        <result property="payStatus" column="pay_status" />
+        <result property="payTime" column="pay_time" />
+        <result property="remark" column="remark" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="selectXmOrderPaymentRecordVo">
+        select record_id, order_id, pay_no, channel_trade_no, pay_method, pay_amount, pay_status, pay_time, remark, create_time, update_time
+        from xm_order_payment_record
+    </sql>
+
+    <select id="selectXmOrderPaymentRecordByRecordId" parameterType="String" resultMap="XmOrderPaymentRecordResult">
+        <include refid="selectXmOrderPaymentRecordVo"/>
+        where record_id = #{recordId}
+    </select>
+
+    <select id="selectXmOrderPaymentRecordList" parameterType="com.domain.XmOrderPaymentRecord" resultMap="XmOrderPaymentRecordResult">
+        <include refid="selectXmOrderPaymentRecordVo"/>
+        <where>
+            <if test="recordId != null and recordId != ''"> and record_id = #{recordId}</if>
+            <if test="orderId != null and orderId != ''"> and order_id = #{orderId}</if>
+            <if test="payNo != null and payNo != ''"> and pay_no = #{payNo}</if>
+            <if test="payStatus != null and payStatus != ''"> and pay_status = #{payStatus}</if>
+            <if test="payMethod != null and payMethod != ''"> and pay_method = #{payMethod}</if>
+        </where>
+        order by pay_time desc
+    </select>
+
+    <insert id="insertXmOrderPaymentRecord" parameterType="com.domain.XmOrderPaymentRecord">
+        insert into xm_order_payment_record
+        (record_id, order_id, pay_no, channel_trade_no, pay_method, pay_amount, pay_status, pay_time, remark, create_time, update_time)
+        values
+        (#{recordId}, #{orderId}, #{payNo}, #{channelTradeNo}, #{payMethod}, #{payAmount}, #{payStatus}, #{payTime}, #{remark}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="updateXmOrderPaymentRecord" parameterType="com.domain.XmOrderPaymentRecord">
+        update xm_order_payment_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="orderId != null and orderId != ''">order_id = #{orderId},</if>
+            <if test="payNo != null and payNo != ''">pay_no = #{payNo},</if>
+            <if test="channelTradeNo != null and channelTradeNo != ''">channel_trade_no = #{channelTradeNo},</if>
+            <if test="payMethod != null and payMethod != ''">pay_method = #{payMethod},</if>
+            <if test="payAmount != null">pay_amount = #{payAmount},</if>
+            <if test="payStatus != null and payStatus != ''">pay_status = #{payStatus},</if>
+            <if test="payTime != null">pay_time = #{payTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where record_id = #{recordId}
+    </update>
+
+    <delete id="deleteXmOrderPaymentRecordByRecordId" parameterType="String">
+        delete from xm_order_payment_record where record_id = #{recordId}
+    </delete>
+
+    <delete id="deleteXmOrderPaymentRecordByRecordIds" parameterType="String">
+        delete from xm_order_payment_record where record_id in
+        <foreach item="recordId" collection="array" open="(" separator="," close=")">
+            #{recordId}
+        </foreach>
+    </delete>
+
+</mapper>
