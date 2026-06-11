@@ -9,6 +9,10 @@ import baseApi from "./baseApi";
 import partnerApi from "./partnerApi";
 import sortingApi from "./sortingApi";
 
+// Re-export the CRUD factory for use outside the xm module
+export { createCrudApi } from "./crudFactory";
+export type { CrudApi, CrudApiOptions } from "./crudFactory";
+
 // 统一导出所有子模块 API
 export default {
   harvestingApi,
