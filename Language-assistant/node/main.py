@@ -152,8 +152,8 @@ async def tts(websocket: WebSocket):
         try:
             msg_data = json.loads(first_msg)
             uid = msg_data.get("id", 1)
-        except Exception:
-            pass
+        except (json.JSONDecodeError, ValueError):
+            print(f"[tts] JSON解析失败，使用默认uid=1，原始消息: {first_msg[:100]}")
         # 从用户队列中流式获取 base64 音频数据（由 graph_rag.b64_toClient 生成）
         async for chunk in graph_rag.b64_toClient(uid=uid):
             if chunk == "END":   # 遇到结束标记则退出

@@ -119,7 +119,8 @@ async def data_dis(id):
             生活指数:紫外线{uv},舒适度{comfort},洗车{carwash},感冒{coldrisk},穿衣{dressing}
             ---\n"""
     except Exception as e:
-        print(f"天气获取失败: {e}")
+        print(f"[辅助决策] 天气获取失败: {type(e).__name__}: {e}")
+        days_str = f"天气数据获取失败({type(e).__name__})，将使用默认建议"
 
 
     try:
@@ -154,7 +155,8 @@ async def data_dis(id):
             result_text = result_text + res_data.get("pageItems")[i].get("snippet")
             count += 1
     except Exception as e:
-        print(f"联网搜索失败: {e}")
+        print(f"[辅助决策] 联网搜索失败: {type(e).__name__}: {e}")
+        result_text = f"市场数据获取失败({type(e).__name__})，将使用历史数据分析"
 
 
 

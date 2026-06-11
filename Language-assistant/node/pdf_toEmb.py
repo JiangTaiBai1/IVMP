@@ -160,4 +160,5 @@ def data_to_embeddings(text:str, uid:int, collection_name: str = "knowledge_data
 
         vector_store.add_texts(texts=all_splits, metadatas=metadatas)
     except Exception as e:
-        print(e)
+        print(f"[text_to_embeddings] 文本向量化失败 (uid={uid}): {type(e).__name__}: {e}")
+        raise

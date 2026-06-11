@@ -1,6 +1,6 @@
 // src/pages/order/list.tsx
 import React, { useState, useEffect } from "react";
-import { Table, Button, Space, Input, Select } from "antd";
+import { Table, Button, Space, Input, Select, message } from "antd";
 import { orderApi } from "@/services/xm/orderApi";
 
 const OrderList = () => {
@@ -24,8 +24,9 @@ const OrderList = () => {
       const res = await orderApi.getOrderList(params);
       setList(res.list); // 存列表数据
       setTotal(res.total); // 存总条数
-    } catch (error) {
+    } catch (error: any) {
       console.error("获取订单失败：", error);
+      message.error(error?.message || "获取订单列表失败，请稍后重试");
     } finally {
       setLoading(false); // 隐藏加载中
     }
@@ -124,8 +125,12 @@ const OrderList = () => {
                 <Button
                   danger
                   onClick={() => {
-                    // 调用删除接口，删除后重新加载列表
-                    orderApi.deleteOrder(record.orderId).then(fetchOrderList);
+                    orderApi.deleteOrder(record.orderId)
+                      .then(fetchOrderList)
+                      .catch((err: any) => {
+                        console.error("删除订单失败：", err);
+                        message.error(err?.message || "删除订单失败，请稍后重试");
+                      });
                   }}
                 >
                   删除
