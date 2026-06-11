@@ -4,7 +4,8 @@
 // 基础URL
 const BASE_URL = '/ai-api';
 // WebSocket基础URL
-const WS_BASE_URL = 'ws://10.158.124.253:5008';
+const WS_BASE_URL = (typeof window !== 'undefined' && (window as any).__AI_SERVICE_WS_URL__)
+  || `ws://${typeof window !== 'undefined' ? window.location.hostname : 'localhost'}:5008`;
 
 // WebSocket连接管理器
 class WebSocketManager {

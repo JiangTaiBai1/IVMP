@@ -145,12 +145,9 @@ class HandoverSyncService {
     if (typeof window !== 'undefined') {
       const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
       const host = window.location.hostname;
-      if (host === 'localhost' || host === '127.0.0.1') {
-        return 'ws://47.108.159.202:8080';
-      }
       return `${protocol}://${host}:8080`;
     }
-    return 'ws://47.108.159.202:8080';
+    return 'ws://localhost:8080';
   }
 }
 

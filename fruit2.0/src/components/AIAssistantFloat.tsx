@@ -1215,9 +1215,8 @@ class AgentWebSocketManager {
     this.isConnecting = true;
     this.endpoint = endpoint;
     // 智能体WebSocket连接地址
-    const WS_BASE_URL = window.__AI_SERVICE_WS_URL__ || 'ws://10.255.136.3:5008';
+    const WS_BASE_URL = window.__AI_SERVICE_WS_URL__ || `ws://${window.location.hostname}:5008`;
     const wsUrl = `${WS_BASE_URL}${endpoint}`;
-    console.log('尝试连接智能体WebSocket:', wsUrl);
 
     const timeoutId = setTimeout(() => {
       console.error('智能体WebSocket连接超时');
@@ -1598,9 +1597,8 @@ class ASRManager {
       });
 
       // 根据文档修改为正确的ASR服务地址
-      const WS_BASE_URL = window.__AI_SERVICE_WS_URL__ || 'ws://10.255.136.3:5008';
+      const WS_BASE_URL = window.__AI_SERVICE_WS_URL__ || `ws://${window.location.hostname}:5008`;
       const wsUrl = `${WS_BASE_URL}/stt/input`;
-      console.log('尝试连接ASR WebSocket:', wsUrl);
 
       // 添加连接超时处理
       const timeoutId = setTimeout(() => {

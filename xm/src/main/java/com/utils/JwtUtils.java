@@ -14,8 +14,15 @@ import java.util.Map;
 @ConfigurationProperties(prefix = "jwt")
 public class JwtUtils {
 
-    private String secret = "xm-fruit-project-secret-key-must-be-at-least-256-bits-long";
+    private String secret;
     private long expire = 604800;
+
+    public JwtUtils() {
+        String envSecret = System.getenv("JWT_SECRET");
+        this.secret = (envSecret != null && !envSecret.isEmpty())
+                ? envSecret
+                : System.getProperty("jwt.secret", "CHANGE_ME_BEFORE_PRODUCTION");
+    }
 
     public String createToken(String userId, String account, String roleId) {
         Map<String, Object> claims = new HashMap<>();

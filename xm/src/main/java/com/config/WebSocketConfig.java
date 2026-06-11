@@ -19,17 +19,18 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         config.enableSimpleBroker("/topic/inventory", "/topic/task", "/topic/notice", "/topic/handover");
     }
 
+    @org.springframework.beans.factory.annotation.Value("${app.cors.allowed-origins:http://localhost:8000,http://localhost:3000}")
+    private String allowedOriginsRaw;
+
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
-        // 原生WebSocket端点
+        String[] origins = allowedOriginsRaw.split(",");
+
         registry.addEndpoint("/ws")
-                .setAllowedOriginPatterns("*")
-                .setAllowedOrigins("*");
-        
-        // SockJS端点
+                .setAllowedOrigins(origins);
+
         registry.addEndpoint("/ws/sockjs")
-                .setAllowedOriginPatterns("*")
-                .setAllowedOrigins("*")
+                .setAllowedOrigins(origins)
                 .withSockJS();
     }
     

@@ -5,18 +5,7 @@ import { getAntdMessage, getAntdModal } from "./antdAppState";
 
 // 获取本地 token
 const getToken = () => {
-  const token = localStorage.getItem("token") || "";
-  const userInfoStr = localStorage.getItem("userInfo");
-  const userInfo = userInfoStr ? JSON.parse(userInfoStr) : null;
-
-  console.log('===== Token 检查 =====');
-  console.log('localStorage.getItem("token"):', token ? '存在' : '不存在');
-  console.log('token 长度:', token.length);
-  console.log('token 值:', token.substring(0, 50) + '...');
-  console.log('userInfo:', userInfo);
-  console.log('=======================');
-
-  return token;
+  return localStorage.getItem("token") || "";
 };
 
 // 读取环境变量的后端地址（Vite: import.meta.env.VITE_APP_BACKEND_URL）
@@ -105,8 +94,8 @@ function resolveBaseUrl(): string {
     return envUrl;
   }
 
-  console.warn('[request] 回退到默认远程地址 http://47.108.159.202/prod-api');
-  return 'http://47.108.159.202/prod-api';
+  console.warn('[request] 未配置 VITE_APP_BACKEND_URL，请在 .env.production 中设置');
+  return '/prod-api';
 }
 
 // 创建 axios 实例，baseURL 由 resolveBaseUrl 决定（支持运行时切换）
@@ -122,7 +111,7 @@ const service = axios.create({
 service.interceptors.request.use(
   (config) => {
     const token = getToken();
-    console.log('请求拦截器 - URL:', config.url, 'Token:', token ? '存在' : '不存在', 'Token值:', token);
+
 
     // 统一标准：除认证/验证码外，其它请求都补齐 /xm 前缀
     // 目标效果：最终请求 URL 形如 /prod-api/xm/**（dev）或 http://xxx/prod-api/xm/**（prod）
@@ -144,7 +133,7 @@ service.interceptors.request.use(
     if (token && !isLoginRequest && !isCaptchaRequest) {
       const authHeader = token.startsWith("Bearer ") ? token : `Bearer ${token}`;
       config.headers.Authorization = authHeader;
-      console.log("已添加Authorization头:", authHeader);
+
     }
 
     // 统一处理分页参数
@@ -168,11 +157,7 @@ service.interceptors.request.use(
 // 响应拦截器
 service.interceptors.response.use(
   (response) => {
-    console.log("========== 响应拦截器开始 ==========");
-    console.log("请求URL:", response.config.url);
-    console.log("HTTP状态码:", response.status);
-    console.log("响应数据:", response.data);
-    console.log("====================================");
+
 
     // 导出类接口直接返回二进制内容，避免再走业务码解析。
     if (response.config.responseType === 'blob') {

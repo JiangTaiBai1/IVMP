@@ -201,7 +201,7 @@ class VoiceApiService {
    */
   async aiAnalyze(text: string) {
     // 复用现有的DeepSeek API
-    const baseUrl = 'http://47.108.159.202:8081';
+    const baseUrl = `${window.location.protocol}//${window.location.hostname}:8081`;
     const encodedInput = encodeURIComponent(text);
     const url = `${baseUrl}/api/deepseek/chatWithPrompt?userInput=${encodedInput}&promptType=01`;
 
