@@ -129,9 +129,8 @@ const GlobalHeader: React.FC = () => {
           <Text style={{ color: '#fff' }}>
             {loading
               ? '加载中...'
-              : `${weatherInfo.weather || '晴'} ${
-                  weatherInfo.temperature || 30
-                }°C`}
+              : `${weatherInfo.weather || '晴'} ${weatherInfo.temperature || 30
+              }°C`}
           </Text>
         </Space>
       </Space>
