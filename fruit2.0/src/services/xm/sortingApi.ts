@@ -1,49 +1,57 @@
 import request from "@/utils/request";
+import { createCrudApi } from "./crudFactory";
+
+const blobConfig = { responseType: 'blob' as const };
+
+const gradeCrud = createCrudApi({ prefix: "/sorting/grade" });
+const sortingTaskCrud = createCrudApi({ prefix: "/sorting/task", exportConfig: blobConfig });
+const resultCrud = createCrudApi({ prefix: "/sorting/result", exportConfig: blobConfig });
+const reviewCrud = createCrudApi({ prefix: "/sorting/review", exportConfig: blobConfig });
+const roughCrud = createCrudApi({ prefix: "/rough", exportConfig: blobConfig });
 
 export const sortingApi = {
-  getGradeList: (params: any) => request.get("/sorting/grade/list", { params }),
-  getGradeDetail: (gradeId: string) => request.get(`/sorting/grade/${gradeId}`),
-  addGrade: (data: any) => request.post("/sorting/grade", data),
-  updateGrade: (data: any) => request.put("/sorting/grade", data),
-  deleteGrade: (gradeIds: string | string[]) =>
-    request.delete(`/sorting/grade/${Array.isArray(gradeIds) ? gradeIds.join(",") : gradeIds}`),
-  exportGrade: (data: any) => request.post("/sorting/grade/export", data),
+  // ===== 等级配置 =====
+  getGradeList: gradeCrud.getList,
+  getGradeDetail: gradeCrud.getDetail,
+  addGrade: gradeCrud.add,
+  updateGrade: gradeCrud.update,
+  deleteGrade: gradeCrud.remove,
+  exportGrade: gradeCrud.export,
 
-  getTaskList: (params: any) => request.get("/sorting/task/list", { params }),
-  getTaskDetail: (taskId: string) => request.get(`/sorting/task/${taskId}`),
+  // ===== 分果任务 =====
+  getTaskList: sortingTaskCrud.getList,
+  getTaskDetail: sortingTaskCrud.getDetail,
   getFullDetail: (taskId: string) => request.get(`/sorting/full/${taskId}`),
-  addTask: (data: any) => request.post("/sorting/task", data),
-  updateTask: (data: any) => request.put("/sorting/task", data),
-  deleteTask: (taskIds: string | string[]) =>
-    request.delete(`/sorting/task/${Array.isArray(taskIds) ? taskIds.join(",") : taskIds}`),
-  exportTask: (data: any) => request.post("/sorting/task/export", data, { responseType: 'blob' }),
-
+  addTask: sortingTaskCrud.add,
+  updateTask: sortingTaskCrud.update,
+  deleteTask: sortingTaskCrud.remove,
+  exportTask: sortingTaskCrud.export,
   assignTask: (data: any) => request.put("/sorting/task/assign", data),
 
-  getResultList: (params: any) => request.get("/sorting/result/list", { params }),
-  getResultDetail: (resultId: string) => request.get(`/sorting/result/${resultId}`),
-  addResult: (data: any) => request.post("/sorting/result", data),
-  updateResult: (data: any) => request.put("/sorting/result", data),
-  deleteResult: (resultIds: string | string[]) =>
-    request.delete(`/sorting/result/${Array.isArray(resultIds) ? resultIds.join(",") : resultIds}`),
-  exportResult: (data: any) => request.post("/sorting/result/export", data, { responseType: 'blob' }),
+  // ===== 分果结果 =====
+  getResultList: resultCrud.getList,
+  getResultDetail: resultCrud.getDetail,
+  addResult: resultCrud.add,
+  updateResult: resultCrud.update,
+  deleteResult: resultCrud.remove,
+  exportResult: resultCrud.export,
 
-  getReviewList: (params: any) => request.get("/sorting/review/list", { params }),
-  getReviewDetail: (reviewId: string) => request.get(`/sorting/review/${reviewId}`),
-  addReview: (data: any) => request.post("/sorting/review", data),
-  updateReview: (data: any) => request.put("/sorting/review", data),
-  deleteReview: (reviewIds: string | string[]) =>
-    request.delete(`/sorting/review/${Array.isArray(reviewIds) ? reviewIds.join(",") : reviewIds}`),
-  exportReview: (data: any) => request.post("/sorting/review/export", data, { responseType: 'blob' }),
+  // ===== 质检复核 =====
+  getReviewList: reviewCrud.getList,
+  getReviewDetail: reviewCrud.getDetail,
+  addReview: reviewCrud.add,
+  updateReview: reviewCrud.update,
+  deleteReview: reviewCrud.remove,
+  exportReview: reviewCrud.export,
 
-  getRoughList: (params: any) => request.get("/rough/list", { params }),
-  getRoughDetail: (roughId: string) => request.get(`/rough/${roughId}`),
+  // ===== 粗分 =====
+  getRoughList: roughCrud.getList,
+  getRoughDetail: roughCrud.getDetail,
   getRoughSummary: (taskId: string) => request.get(`/rough/summary/${taskId}`),
-  addRough: (data: any) => request.post("/rough", data),
-  updateRough: (data: any) => request.put("/rough", data),
-  deleteRough: (roughIds: string | string[]) =>
-    request.delete(`/rough/${Array.isArray(roughIds) ? roughIds.join(",") : roughIds}`),
-  exportRough: (data: any) => request.post("/rough/export", data, { responseType: 'blob' }),
+  addRough: roughCrud.add,
+  updateRough: roughCrud.update,
+  deleteRough: roughCrud.remove,
+  exportRough: roughCrud.export,
 };
 
 export default sortingApi;
