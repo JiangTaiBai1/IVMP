@@ -12,7 +12,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
  */
 @RestController
 @RequestMapping("/api/voice")
-@CrossOrigin
 public class VoiceCommandController {
 
     /**

@@ -35,8 +35,13 @@ const WeatherWidget: React.FC = () => {
             setLoading(true);
             // Use OpenWeatherMap API with Chinese language
             // Replace with your actual API key
-            const apiKey = 'YOUR_OPENWEATHER_API_KEY';
+            const apiKey = (typeof import.meta !== 'undefined' && (import.meta as any).env?.VITE_OPENWEATHER_API_KEY) || '';
             const city = 'Chengdu';
+            if (!apiKey) {
+                console.warn('WeatherWidget: VITE_OPENWEATHER_API_KEY not set, using fallback data');
+                setLoading(false);
+                return;
+            }
             const response = await fetch(
                 `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&lang=zh_cn&appid=${apiKey}`
             );

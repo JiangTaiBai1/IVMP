@@ -5,7 +5,7 @@
 const BASE_URL = '/ai-api';
 // WebSocket基础URL（支持运行时配置）
 const getWsBaseUrl = () => {
-  return (window as any).__AI_SERVICE_WS_URL__ || 'ws://10.255.136.3:5008';
+  return (window as any).__AI_SERVICE_WS_URL__ || `ws://${window.location.hostname}:5008`;
 };
 const WS_BASE_URL = getWsBaseUrl();
 
