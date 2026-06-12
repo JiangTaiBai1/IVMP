@@ -173,8 +173,8 @@ def cleanup_user_session(uid: int):
     if uid in user_tts_sessions:
         try:
             user_tts_sessions[uid].close()
-        except:
-            pass
+        except Exception as e:
+            print(f"[cleanup] TTS session close error for user {uid}: {e}")
         del user_tts_sessions[uid]
 
 
@@ -219,6 +219,15 @@ def page_change(page: str):
                 "tool_results": {
                     "name": target_name,
                     "router": target_router
+                }
+            }
+        else:
+            data = {
+                "intent": "page_change",
+                "result_to_llm": f"未找到页面：{page}",
+                "tool_results": {
+                    "name": None,
+                    "router": None
                 }
             }
 
@@ -277,10 +286,10 @@ def milvus_search(query: str, metadata: str):
 
         return json.dumps(data, ensure_ascii=False)
     except Exception as e:
-        print(e)
+        print(f"[milvus_search] 知识库检索失败: {e}")
         data = {
             "intent": "milvus_search",
-            "result_to_llm": "无1"
+            "result_to_llm": "检索失败，请稍后再试"
         }
         return json.dumps(data, ensure_ascii=False)
 
@@ -329,10 +338,10 @@ def milvus_search_history(query: str, uid: int):
         }
         return json.dumps(data, ensure_ascii=False)
     except Exception as e:
-        print(e)
+        print(f"[milvus_search_history] 历史查询失败 (uid={uid}): {e}")
         data = {
             "intent": "milvus_search",
-            "result_to_llm": "无1"
+            "result_to_llm": "历史查询失败，请稍后再试"
         }
         return json.dumps(data, ensure_ascii=False)
 
@@ -423,7 +432,7 @@ def history_to_embeddings(u_text: str, l_text: str, uid: int):
         history_collection.insert(data)
         history_collection.flush()
     except Exception as e:
-        print(e)
+        print(f"[history_to_embeddings] 对话历史存储失败 (uid={uid}): {e}")
 
 
 

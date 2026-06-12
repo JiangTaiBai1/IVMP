@@ -41,7 +41,8 @@ def history_to_embeddings(text:str,uid:int):
         # 将文本块及其对应的uid元数据存入向量数据库
         vector_store.add_texts(texts=all_splits, metadatas=[{"uid": uid}])
     except Exception as e:
-        print(e)
+        print(f"[history_to_embeddings] 历史对话向量化失败 (uid={uid}): {type(e).__name__}: {e}")
+        raise
 
 history_to_embeddings("你好",1)
 
@@ -84,4 +85,5 @@ def data_to_embeddings(text:str,uid:int):
 
         vector_store.add_texts(texts=all_splits, metadatas=[{"keyword": "厂长"}])
     except Exception as e:
-        print(e)
+        print(f"[data_to_embeddings] 知识向量化失败 (uid={uid}): {type(e).__name__}: {e}")
+        raise

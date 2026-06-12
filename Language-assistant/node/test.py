@@ -85,8 +85,8 @@ def cleanup_user_session(uid: int):
     if uid in user_tts_sessions:
         try:
             user_tts_sessions[uid].close() # 关闭 TTS 会话
-        except:
-            pass
+        except Exception as e:
+            print(f"[cleanup] TTS session close error for user {uid}: {e}")
         del user_tts_sessions[uid]         # 删除会话实例
 
 # ==================== RAG 工具定义 ====================
@@ -189,10 +189,10 @@ def milvus_search(query: str, metadata: str):
         }
         return json.dumps(data, ensure_ascii=False)
     except Exception as e:
-        print(e)
+        print(f"[milvus_search] 知识库检索失败: {e}")
         data = {
             "intent": "milvus_search",
-            "result_to_llm": "无1"                # 错误时返回“无1”（前端可能会特殊处理）
+            "result_to_llm": "检索失败，请稍后再试"
         }
         return json.dumps(data, ensure_ascii=False)
 
@@ -237,10 +237,10 @@ def milvus_search_history(query: str, uid: int):
         }
         return json.dumps(data, ensure_ascii=False)
     except Exception as e:
-        print(e)
+        print(f"[milvus_search_history] 历史查询失败 (uid={uid}): {e}")
         data = {
             "intent": "milvus_search",
-            "result_to_llm": "无1"
+            "result_to_llm": "历史查询失败，请稍后再试"
         }
         return json.dumps(data, ensure_ascii=False)
 

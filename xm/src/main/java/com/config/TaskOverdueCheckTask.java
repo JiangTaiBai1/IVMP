@@ -122,7 +122,7 @@ public class TaskOverdueCheckTask {
                 }
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("检查任务超时提醒失败", e);
         }
     }
     
@@ -133,6 +133,7 @@ public class TaskOverdueCheckTask {
             List<XmSysUser> users = xmSysUserMapper.selectXmSysUserList(query);
             return users.isEmpty() ? null : users.get(0).getUserId();
         } catch (Exception e) {
+            log.warn("获取厂长ID失败", e);
             return null;
         }
     }
@@ -144,6 +145,7 @@ public class TaskOverdueCheckTask {
             List<XmSysUser> users = xmSysUserMapper.selectXmSysUserList(query);
             return users.isEmpty() ? null : users.get(0).getUserName();
         } catch (Exception e) {
+            log.warn("获取厂长姓名失败", e);
             return null;
         }
     }

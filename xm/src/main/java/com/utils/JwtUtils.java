@@ -3,6 +3,8 @@ package com.utils;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
@@ -13,6 +15,8 @@ import java.util.Map;
 @Component
 @ConfigurationProperties(prefix = "jwt")
 public class JwtUtils {
+
+    private static final Logger log = LoggerFactory.getLogger(JwtUtils.class);
 
     private String secret = "xm-fruit-project-secret-key-must-be-at-least-256-bits-long";
     private long expire = 604800;
@@ -49,12 +53,20 @@ public class JwtUtils {
         try {
             Date expiration = parseToken(token).getExpiration();
             return expiration.before(new Date());
-        } catch (Exception e) { return true; }
+        } catch (Exception e) {
+            log.debug("Token expiration check failed: {}", e.getMessage());
+            return true;
+        }
     }
 
     public boolean validateToken(String token) {
-        try { parseToken(token); return !isTokenExpired(token); }
-        catch (Exception e) { return false; }
+        try {
+            parseToken(token);
+            return !isTokenExpired(token);
+        } catch (Exception e) {
+            log.debug("Token validation failed: {}", e.getMessage());
+            return false;
+        }
     }
 
     public String getSecret() { return secret; }
