@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.XmWorkScheduleMapper">
+
+    <resultMap type="com.domain.XmWorkSchedule" id="XmWorkScheduleResult">
+        <result property="scheduleId"    column="schedule_id"    />
+        <result property="planId"        column="plan_id"        />
+        <result property="userId"        column="user_id"        />
+        <result property="userName"      column="user_name"      />
+        <result property="position"      column="position"       />
+        <result property="scheduleDate"  column="schedule_date"  />
+        <result property="startTime"     column="start_time"     />
+        <result property="endTime"       column="end_time"       />
+        <result property="workArea"      column="work_area"      />
+        <result property="taskAssignment" column="task_assignment" />
+        <result property="status"        column="status"         />
+        <result property="remark"        column="remark"         />
+        <result property="createBy"      column="create_by"      />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"      column="update_by"      />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectXmWorkScheduleVo">
+        select schedule_id, plan_id, user_id, user_name, position,
+               schedule_date, start_time, end_time, work_area,
+               task_assignment, status, remark, create_by, create_time,
+               update_by, update_time
+        from xm_work_schedule
+    </sql>
+
+    <select id="selectXmWorkScheduleByScheduleId" parameterType="String" resultMap="XmWorkScheduleResult">
+        <include refid="selectXmWorkScheduleVo"/>
+        where schedule_id = #{scheduleId}
+    </select>
+
+    <select id="selectXmWorkScheduleList" parameterType="com.domain.XmWorkSchedule" resultMap="XmWorkScheduleResult">
+        <include refid="selectXmWorkScheduleVo"/>
+        <where>
+            <if test="planId != null and planId != ''">and plan_id = #{planId}</if>
+            <if test="userId != null and userId != ''">and user_id = #{userId}</if>
+            <if test="userName != null and userName != ''">and user_name like concat('%', #{userName}, '%')</if>
+            <if test="position != null and position != ''">and position = #{position}</if>
+            <if test="scheduleDate != null">and schedule_date = #{scheduleDate}</if>
+            <if test="startTime != null">and start_time = #{startTime}</if>
+            <if test="endTime != null">and end_time = #{endTime}</if>
+            <if test="workArea != null and workArea != ''">and work_area = #{workArea}</if>
+            <if test="taskAssignment != null and taskAssignment != ''">and task_assignment like concat('%', #{taskAssignment}, '%')</if>
+            <if test="status != null and status != ''">and status = #{status}</if>
+        </where>
+    </select>
+
+    <insert id="insertXmWorkSchedule" parameterType="com.domain.XmWorkSchedule">
+        insert into xm_work_schedule (
+            <if test="scheduleId != null and scheduleId != ''">schedule_id,</if>
+            <if test="planId != null and planId != ''">plan_id,</if>
+            <if test="userId != null and userId != ''">user_id,</if>
+            <if test="userName != null and userName != ''">user_name,</if>
+            <if test="position != null and position != ''">position,</if>
+            <if test="scheduleDate != null">schedule_date,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="workArea != null and workArea != ''">work_area,</if>
+            <if test="taskAssignment != null and taskAssignment != ''">task_assignment,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            create_time
+        ) values (
+            <if test="scheduleId != null and scheduleId != ''">#{scheduleId},</if>
+            <if test="planId != null and planId != ''">#{planId},</if>
+            <if test="userId != null and userId != ''">#{userId},</if>
+            <if test="userName != null and userName != ''">#{userName},</if>
+            <if test="position != null and position != ''">#{position},</if>
+            <if test="scheduleDate != null">#{scheduleDate},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="workArea != null and workArea != ''">#{workArea},</if>
+            <if test="taskAssignment != null and taskAssignment != ''">#{taskAssignment},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
+        )
+    </insert>
+
+    <update id="updateXmWorkSchedule" parameterType="com.domain.XmWorkSchedule">
+        update xm_work_schedule
+        <set>
+            <if test="planId != null">plan_id = #{planId},</if>
+            <if test="userId != null and userId != ''">user_id = #{userId},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="position != null">position = #{position},</if>
+            <if test="scheduleDate != null">schedule_date = #{scheduleDate},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="workArea != null">work_area = #{workArea},</if>
+            <if test="taskAssignment != null">task_assignment = #{taskAssignment},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            update_time = sysdate()
+        </set>
+        where schedule_id = #{scheduleId}
+    </update>
+
+    <delete id="deleteXmWorkScheduleByScheduleIds" parameterType="String">
+        delete from xm_work_schedule where schedule_id in
+        <foreach item="scheduleId" collection="array" open="(" separator="," close=")">
+            #{scheduleId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteXmWorkScheduleByScheduleId" parameterType="String">
+        delete from xm_work_schedule where schedule_id = #{scheduleId}
+    </delete>
+
+    <!-- 按用户ID和日期查询 -->
+    <select id="selectByUserIdAndDate" resultMap="XmWorkScheduleResult">
+        <include refid="selectXmWorkScheduleVo"/>
+        where user_id = #{userId} and schedule_date = #{scheduleDate}
+    </select>
+
+    <!-- 按日期范围查询 -->
+    <select id="selectScheduleByDateRange" resultMap="XmWorkScheduleResult">
+        <include refid="selectXmWorkScheduleVo"/>
+        where schedule_date between #{startDate} and #{endDate}
+        <if test="userId != null and userId != ''">and user_id = #{userId}</if>
+        <if test="status != null and status != ''">and status = #{status}</if>
+        order by schedule_date, start_time
+    </select>
+
+</mapper>

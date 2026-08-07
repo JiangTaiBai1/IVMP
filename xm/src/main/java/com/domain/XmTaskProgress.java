@@ -33,16 +33,19 @@ public class XmTaskProgress extends BaseEntity {
     @Excel(name = "上报时间", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
     private Date reportTime;
 
-    /** 阶段进度（斤） */
-    @Excel(name = "阶段进度")
-    private Double stageProgress;
+    /** 本次上报重量（斤） */
+    @Excel(name = "本次重量（斤）")
+    private Double stageWeight;
 
-    /** 累计进度（斤） */
-    @Excel(name = "累计进度")
-    private Double totalProgress;
+    /** 累计上报总重量（斤） */
+    @Excel(name = "累计重量（斤）")
+    private Double totalWeight;
 
-    /** 完成率（%） */
-    @Excel(name = "完成率")
+    /**
+     * 完成率（%）= 累计重量 / 目标重量 × 100。
+     * 非持久化字段，由 Service 层动态计算填充。
+     */
+    @Excel(name = "完成率（%）")
     private Double completionRate;
 
     /** 工作区域 */
@@ -128,20 +131,20 @@ public class XmTaskProgress extends BaseEntity {
         this.reportTime = reportTime;
     }
 
-    public Double getStageProgress() {
-        return stageProgress;
+    public Double getStageWeight() {
+        return stageWeight;
     }
 
-    public void setStageProgress(Double stageProgress) {
-        this.stageProgress = stageProgress;
+    public void setStageWeight(Double stageWeight) {
+        this.stageWeight = stageWeight;
     }
 
-    public Double getTotalProgress() {
-        return totalProgress;
+    public Double getTotalWeight() {
+        return totalWeight;
     }
 
-    public void setTotalProgress(Double totalProgress) {
-        this.totalProgress = totalProgress;
+    public void setTotalWeight(Double totalWeight) {
+        this.totalWeight = totalWeight;
     }
 
     public Double getCompletionRate() {
@@ -248,9 +251,8 @@ public class XmTaskProgress extends BaseEntity {
                 .append("userId", getUserId())
                 .append("userName", getUserName())
                 .append("reportTime", getReportTime())
-                .append("stageProgress", getStageProgress())
-                .append("totalProgress", getTotalProgress())
-                .append("completionRate", getCompletionRate())
+                .append("stageWeight", getStageWeight())
+                .append("totalWeight", getTotalWeight())
                 .append("workArea", getWorkArea())
                 .append("remark", getRemark())
                 .append("badFruitRate", getBadFruitRate())

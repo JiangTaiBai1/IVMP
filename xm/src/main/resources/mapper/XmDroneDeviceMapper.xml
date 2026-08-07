@@ -11,8 +11,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="maintenanceLog"       column="maintenance_log"       />
         <result property="operatorId"           column="operator_id"           />
         <result property="updateTime"           column="update_time"           />
-        <result property="safeStock"            column="safe_stock"            />
-        <result property="currentStock"         column="current_stock"         />
+
         <result property="location"             column="location"              />
         <result property="lastOutTime"          column="last_out_time"         />
         <result property="lastInTime"           column="last_in_time"          />
@@ -26,7 +25,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <sql id="selectXmDroneDeviceVo">
         select drone_id, drone_model, status, maintenance_log, operator_id, update_time,
-               safe_stock, current_stock, location, last_out_time, last_in_time,
+               location, last_out_time, last_in_time,
                battery_level, load_capacity, estimated_duration, current_location,
                maintenance_status, next_maintenance_date
         from xm_drone_device
@@ -57,8 +56,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="maintenanceLog != null">maintenance_log,</if>
             <if test="operatorId != null">operator_id,</if>
             <if test="updateTime != null">update_time,</if>
-            <if test="safeStock != null">safe_stock,</if>
-            <if test="currentStock != null">current_stock,</if>
             <if test="location != null">location,</if>
             <if test="lastOutTime != null">last_out_time,</if>
             <if test="lastInTime != null">last_in_time,</if>
@@ -76,8 +73,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="maintenanceLog != null">#{maintenanceLog},</if>
             <if test="operatorId != null">#{operatorId},</if>
             <if test="updateTime != null">#{updateTime},</if>
-            <if test="safeStock != null">#{safeStock},</if>
-            <if test="currentStock != null">#{currentStock},</if>
             <if test="location != null">#{location},</if>
             <if test="lastOutTime != null">#{lastOutTime},</if>
             <if test="lastInTime != null">#{lastInTime},</if>
@@ -98,8 +93,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="maintenanceLog != null">maintenance_log = #{maintenanceLog},</if>
             <if test="operatorId != null">operator_id = #{operatorId},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
-            <if test="safeStock != null">safe_stock = #{safeStock},</if>
-            <if test="currentStock != null">current_stock = #{currentStock},</if>
             <if test="location != null">location = #{location},</if>
             <if test="lastOutTime != null">last_out_time = #{lastOutTime},</if>
             <if test="lastInTime != null">last_in_time = #{lastInTime},</if>
@@ -123,4 +116,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{droneId}
         </foreach>
     </delete>
+
+    <!-- 无人机机队统计：按 status 分组计数 -->
+    <select id="selectDroneStats" resultType="java.util.Map">
+        SELECT status, COUNT(*) AS count
+        FROM xm_drone_device
+        GROUP BY status
+    </select>
 </mapper>

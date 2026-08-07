@@ -145,12 +145,12 @@ class HandoverSyncService {
     if (typeof window !== 'undefined') {
       const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
       const host = window.location.hostname;
-      if (host === 'localhost' || host === '127.0.0.1') {
-        return 'ws://47.108.159.202:8080';
-      }
-      return `${protocol}://${host}:8080`;
+      const port = window.location.port || '80';
+      // 生产环境使用当前页面同源地址，开发环境走 proxy
+      return `${protocol}://${host}:${port}`;
     }
-    return 'ws://47.108.159.202:8080';
+    // Node.js 环境 fallback
+    return process.env.WS_BASE_URL || 'ws://localhost:8080';
   }
 }
 

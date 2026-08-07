@@ -50,7 +50,7 @@ public class XmDailyReport extends BaseEntity {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date equipmentConfirmTime;
 
-    /** 整体进度（总斤数） */
+    /** 整体进度（百分比：实际采摘总量/目标总量×100%，无目标数据时回退为总斤数） */
     @Excel(name = "整体进度")
     private Double overallProgress;
 

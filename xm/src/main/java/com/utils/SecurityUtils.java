@@ -31,6 +31,10 @@ public class SecurityUtils {
     /**
      * 获取当前登录用户的账号（account）
      */
+    /**
+     * 获取当前登录用户的登录账号（account）。
+     * 注意：返回的是登录账号而非用户ID，如需用户ID请使用 {@link #getUserId()}。
+     */
     public static String getUsername() {
         try {
             return getLoginUser().getAccount();

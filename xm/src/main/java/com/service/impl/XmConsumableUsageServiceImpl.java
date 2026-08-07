@@ -130,8 +130,8 @@ public class XmConsumableUsageServiceImpl implements IXmConsumableUsageService
             throw new ServiceException("taskId不能为空");
         }
 
-        Long decreaseQuantity = xmConsumableUsage.getConsumableQuantity();
-        if (decreaseQuantity == null || decreaseQuantity <= 0)
+        java.math.BigDecimal decreaseQuantity = xmConsumableUsage.getConsumableQuantity();
+        if (decreaseQuantity == null || decreaseQuantity.compareTo(java.math.BigDecimal.ZERO) <= 0)
         {
             throw new ServiceException("consumableQuantity必须大于0");
         }
@@ -143,7 +143,7 @@ public class XmConsumableUsageServiceImpl implements IXmConsumableUsageService
             throw new ServiceException("库存记录不存在：" + inventoryId);
         }
 
-        Long beforeQuantity = inventory.getConsumableQuantity();
+        java.math.BigDecimal beforeQuantity = inventory.getConsumableQuantity();
         Date now = DateUtils.getNowDate();
 
         // 注意：XM 业务表的 user_id 为 varchar(32)，且多处有外键约束到 xm_sys_user(user_id)。
@@ -165,21 +165,21 @@ public class XmConsumableUsageServiceImpl implements IXmConsumableUsageService
             xmConsumableUsage.setUploadUserId(operatorXmUserId);
         }
 
-        long safeBefore = beforeQuantity == null ? 0L : beforeQuantity;
-        long requested = decreaseQuantity;
-        long deducted = Math.min(safeBefore, requested);
-        long shortage = requested - deducted;
+        java.math.BigDecimal safeBefore = beforeQuantity == null ? java.math.BigDecimal.ZERO : beforeQuantity;
+        java.math.BigDecimal requested = decreaseQuantity;
+        java.math.BigDecimal deducted = safeBefore.min(requested);
+        java.math.BigDecimal shortage = requested.subtract(deducted);
 
         // 更新库存（允许扣到 0）
         XmConsumableInventory updateInventory = new XmConsumableInventory();
         updateInventory.setInventoryId(inventoryId);
-        updateInventory.setConsumableQuantity(safeBefore - deducted);
+        updateInventory.setConsumableQuantity(safeBefore.subtract(deducted));
         updateInventory.setUpdateUserId(operatorXmUserId);
         updateInventory.setUpdateTime(now);
         xmConsumableInventoryMapper.updateXmConsumableInventory(updateInventory);
 
         String replenishApplyId = null;
-        if (shortage > 0)
+        if (shortage.compareTo(java.math.BigDecimal.ZERO) > 0)
         {
             replenishApplyId = createReplenishApply(operatorXmUserId, inventory.getConsumableType(), shortage, now);
         }
@@ -201,7 +201,7 @@ public class XmConsumableUsageServiceImpl implements IXmConsumableUsageService
         xmConsumableUsageMapper.insertXmConsumableUsage(xmConsumableUsage);
 
         XmConsumableInventory afterInventory = xmConsumableInventoryMapper.selectXmConsumableInventoryByInventoryId(inventoryId);
-        Long afterQuantity = afterInventory == null ? null : afterInventory.getConsumableQuantity();
+        java.math.BigDecimal afterQuantity = afterInventory == null ? null : afterInventory.getConsumableQuantity();
 
         XmConsumableUsageReportResultVo result = new XmConsumableUsageReportResultVo();
         result.setInventoryId(inventoryId);
@@ -211,12 +211,12 @@ public class XmConsumableUsageServiceImpl implements IXmConsumableUsageService
         result.setShortageQuantity(shortage);
         result.setBeforeQuantity(beforeQuantity);
         result.setAfterQuantity(afterQuantity);
-        result.setReplenishCreated(shortage > 0);
+        result.setReplenishCreated(shortage.compareTo(java.math.BigDecimal.ZERO) > 0);
         result.setReplenishApplyId(replenishApplyId);
         return result;
     }
 
-    private String createReplenishApply(String applicantId, String consumableType, Long applyQuantity, Date now)
+    private String createReplenishApply(String applicantId, String consumableType, java.math.BigDecimal applyQuantity, Date now)
     {
         XmConsumableReplenish replenish = new XmConsumableReplenish();
         String applyId = IdUtils.fastUUID();

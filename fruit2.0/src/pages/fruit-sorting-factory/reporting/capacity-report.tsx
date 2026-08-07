@@ -47,7 +47,7 @@ const CapacityReportPage: React.FC = () => {
           create_time: '2026-04-01 18:00:00',
         },
       ];
-      
+
       setCapacityReports(mockReports);
     } catch (error) {
       console.error('加载产能上报数据失败:', error);
@@ -69,7 +69,7 @@ const CapacityReportPage: React.FC = () => {
       message.success('产能上报成功');
       setModalVisible(false);
       form.resetFields();
-      
+
       // 添加新的产能上报记录
       const newReport: CapacityReport = {
         report_id: `CAP${Date.now()}`,
@@ -80,7 +80,7 @@ const CapacityReportPage: React.FC = () => {
         remark: values.remark,
         create_time: new Date().toISOString().replace('T', ' ').substring(0, 19),
       };
-      
+
       setCapacityReports([newReport, ...capacityReports]);
     } catch (error) {
       console.error('产能上报失败:', error);
@@ -125,10 +125,10 @@ const CapacityReportPage: React.FC = () => {
   return (
     <div style={{ padding: '24px', background: 'linear-gradient(135deg, #f7faff 0%, #f9fbff 45%, #f5f7ff 100%)', minHeight: '100vh' }}>
       {/* 页面头部 */}
-      <div style={{ 
-        background: 'linear-gradient(135deg, #eef6ff 0%, #e6efff 40%, #eef0ff 100%)', 
-        padding: '40px 32px', 
-        borderRadius: '24px', 
+      <div style={{
+        background: 'linear-gradient(135deg, #eef6ff 0%, #e6efff 40%, #eef0ff 100%)',
+        padding: '40px 32px',
+        borderRadius: '24px',
         marginBottom: '24px',
         boxShadow: '0 10px 24px rgba(59, 130, 246, 0.10)',
         border: '1px solid #dbeafe',
@@ -146,8 +146,8 @@ const CapacityReportPage: React.FC = () => {
       {/* 统计卡片 */}
       <Row gutter={[20, 20]} style={{ marginBottom: '24px' }}>
         <Col span={8}>
-          <Card 
-            style={{ 
+          <Card
+            style={{
               borderRadius: '16px',
               background: 'linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%)',
               boxShadow: '0 4px 20px rgba(59, 130, 246, 0.15)',
@@ -173,7 +173,7 @@ const CapacityReportPage: React.FC = () => {
                   <span style={{ fontSize: '14px', fontWeight: '400', marginLeft: '4px', color: '#3b82f6' }}>kg</span>
                 </div>
               </div>
-              <div style={{ 
+              <div style={{
                 width: '52px',
                 height: '52px',
                 borderRadius: '14px',
@@ -189,8 +189,8 @@ const CapacityReportPage: React.FC = () => {
           </Card>
         </Col>
         <Col span={8}>
-          <Card 
-            style={{ 
+          <Card
+            style={{
               borderRadius: '16px',
               background: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)',
               boxShadow: '0 4px 20px rgba(16, 185, 129, 0.15)',
@@ -216,7 +216,7 @@ const CapacityReportPage: React.FC = () => {
                   <span style={{ fontSize: '14px', fontWeight: '400', marginLeft: '4px', color: '#059669' }}>kg/天</span>
                 </div>
               </div>
-              <div style={{ 
+              <div style={{
                 width: '52px',
                 height: '52px',
                 borderRadius: '14px',
@@ -232,8 +232,8 @@ const CapacityReportPage: React.FC = () => {
           </Card>
         </Col>
         <Col span={8}>
-          <Card 
-            style={{ 
+          <Card
+            style={{
               borderRadius: '16px',
               background: 'linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%)',
               boxShadow: '0 4px 20px rgba(0, 0, 0, 0.06)',
@@ -259,7 +259,7 @@ const CapacityReportPage: React.FC = () => {
                   <span style={{ fontSize: '14px', fontWeight: '400', marginLeft: '4px', color: '#9ca3af' }}>天</span>
                 </div>
               </div>
-              <div style={{ 
+              <div style={{
                 width: '52px',
                 height: '52px',
                 borderRadius: '14px',
@@ -278,11 +278,11 @@ const CapacityReportPage: React.FC = () => {
 
       {/* 操作按钮 */}
       <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Button 
-          type="primary" 
+        <Button
+          type="primary"
           icon={<PlusOutlined />}
           onClick={() => setModalVisible(true)}
-          style={{ 
+          style={{
             background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
             border: 'none',
             borderRadius: '14px',
@@ -304,15 +304,15 @@ const CapacityReportPage: React.FC = () => {
           新增产能上报
         </Button>
         <Space size="middle">
-          <Button 
-            icon={<ReloadOutlined />} 
+          <Button
+            icon={<ReloadOutlined />}
             onClick={loadCapacityReports}
             style={{ borderRadius: '12px', padding: '10px 24px', fontWeight: '500', border: '1px solid #e2e8f0', backgroundColor: '#fff' }}
           >
             刷新
           </Button>
-          <Button 
-            icon={<ExportOutlined />} 
+          <Button
+            icon={<ExportOutlined />}
             onClick={handleExport}
             style={{ borderRadius: '12px', padding: '10px 24px', fontWeight: '500', border: '1px solid #e2e8f0', backgroundColor: '#fff' }}
           >
@@ -322,7 +322,7 @@ const CapacityReportPage: React.FC = () => {
       </div>
 
       {/* 产能上报表格 */}
-      <div style={{ 
+      <div style={{
         background: '#fff',
         borderRadius: '20px',
         boxShadow: '0 8px 32px rgba(0,0,0,0.06)',
@@ -330,11 +330,11 @@ const CapacityReportPage: React.FC = () => {
         border: 'none'
       }}>
         <Spin spinning={isLoading}>
-          <Table 
-            columns={columns} 
-            dataSource={capacityReports} 
+          <Table
+            columns={columns}
+            dataSource={capacityReports}
             rowKey="report_id"
-            pagination={{ 
+            pagination={{
               showSizeChanger: true,
               pageSizeOptions: ['10', '20', '50'],
               defaultPageSize: 10,

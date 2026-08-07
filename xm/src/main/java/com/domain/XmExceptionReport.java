@@ -209,21 +209,10 @@ public class XmExceptionReport extends BaseEntity {
         this.photoUrls = photoUrls;
     }
 
-    public String getTaskId() {
-        return taskId;
-    }
-
-    public void setTaskId(String taskId) {
-        this.taskId = taskId;
-    }
-
-    public String getPlotCode() {
-        return plotCode;
-    }
-
-    public void setPlotCode(String plotCode) {
-        this.plotCode = plotCode;
-    }
+    public String getTaskId() { return taskId; }
+    public void setTaskId(String taskId) { this.taskId = taskId; }
+    public String getPlotCode() { return plotCode; }
+    public void setPlotCode(String plotCode) { this.plotCode = plotCode; }
 
     public Integer getEscalateLevel() {
         return escalateLevel;

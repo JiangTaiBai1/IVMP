@@ -173,9 +173,9 @@ public class XmHarvesterTaskController extends BaseController
         progress.setAllocationId(taskId);
         progress.setUserId(SecurityUtils.getUsername());
         progress.setUserName(SecurityUtils.getNickName());
-        progress.setStageProgress(harvestedWeight);
-        progress.setTotalProgress(harvestedWeight);
-        progress.setCompletionRate(badFruitRate);
+        progress.setStageWeight(harvestedWeight);
+        progress.setTotalWeight(harvestedWeight);
+        progress.setBadFruitRate(badFruitRate);
         progress.setWorkArea(task.getWorkArea());
         xmTaskProgressService.insertXmTaskProgress(progress);
         
@@ -238,9 +238,9 @@ public class XmHarvesterTaskController extends BaseController
         progress.setAllocationId(taskId);
         progress.setUserId(SecurityUtils.getUsername());
         progress.setUserName(SecurityUtils.getNickName());
-        progress.setStageProgress(harvestedWeight);
-        progress.setTotalProgress(harvestedWeight);
-        progress.setCompletionRate(badFruitRate);
+        progress.setStageWeight(harvestedWeight);
+        progress.setTotalWeight(harvestedWeight);
+        progress.setBadFruitRate(badFruitRate);
         progress.setWorkArea(task.getWorkArea());
         xmTaskProgressService.insertXmTaskProgress(progress);
         

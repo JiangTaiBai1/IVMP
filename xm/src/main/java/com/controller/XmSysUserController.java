@@ -178,6 +178,20 @@ public class XmSysUserController extends BaseController
     }
 
     /**
+     * 重置用户密码（管理员操作）
+     * 后端生成随机安全密码，BCrypt 加密后更新，返回新密码（仅此一次可见）
+     */
+    @ApiOperation("重置用户密码")
+    @PreAuthorize("@ss.hasPermi('xm:user:resetPwd')")
+    @XmLog(moduleName = "系统用户", businessType = BusinessType.UPDATE, content = "重置用户密码")
+    @PutMapping("/{userId}/reset-password")
+    public AjaxResult resetPassword(@PathVariable("userId") String userId)
+    {
+        String newPassword = xmSysUserService.resetPassword(userId);
+        return success(newPassword);
+    }
+
+    /**
      * 系统用户登出（JWT 无状态，前端清除 token 即可；后端提供端点仅用于记录/统计）
      */
     @ApiOperation("XM用户登出")

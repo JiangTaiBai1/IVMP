@@ -1,6 +1,6 @@
 /**
  * SCIW Python 后端预测服务
- * 代理路径: /sciw-api → http://101.43.72.232:8000
+ * 代理路径: /sciw-api → 后端由 .umirc.ts proxy 配置转发
  * 通过Umi代理避免跨域问题
  */
 import axios from 'axios';

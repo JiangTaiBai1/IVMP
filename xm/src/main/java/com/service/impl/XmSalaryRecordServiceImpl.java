@@ -66,6 +66,10 @@ public class XmSalaryRecordServiceImpl implements IXmSalaryRecordService
     @Override
     public int insertXmSalaryRecord(XmSalaryRecord xmSalaryRecord)
     {
+        // 自动填充创建人ID（从当前登录用户获取）
+        if (xmSalaryRecord.getCreateUserId() == null || xmSalaryRecord.getCreateUserId().isEmpty()) {
+            xmSalaryRecord.setCreateUserId(SecurityUtils.getUserId());
+        }
         return xmSalaryRecordMapper.insertXmSalaryRecord(xmSalaryRecord);
     }
 

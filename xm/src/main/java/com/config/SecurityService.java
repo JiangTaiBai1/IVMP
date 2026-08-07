@@ -115,13 +115,14 @@ public class SecurityService {
      * （例如 "handover:list" 匹配 "handover:*" → 查找 perm_task_exec）
      */
     public boolean hasPermi(String permission) {
+        // 未认证用户无任何权限
+        if (!isUserAuthenticated()) {
+            return false;
+        }
+
         // Admin 拥有所有权限
         if (isAdmin()) {
             return true;
-        }
-
-        if (!isUserAuthenticated()) {
-            return false;
         }
 
         List<String> authorityNames = new ArrayList<>();

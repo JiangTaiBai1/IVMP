@@ -37,13 +37,10 @@ public class XmDroneDevice extends BaseEntity
     @Excel(name = "责任人ID", readConverterExp = "关=联系统用户表")
     private String operatorId;
 
-    /** 安全库存 */
-    @Excel(name = "安全库存")
-    private Integer safeStock;
-
-    /** 当前库存 */
-    @Excel(name = "当前库存")
-    private Integer currentStock;
+    // current_stock / safe_stock 已移除：
+    //   - current_stock 与 status 完全冗余（单台设备只能是0或1）
+    //   - safe_stock 是机队级概念，不应存于单台设备行
+    //   前端通过 GET /xm/device/stats 聚合接口获取机队统计数据
 
     /** 存储位置 */
     @Excel(name = "存储位置")
@@ -127,25 +124,7 @@ public class XmDroneDevice extends BaseEntity
         return operatorId;
     }
 
-    public Integer getSafeStock() 
-    {
-        return safeStock;
-    }
 
-    public void setSafeStock(Integer safeStock) 
-    {
-        this.safeStock = safeStock;
-    }
-
-    public Integer getCurrentStock() 
-    {
-        return currentStock;
-    }
-
-    public void setCurrentStock(Integer currentStock) 
-    {
-        this.currentStock = currentStock;
-    }
 
     public String getLocation() 
     {

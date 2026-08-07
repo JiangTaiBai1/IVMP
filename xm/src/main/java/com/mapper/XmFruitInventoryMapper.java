@@ -2,7 +2,10 @@ package com.mapper;
 
 import com.domain.XmFruitInventory;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
+import java.math.BigDecimal;
+import java.util.Date;
 import java.util.List;
 
 
@@ -63,4 +66,24 @@ public interface XmFruitInventoryMapper
      * @return 结果
      */
     public int deleteXmFruitInventoryByInventoryIds(String[] inventoryIds);
+
+    /**
+     * 按来源分果任务ID查询原材料库存
+     */
+    public List<XmFruitInventory> selectBySourceTaskId(@Param("sourceTaskId") String sourceTaskId);
+
+    /**
+     * 按来源分果任务ID扣减库存
+     */
+    public int deductBySourceTaskId(@Param("sourceTaskId") String sourceTaskId,
+                                     @Param("deductQuantity") java.math.BigDecimal deductQuantity,
+                                     @Param("updateTime") Date updateTime);
+
+    /** 按水果类型查询原材料库存 */
+    public List<XmFruitInventory> selectByFruitType(@Param("fruitType") String fruitType);
+
+    /** 按水果类型扣减原材料库存 */
+    public int deductByFruitType(@Param("fruitType") String fruitType,
+                                  @Param("deductQuantity") java.math.BigDecimal deductQuantity,
+                                  @Param("updateTime") Date updateTime);
 }

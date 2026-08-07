@@ -85,4 +85,11 @@ public interface IXmDroneDeviceService
      * @return 无人机设备集合
      */
     public List<XmDroneDevice> selectDroneStockStatus();
+
+    /**
+     * 无人机机队统计（按 status 聚合）
+     * 
+     * @return {total, idle, working, maintenance, other, safeStock}
+     */
+    public java.util.Map<String, Object> getDroneStats();
 }

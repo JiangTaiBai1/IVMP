@@ -39,7 +39,14 @@ public interface IXmTaskDroneTransportService
     
     int rejectTask(String taskId, String operatorId, String rejectReason);
     
-    int preflightCheck(String taskId);
+    /**
+     * 起飞前检查（验证8项检查清单全部通过后才允许起飞）
+     * 
+     * @param taskId 任务ID
+     * @param checklistJson 检查清单JSON（8项必检项）
+     * @return 结果
+     */
+    int preflightCheck(String taskId, String checklistJson);
     
     int startFlight(String taskId);
     
@@ -55,7 +62,15 @@ public interface IXmTaskDroneTransportService
     
     List<XmDroneDevice> getAvailableDronesForTask(String taskType, Integer loadRequirement);
     
-    int recordFlightCheckpoint(String taskId, String checkpointType);
+    /**
+     * 记录飞行关键节点
+     * 
+     * @param taskId 任务ID
+     * @param checkpointType 节点类型（arrival_collection/departure_transport/arrival_factory/takeoff/landing）
+     * @param location 当前位置坐标（可选，格式："经度,纬度"）
+     * @return 结果
+     */
+    int recordFlightCheckpoint(String taskId, String checkpointType, String location);
     
     int submitChecklist(String taskId, String checklistJson);
     

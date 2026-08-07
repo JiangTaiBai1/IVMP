@@ -10,6 +10,7 @@ import {
   Progress,
   Statistic,
 } from 'antd';
+import { BarChartOutlined, ArrowUpOutlined } from '@ant-design/icons';
 const { Text } = Typography;
 import { CompareBar } from '../common';
 import { HarvestingTask } from '@/types/harvesting';
@@ -64,8 +65,8 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                     currentHistory.status === '待处理'
                       ? 'warning'
                       : currentHistory.status === '执行中'
-                      ? 'processing'
-                      : 'success'
+                        ? 'processing'
+                        : 'success'
                   }
                   text={currentHistory.status}
                 />
@@ -153,23 +154,23 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                 currentHistory.status === '待处理'
                   ? 0
                   : currentHistory.status === '执行中'
-                  ? 50
-                  : 100
+                    ? 50
+                    : 100
               }
               strokeColor={
                 currentHistory.status === '待处理'
                   ? '#faad14'
                   : currentHistory.status === '执行中'
-                  ? '#1890ff'
-                  : '#52c41a'
+                    ? '#1890ff'
+                    : '#52c41a'
               }
             />
             <p>
               {currentHistory.status === '待处理'
                 ? '等待执行'
                 : currentHistory.status === '执行中'
-                ? '执行中'
-                : '已完成'}
+                  ? '执行中'
+                  : '已完成'}
             </p>
             <Divider />
             <div style={{ textAlign: 'left', padding: '0 20px' }}>

@@ -4,6 +4,7 @@ import com.common.BaseEntity;
 import com.common.Excel;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
+import java.math.BigDecimal;
 
 
 /**
@@ -29,7 +30,7 @@ public class XmConsumableInventory extends BaseEntity
 
     /** 库存数量 */
     @Excel(name = "库存数量")
-    private Long consumableQuantity;
+    private BigDecimal consumableQuantity;
 
     /** 存储位置 */
     @Excel(name = "存储位置")
@@ -69,12 +70,12 @@ public class XmConsumableInventory extends BaseEntity
         return consumableSpec;
     }
 
-    public void setConsumableQuantity(Long consumableQuantity) 
+public void setConsumableQuantity(BigDecimal consumableQuantity)
     {
         this.consumableQuantity = consumableQuantity;
     }
 
-    public Long getConsumableQuantity() 
+    public BigDecimal getConsumableQuantity()
     {
         return consumableQuantity;
     }

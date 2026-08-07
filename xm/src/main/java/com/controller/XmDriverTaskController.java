@@ -15,6 +15,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Date;
 import java.util.HashMap;
@@ -243,22 +244,52 @@ public class XmDriverTaskController extends BaseController {
     }
 
     @PostMapping("/upload-pod")
-    @Operation(summary = "上传回单")
+    @Operation(summary = "上传回单（支持文件直传或URL）")
     @XmLog(moduleName = "运输任务", businessType = BusinessType.INSERT, content = "上传回单")
     @PreAuthorize("isAuthenticated()")
-    public AjaxResult uploadPod(@RequestBody Map<String, String> params) {
-        String taskId = params.get("taskId");
-        String podImageUrl = params.get("podImageUrl");
-        String remark = params.get("remark");
+    public AjaxResult uploadPod(
+            @RequestParam(value = "taskId") String taskId,
+            @RequestParam(value = "remark", required = false) String remark,
+            @RequestParam(value = "podImage", required = false) MultipartFile podImage,
+            @RequestParam(value = "podImageUrl", required = false) String podImageUrl) {
 
         if (StringUtils.isBlank(taskId)) {
             return error("任务ID不能为空");
         }
 
+        // 处理文件上传：优先使用 MultipartFile 直传，回落至 URL 字符串
+        String finalImageUrl = null;
+        if (podImage != null && !podImage.isEmpty()) {
+            // 文件大小校验：不超过 50MB
+            if (podImage.getSize() > 50 * 1024 * 1024L) {
+                return error("回单照片大小不能超过50MB");
+            }
+            // 文件类型校验：只允许图片格式
+            String originalFilename = podImage.getOriginalFilename();
+            if (originalFilename != null) {
+                String ext = originalFilename.substring(originalFilename.lastIndexOf('.') + 1).toLowerCase();
+                if (!ext.matches("jpg|jpeg|png|gif|bmp|webp")) {
+                    return error("回单照片仅支持 jpg/png/gif/bmp/webp 格式");
+                }
+            }
+            try {
+                finalImageUrl = com.utils.file.FileUploadUtils.upload(podImage);
+            } catch (Exception e) {
+                return error("回单照片上传失败: " + e.getMessage());
+            }
+        } else if (StringUtils.isNotBlank(podImageUrl)) {
+            // 回落：客户端已通过其他方式上传，传入 URL
+            finalImageUrl = podImageUrl;
+        }
+
+        if (StringUtils.isBlank(finalImageUrl)) {
+            return error("请上传回单照片或提供照片URL");
+        }
+
         XmTaskVehicleOrchardToFactory task = new XmTaskVehicleOrchardToFactory();
         task.setTaskId(taskId);
         task.setTaskStatus("3");
-        task.setPodImageUrl(podImageUrl);
+        task.setPodImageUrl(finalImageUrl);
 
         int rows = xmTaskVehicleOrchardToFactoryService.updateXmTaskVehicleOrchardToFactory(task);
 
@@ -267,7 +298,7 @@ public class XmDriverTaskController extends BaseController {
             pod.setTransportTaskId(taskId);
             pod.setSubmitUserId(SecurityUtils.getUsername());
             pod.setSubmitTime(new Date());
-            pod.setPodImages(podImageUrl);
+            pod.setPodImages(finalImageUrl);
             pod.setRemark(remark);
             xmTransportPodService.insertXmTransportPod(pod);
         }

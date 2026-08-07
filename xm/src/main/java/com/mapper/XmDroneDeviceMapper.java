@@ -61,4 +61,11 @@ public interface XmDroneDeviceMapper
      * @return 结果
      */
     public int deleteXmDroneDeviceByDroneIds(String[] droneIds);
+
+    /**
+     * 无人机机队统计：按 status 分组计数
+     * 
+     * @return 每行 {status, count}
+     */
+    public java.util.List<java.util.Map<String, Object>> selectDroneStats();
 }

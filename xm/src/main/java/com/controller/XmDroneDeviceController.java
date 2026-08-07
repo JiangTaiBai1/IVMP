@@ -104,4 +104,16 @@ public class XmDroneDeviceController extends BaseController
     {
         return toAjax(xmDroneDeviceService.deleteXmDroneDeviceByDroneIds(droneIds));
     }
+
+    /**
+     * 获取无人机机队统计（聚合数据）
+     * 返回: {total, idle, working, maintenance, other, safeStock, belowSafe}
+     */
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping("/stats")
+    @ResponseBody
+    public AjaxResult stats()
+    {
+        return success(xmDroneDeviceService.getDroneStats());
+    }
 }

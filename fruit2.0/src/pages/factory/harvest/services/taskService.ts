@@ -102,22 +102,30 @@ export const parseTaskList = (taskList: any[]) => {
 
     return {
       ...plan,
-      // ⚠️ 修复：不再把 planId 赋给 taskId，plan 和 task 是两个不同实体
       planId: plan.planId,
       id: plan.planId,
+      taskId: plan.planId,
       taskName: taskName,
       createTime: createTime,
+      create_time: createTime,
       status: status,
+      plan_status: status,
       planSchemes: parsedPlanSchemes,
       schemes: parsedPlanSchemes,
       inputData: parsedInputData,
       actualData: parsedActualData,
       harvestArea: plan.harvestArea || '未指定',
-      area: plan.harvestArea || '未指定',
+      area: plan.harvestArea || plan.allocationArea || '未知区域',
       manager: managerName,
       priority: plan.priority || '中',
       estimatedOutput: plan.totalTaskQuantity || plan.estimatedWeight || 0,
       estimatedWeight: plan.estimatedWeight || plan.totalTaskQuantity || 0,
+      totalWeight: plan.totalTaskQuantity || plan.estimatedYield || 0,
+      weather: plan.weatherForecast || plan.weather || '',
+      terrain: plan.terrainFactor || '',
+      days: plan.recommendDays || plan.days || 0,
+      workers: plan.recommendWorkers || plan.totalWorkers || 0,
+      cost: plan.estimatedCost || 0,
       principalId: plan.principalId,
       executeRemark: plan.executeRemark
     };

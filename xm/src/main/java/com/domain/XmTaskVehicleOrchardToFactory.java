@@ -47,7 +47,11 @@ public class XmTaskVehicleOrchardToFactory extends BaseEntity
     @Excel(name = "司机ID")
     private String driverId;
 
-    /** 薪资标准 */
+    /**
+     * 创建时的薪资标准快照（元/趟）。
+     * 记录任务创建时适用的计费标准，用于历史追溯。
+     * 实时薪资计算请查 xm_salary_config 表。
+     */
     @Excel(name = "薪资标准")
     private BigDecimal salaryStandard;
 

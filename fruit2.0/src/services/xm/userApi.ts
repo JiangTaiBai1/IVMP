@@ -78,6 +78,10 @@ export const userApi = {
     ),
   // 导出角色-权限关系
   exportRolePermission: (data: any) => service.post("/role_permission/export", data),
+
+  // ===== 密码管理 =====
+  // 重置用户密码（管理员操作，后端生成随机密码并返回）
+  resetPassword: (userId: string) => service.put(`/user/${userId}/reset-password`),
 };
 
 export default userApi;

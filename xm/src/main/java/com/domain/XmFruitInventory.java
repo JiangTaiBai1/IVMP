@@ -4,6 +4,7 @@ import com.common.BaseEntity;
 import com.common.Excel;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
+import java.math.BigDecimal;
 
 
 /**
@@ -34,7 +35,7 @@ public class XmFruitInventory extends BaseEntity
 
     /** 库存数量 */
     @Excel(name = "库存数量")
-    private Long fruitQuantity;
+    private BigDecimal fruitQuantity;
 
     /** 单位 */
     private String unit;
@@ -58,7 +59,7 @@ public class XmFruitInventory extends BaseEntity
 
     /** 安全库存 */
     @Excel(name = "安全库存")
-    private Integer safeStock;
+    private BigDecimal safeStock;
 
     public void setInventoryId(String inventoryId) 
     {
@@ -89,12 +90,12 @@ public class XmFruitInventory extends BaseEntity
         return fruitGrade;
     }
 
-    public void setFruitQuantity(Long fruitQuantity) 
+public void setFruitQuantity(BigDecimal fruitQuantity)
     {
         this.fruitQuantity = fruitQuantity;
     }
 
-    public Long getFruitQuantity() 
+    public BigDecimal getFruitQuantity()
     {
         return fruitQuantity;
     }
@@ -128,12 +129,12 @@ public class XmFruitInventory extends BaseEntity
         return updateUserId;
     }
 
-    public Integer getSafeStock() 
+public BigDecimal getSafeStock()
     {
         return safeStock;
     }
 
-    public void setSafeStock(Integer safeStock) 
+    public void setSafeStock(BigDecimal safeStock)
     {
         this.safeStock = safeStock;
     }

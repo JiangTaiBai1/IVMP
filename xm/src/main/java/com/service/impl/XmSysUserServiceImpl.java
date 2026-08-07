@@ -1,7 +1,9 @@
 package com.service.impl;
 
 import java.math.BigDecimal;
+import java.security.SecureRandom;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.Date;
 import java.util.List;
 import com.utils.JwtUtils;
@@ -132,17 +134,17 @@ public class XmSysUserServiceImpl implements IXmSysUserService {
         // 1. 根据账号查询用户
         XmSysUser user = xmSysUserMapper.selectXmSysUserByAccount(account);
         if (user == null) {
-            throw new ServiceException("用户不存在");
+            throw new ServiceException("用户不存在", HttpStatus.UNAUTHORIZED);
         }
 
         // 2. 验证密码（BCrypt）
         if (!SecurityUtils.matchesPassword(password, user.getPassword())) {
-            throw new ServiceException("密码错误");
+            throw new ServiceException("密码错误", HttpStatus.UNAUTHORIZED);
         }
 
         // 3. 检查账号状态
         if (user.getUserStatus() == null || user.getUserStatus() != 1) {
-            throw new ServiceException("账号已被禁用");
+            throw new ServiceException("账号已被禁用", HttpStatus.FORBIDDEN);
         }
 
         // 4. 生成自定义 JWT token（这里仍保留原有逻辑，建议后续替换为真实JWT）
@@ -159,6 +161,31 @@ public class XmSysUserServiceImpl implements IXmSysUserService {
                 .account(user.getAccount())
                 .permissions(permissions) // 设置权限列表
                 .build();
+    }
+
+    private static final SecureRandom RANDOM = new SecureRandom();
+
+    @Override
+    @Transactional
+    public String resetPassword(String userId) {
+        XmSysUser user = xmSysUserMapper.selectXmSysUserByUserId(userId);
+        if (user == null) {
+            throw new ServiceException("用户不存在");
+        }
+
+        // 生成 12 位随机安全密码
+        byte[] bytes = new byte[9];
+        RANDOM.nextBytes(bytes);
+        String newPassword = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+
+        // BCrypt 加密后更新
+        XmSysUser updateRecord = new XmSysUser();
+        updateRecord.setUserId(userId);
+        updateRecord.setPassword(SecurityUtils.encryptPassword(newPassword));
+        updateRecord.setUpdateTime(DateUtils.getNowDate());
+        xmSysUserMapper.updateXmSysUser(updateRecord);
+
+        return newPassword;
     }
 
 }

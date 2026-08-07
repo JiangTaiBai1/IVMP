@@ -59,6 +59,14 @@ public class XmDroneStockController
         }
     }
 
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping("/stats")
+    @ResponseBody
+    public java.util.Map<String, Object> stats()
+    {
+        return xmDroneDeviceService.getDroneStats();
+    }
+
     @PostMapping("/export")
     @ResponseBody
     public void export()

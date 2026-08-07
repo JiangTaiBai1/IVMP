@@ -10,9 +10,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="userId"          column="user_id"          />
         <result property="userName"        column="user_name"        />
         <result property="reportTime"      column="report_time"      />
-        <result property="stageProgress"   column="stage_progress"   />
-        <result property="totalProgress"   column="total_progress"   />
-        <result property="completionRate"  column="completion_rate"  />
+        <result property="stageWeight"    column="stage_weight"    />
+        <result property="totalWeight"     column="total_weight"     />
         <result property="workArea"        column="work_area"        />
         <result property="remark"          column="remark"           />
         <result property="badFruitRate"    column="bad_fruit_rate"   />
@@ -30,7 +29,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <sql id="selectXmTaskProgressVo">
         select progress_id, allocation_id, user_id, user_name, report_time,
-               stage_progress, total_progress, completion_rate, work_area,
+               stage_weight, total_weight, work_area,
                remark, bad_fruit_rate, bad_fruit_count, photo_url,
                task_id, plot_code, task_status, size_category, quality_grade, bad_fruit_cause, create_time, update_time
         from xm_task_progress
@@ -59,9 +58,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="userId != null and userId != ''">user_id,</if>
             <if test="userName != null and userName != ''">user_name,</if>
             <if test="reportTime != null">report_time,</if>
-            <if test="stageProgress != null">stage_progress,</if>
-            <if test="totalProgress != null">total_progress,</if>
-            <if test="completionRate != null">completion_rate,</if>
+            <if test="stageWeight != null">stage_weight,</if>
+            <if test="totalWeight != null">total_weight,</if>
             <if test="workArea != null and workArea != ''">work_area,</if>
             <if test="remark != null and remark != ''">remark,</if>
             <if test="badFruitRate != null">bad_fruit_rate,</if>
@@ -80,9 +78,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="userId != null and userId != ''">#{userId},</if>
             <if test="userName != null and userName != ''">#{userName},</if>
             <if test="reportTime != null">#{reportTime},</if>
-            <if test="stageProgress != null">#{stageProgress},</if>
-            <if test="totalProgress != null">#{totalProgress},</if>
-            <if test="completionRate != null">#{completionRate},</if>
+            <if test="stageWeight != null">#{stageWeight},</if>
+            <if test="totalWeight != null">#{totalWeight},</if>
             <if test="workArea != null and workArea != ''">#{workArea},</if>
             <if test="remark != null and remark != ''">#{remark},</if>
             <if test="badFruitRate != null">#{badFruitRate},</if>
@@ -104,9 +101,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="userId != null and userId != ''">user_id = #{userId},</if>
             <if test="userName != null and userName != ''">user_name = #{userName},</if>
             <if test="reportTime != null">report_time = #{reportTime},</if>
-            <if test="stageProgress != null">stage_progress = #{stageProgress},</if>
-            <if test="totalProgress != null">total_progress = #{totalProgress},</if>
-            <if test="completionRate != null">completion_rate = #{completionRate},</if>
+            <if test="stageWeight != null">stage_weight = #{stageWeight},</if>
+            <if test="totalWeight != null">total_weight = #{totalWeight},</if>
             <if test="workArea != null and workArea != ''">work_area = #{workArea},</if>
             <if test="remark != null and remark != ''">remark = #{remark},</if>
             <if test="badFruitRate != null">bad_fruit_rate = #{badFruitRate},</if>

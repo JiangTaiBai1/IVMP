@@ -6,6 +6,7 @@ import com.common.Excel;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
+import java.math.BigDecimal;
 
 /**
  * 耗材补货申请对象 xm_consumable_replenish
@@ -30,7 +31,7 @@ public class XmConsumableReplenish extends BaseEntity
 
     /** 申请数量 */
     @Excel(name = "申请数量")
-    private Long applyQuantity;
+    private BigDecimal applyQuantity;
 
     /** 申请时间 */
     @JsonFormat(pattern = "yyyy-MM-dd")
@@ -84,12 +85,12 @@ public class XmConsumableReplenish extends BaseEntity
         return consumableType;
     }
 
-    public void setApplyQuantity(Long applyQuantity) 
+public void setApplyQuantity(BigDecimal applyQuantity)
     {
         this.applyQuantity = applyQuantity;
     }
 
-    public Long getApplyQuantity() 
+    public BigDecimal getApplyQuantity()
     {
         return applyQuantity;
     }

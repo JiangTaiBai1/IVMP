@@ -331,12 +331,6 @@ export default defineConfig({
         },
       ],
     },
-    // Three.js测试页面
-    {
-      name: "Three.js测试",
-      path: "/three",
-      component: "@/pages/threepage",
-    },
     // 智能助手页面
     {
       name: "智能助手",
@@ -349,30 +343,30 @@ export default defineConfig({
   npmClient: "pnpm",
   // 配置Mock：开发环境启用
 
-  // 核心：代理配置（直接写死后端地址，避免环境变量坑）
+  // 核心：代理配置（地址从环境变量读取，避免硬编码）
   proxy: {
     "/prod-api": {
-      // 直接指向本地后端
-      target: "http://localhost:8080",
+      // 本地后端（开发环境）
+      target: process.env.UMI_APP_BACKEND_URL || "http://localhost:8080",
       changeOrigin: true,
       pathRewrite: { "^/prod-api": "" },
       secure: false,
     },
-    // 服务代理
+    // 智能体服务代理
     "/api/real": {
-      target: "http://47.108.159.202:8081",
+      target: process.env.UMI_AGENT_API_URL || "http://localhost:8081",
       changeOrigin: true,
       secure: false,
     },
-    // AI 数据分析服务代理 —— 避免浏览器跨子网直连超时
+    // AI 数据分析服务代理
     "/upload-auto": {
-      target: "http://10.8.21.123:5008",
+      target: process.env.UMI_APP_AI_ANALYSIS_HTTP_URL || "http://localhost:5008",
       changeOrigin: true,
-      autoRewrite: true,   // 重写重定向 Location，防止浏览器直连后端
+      autoRewrite: true,
       secure: false,
     },
     "/data/dis": {
-      target: "http://10.8.21.123:5008",
+      target: process.env.UMI_APP_AI_ANALYSIS_WS_URL || "ws://localhost:5008",
       changeOrigin: true,
       autoRewrite: true,
       ws: true,
@@ -380,7 +374,7 @@ export default defineConfig({
     },
     // SCIW Python 预测服务代理
     "/sciw-api": {
-      target: "http://127.0.0.1:8000",
+      target: process.env.UMI_SCIW_API_URL || "http://127.0.0.1:8000",
       changeOrigin: true,
       pathRewrite: { "^/sciw-api": "" },
       secure: false,

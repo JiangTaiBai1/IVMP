@@ -28,10 +28,12 @@ import com.utils.SecurityUtils;
  * @date 2026-02-13
  */
 @Service
-public class XmSysOperationLogServiceImpl implements IXmSysOperationLogService 
-{
+public class XmSysOperationLogServiceImpl implements IXmSysOperationLogService {
     @Autowired
     private XmSysOperationLogMapper xmSysOperationLogMapper;
+
+    @Autowired
+    private IXmSysUserService xmSysUserService;
 
     /**
      * 查询系统操作日志
@@ -40,8 +42,7 @@ public class XmSysOperationLogServiceImpl implements IXmSysOperationLogService
      * @return 系统操作日志
      */
     @Override
-    public XmSysOperationLog selectXmSysOperationLogByLogId(String logId)
-    {
+    public XmSysOperationLog selectXmSysOperationLogByLogId(String logId) {
         return xmSysOperationLogMapper.selectXmSysOperationLogByLogId(logId);
     }
 
@@ -52,8 +53,7 @@ public class XmSysOperationLogServiceImpl implements IXmSysOperationLogService
      * @return 系统操作日志
      */
     @Override
-    public List<XmSysOperationLog> selectXmSysOperationLogList(XmSysOperationLog xmSysOperationLog)
-    {
+    public List<XmSysOperationLog> selectXmSysOperationLogList(XmSysOperationLog xmSysOperationLog) {
         return xmSysOperationLogMapper.selectXmSysOperationLogList(xmSysOperationLog);
     }
 
@@ -64,9 +64,38 @@ public class XmSysOperationLogServiceImpl implements IXmSysOperationLogService
      * @return 结果
      */
     @Override
-    public int insertXmSysOperationLog(XmSysOperationLog xmSysOperationLog)
-    {
+    public int insertXmSysOperationLog(XmSysOperationLog xmSysOperationLog) {
+        // 解析 userId：前端可能传的是账号名（如 "admin"），需转换为真实的 user_id
+        // 日志表的 user_id 有外键约束引用 xm_sys_user.user_id
+        resolveUserId(xmSysOperationLog);
         return xmSysOperationLogMapper.insertXmSysOperationLog(xmSysOperationLog);
+    }
+
+    /**
+     * 将日志中的 userId 从账号名解析为真实的 user_id
+     * 若无法解析（如登录失败时用户不存在），则置为 null 以避免外键约束冲突
+     */
+    private void resolveUserId(XmSysOperationLog log) {
+        String userId = log.getUserId();
+        if (StringUtils.isEmpty(userId)) {
+            return;
+        }
+        // 如果已经是 UUID 格式（36位或32位），直接使用
+        if (userId.length() >= 32 && !userId.contains("@")) {
+            return;
+        }
+        try {
+            XmSysUser user = xmSysUserService.selectXmSysUserByAccount(userId);
+            if (user != null && StringUtils.isNotEmpty(user.getUserId())) {
+                log.setUserId(user.getUserId());
+            } else {
+                // 用户不存在（如登录失败时输入了不存在的账号），置为 null
+                log.setUserId(null);
+            }
+        } catch (Exception e) {
+            // 解析失败时置为 null，避免因外键约束导致插入失败
+            log.setUserId(null);
+        }
     }
 
     /**
@@ -76,8 +105,7 @@ public class XmSysOperationLogServiceImpl implements IXmSysOperationLogService
      * @return 结果
      */
     @Override
-    public int updateXmSysOperationLog(XmSysOperationLog xmSysOperationLog)
-    {
+    public int updateXmSysOperationLog(XmSysOperationLog xmSysOperationLog) {
         return xmSysOperationLogMapper.updateXmSysOperationLog(xmSysOperationLog);
     }
 
@@ -88,8 +116,7 @@ public class XmSysOperationLogServiceImpl implements IXmSysOperationLogService
      * @return 结果
      */
     @Override
-    public int deleteXmSysOperationLogByLogIds(String[] logIds)
-    {
+    public int deleteXmSysOperationLogByLogIds(String[] logIds) {
         return xmSysOperationLogMapper.deleteXmSysOperationLogByLogIds(logIds);
     }
 
@@ -100,8 +127,7 @@ public class XmSysOperationLogServiceImpl implements IXmSysOperationLogService
      * @return 结果
      */
     @Override
-    public int deleteXmSysOperationLogByLogId(String logId)
-    {
+    public int deleteXmSysOperationLogByLogId(String logId) {
         return xmSysOperationLogMapper.deleteXmSysOperationLogByLogId(logId);
     }
 }

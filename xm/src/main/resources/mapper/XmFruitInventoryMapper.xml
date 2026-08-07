@@ -109,4 +109,38 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{inventoryId}
         </foreach>
     </delete>
+
+    <!-- 按来源分果任务ID查询原材料库存 -->
+    <select id="selectBySourceTaskId" parameterType="String" resultMap="XmFruitInventoryResult">
+        <include refid="selectXmFruitInventoryVo"/>
+        where source_task_id = #{sourceTaskId}
+    </select>
+
+    <!-- 扣减原材料库存（按来源分果任务ID） -->
+    <update id="deductBySourceTaskId" parameterType="map">
+        update xm_fruit_inventory
+        set fruit_quantity = fruit_quantity - #{deductQuantity},
+            update_time = #{updateTime}
+        where source_task_id = #{sourceTaskId}
+          and fruit_quantity >= #{deductQuantity}
+    </update>
+
+    <!-- 按水果类型查询原材料库存（按库存量降序，优先扣库存最多的批次） -->
+    <select id="selectByFruitType" parameterType="String" resultMap="XmFruitInventoryResult">
+        <include refid="selectXmFruitInventoryVo"/>
+        where fruit_type = #{fruitType}
+          and fruit_quantity > 0
+        order by fruit_quantity desc
+    </select>
+
+    <!-- 按水果类型扣减原材料库存（只扣第一条记录，避免多行更新） -->
+    <update id="deductByFruitType" parameterType="map">
+        update xm_fruit_inventory
+        set fruit_quantity = fruit_quantity - #{deductQuantity},
+            update_time = #{updateTime}
+        where fruit_type = #{fruitType}
+          and fruit_quantity >= #{deductQuantity}
+        order by fruit_quantity desc
+        limit 1
+    </update>
 </mapper>

@@ -1,6 +1,5 @@
 {
   "private": true,
-  "author": "廖梦雪 <15798795+liao-mengxue@user.noreply.gitee.com>",
   "scripts": {
     "dev": "max dev",
     "build": "max build",

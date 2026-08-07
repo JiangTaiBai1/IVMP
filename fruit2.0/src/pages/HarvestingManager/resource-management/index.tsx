@@ -149,6 +149,12 @@ const ResourceManagement: React.FC = () => {
   // 无人机操作员列表
   const [operatorList, setOperatorList] = useState<{ value: string; label: string }[]>([]);
 
+  // 无人机机队统计
+  const [droneStats, setDroneStats] = useState<{
+    total: number; idle: number; working: number;
+    maintenance: number; other: number; safeStock: number; belowSafe: boolean;
+  }>({ total: 0, idle: 0, working: 0, maintenance: 0, other: 0, safeStock: 5, belowSafe: false });
+
   // 获取车辆列表
   const fetchVehicleList = async () => {
     try {
@@ -280,6 +286,26 @@ const ResourceManagement: React.FC = () => {
       console.error('获取无人机列表异常:', error);
       message.error(`获取无人机列表失败: ${error.message || '网络错误'}`);
       setDroneLoading(false);
+    }
+  };
+
+  // 获取无人机机队统计
+  const fetchDroneStats = async () => {
+    try {
+      const res = await harvestingApi.getDroneStats();
+      if (res) {
+        setDroneStats({
+          total: Number(res.total) || 0,
+          idle: Number(res.idle) || 0,
+          working: Number(res.working) || 0,
+          maintenance: Number(res.maintenance) || 0,
+          other: Number(res.other) || 0,
+          safeStock: Number(res.safeStock) || 5,
+          belowSafe: Boolean(res.belowSafe),
+        });
+      }
+    } catch (e) {
+      console.error('获取无人机统计失败:', e);
     }
   };
 
@@ -458,6 +484,7 @@ const ResourceManagement: React.FC = () => {
       fetchVehicleList();
     } else {
       fetchDroneList();
+      fetchDroneStats();
     }
   }, [activeTab, vehicleParams, droneParams]);
 
@@ -1005,7 +1032,7 @@ const ResourceManagement: React.FC = () => {
   };
 
   const vehicleStats = getVehicleStatistics();
-  const droneStats = getDroneStatistics();
+  const droneListStats = getDroneStatistics();
 
   useEffect(() => {
     const styleElement = document.createElement('style');
@@ -1200,7 +1227,7 @@ const ResourceManagement: React.FC = () => {
                   </div>
                   <div className="stat-info">
                     <div className="stat-label">总无人机数</div>
-                    <div className="stat-value">{droneStats.totalDrones}</div>
+                    <div className="stat-value">{droneListStats.totalDrones}</div>
                     <div className="stat-unit">架</div>
                   </div>
                 </div>
@@ -1214,7 +1241,7 @@ const ResourceManagement: React.FC = () => {
                   </div>
                   <div className="stat-info">
                     <div className="stat-label">闲置</div>
-                    <div className="stat-value">{droneStats.idleDrones}</div>
+                    <div className="stat-value">{droneListStats.idleDrones}</div>
                     <div className="stat-unit">架</div>
                   </div>
                 </div>
@@ -1228,7 +1255,7 @@ const ResourceManagement: React.FC = () => {
                   </div>
                   <div className="stat-info">
                     <div className="stat-label">使用中</div>
-                    <div className="stat-value">{droneStats.usingDrones}</div>
+                    <div className="stat-value">{droneListStats.usingDrones}</div>
                     <div className="stat-unit">架</div>
                   </div>
                 </div>
@@ -1242,7 +1269,7 @@ const ResourceManagement: React.FC = () => {
                   </div>
                   <div className="stat-info">
                     <div className="stat-label">维修中</div>
-                    <div className="stat-value">{droneStats.maintenanceDrones}</div>
+                    <div className="stat-value">{droneListStats.maintenanceDrones}</div>
                     <div className="stat-unit">架</div>
                   </div>
                 </div>
@@ -1721,6 +1748,44 @@ const ResourceManagement: React.FC = () => {
             </div>
           </TabPane>
           <TabPane tab="无人机管理" key="drone">
+            {/* 无人机机队统计卡片 */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: 16 }}>
+              <Card size="small" style={{ borderRadius: 12, borderLeft: '4px solid #667eea' }} bodyStyle={{ padding: '16px 20px' }}>
+                <Statistic title="设备总数" value={droneStats.total} suffix="台" />
+              </Card>
+              <Card size="small" style={{ borderRadius: 12, borderLeft: '4px solid #10b981' }} bodyStyle={{ padding: '16px 20px' }}>
+                <Statistic title="空闲可用" value={droneStats.idle} suffix="台" valueStyle={{ color: '#10b981' }} />
+              </Card>
+              <Card size="small" style={{ borderRadius: 12, borderLeft: '4px solid #3b82f6' }} bodyStyle={{ padding: '16px 20px' }}>
+                <Statistic title="作业中" value={droneStats.working} suffix="台" valueStyle={{ color: '#3b82f6' }} />
+              </Card>
+              <Card size="small" style={{ borderRadius: 12, borderLeft: '4px solid #f59e0b' }} bodyStyle={{ padding: '16px 20px' }}>
+                <Statistic title="维修中" value={droneStats.maintenance} suffix="台" valueStyle={{ color: '#f59e0b' }} />
+              </Card>
+              <Card 
+                size="small" 
+                style={{ 
+                  borderRadius: 12, 
+                  borderLeft: `4px solid ${droneStats.belowSafe ? '#ef4444' : '#10b981'}`,
+                  background: droneStats.belowSafe ? '#fef2f2' : '#f0fdf4',
+                }} 
+                bodyStyle={{ padding: '16px 20px' }}
+              >
+                <Statistic 
+                  title="安全库存" 
+                  value={droneStats.safeStock} 
+                  suffix="台" 
+                  prefix={droneStats.belowSafe ? <WarningOutlined /> : <CheckCircleOutlined />}
+                  valueStyle={{ color: droneStats.belowSafe ? '#ef4444' : '#10b981' }}
+                />
+                <div style={{ fontSize: 12, color: droneStats.belowSafe ? '#ef4444' : '#6b7280', marginTop: 4 }}>
+                  {droneStats.belowSafe 
+                    ? `⚠ 可用数(${droneStats.idle})低于安全库存(${droneStats.safeStock})` 
+                    : `✓ 可用数充足`}
+                </div>
+              </Card>
+            </div>
+
             {/* 搜索和筛选区域 */}
             <div style={{ marginBottom: 16, display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
               <Input

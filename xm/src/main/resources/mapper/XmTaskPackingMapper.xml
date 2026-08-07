@@ -108,7 +108,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="actualWeight != null">#{actualWeight},</if>
             <if test="acceptTime != null">#{acceptTime},</if>
             <if test="startPackingTime != null">#{startPackingTime},</if>
-            <if test="handoverTime != null">#{handoverTime},
+            <if test="handoverTime != null">#{handoverTime},</if>
          </trim>
     </insert>
 

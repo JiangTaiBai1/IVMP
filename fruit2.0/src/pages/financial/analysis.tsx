@@ -215,7 +215,7 @@ const FinancialAnalysisPage = () => {
   const fetchFinancialData = async () => {
     try {
       setLoading(true);
-      
+
       // 获取收入数据
       const incomeResponse = await financeApi.getFinancialLedgerList({
         pageNum: 1,

@@ -100,4 +100,20 @@ public class XmFruitInventoryController extends BaseController
     {
         return toAjax(xmFruitInventoryService.deleteXmFruitInventoryByInventoryIds(inventoryIds));
     }
+
+    /**
+     * 查询安全库存预警列表（REST JSON）
+     * 返回所有当前库存量低于安全库存阈值的库存记录
+     */
+    @PreAuthorize("@ss.hasPermi('fruitinventory:list')")
+    @XmLog(moduleName = "水果库存", businessType = BusinessType.OTHER, content = "查询安全库存预警")
+    @GetMapping("/warning")
+    public AjaxResult warning()
+    {
+        List<XmFruitInventory> list = xmFruitInventoryService.selectXmFruitInventoryList(new XmFruitInventory());
+        // 过滤出库存量低于安全库存的记录
+        list.removeIf(inv -> inv.getFruitQuantity() == null || inv.getSafeStock() == null
+                || inv.getFruitQuantity() >= inv.getSafeStock());
+        return success(list);
+    }
 }

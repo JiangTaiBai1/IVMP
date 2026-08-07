@@ -17,9 +17,11 @@ import com.service.IXmSysUserService;
 import com.utils.DateUtils;
 import com.utils.*;
 import com.utils.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.utils.SecurityUtils;
+import com.utils.IdUtils;
 
 
 /**
@@ -31,8 +33,13 @@ import com.utils.SecurityUtils;
 @Service
 public class XmTaskPlanServiceImpl implements IXmTaskPlanService 
 {
+    private static final Logger log = LoggerFactory.getLogger(XmTaskPlanServiceImpl.class);
+
     @Autowired
     private XmTaskPlanMapper xmTaskPlanMapper;
+
+    @Autowired
+    private IPredictionService predictionService;
 
     /**
      * 查询任务规划
@@ -59,28 +66,50 @@ public class XmTaskPlanServiceImpl implements IXmTaskPlanService
     }
 
     /**
-     * 新增任务规划
-     * 
-     * @param xmTaskPlan 任务规划
-     * @return 结果
+     * 新增任务规划（自动执行资源预测，填充 recommend* 字段）
      */
     @Override
+    @Transactional
     public int insertXmTaskPlan(XmTaskPlan xmTaskPlan)
     {
-        return xmTaskPlanMapper.insertXmTaskPlan(xmTaskPlan);
+        if (xmTaskPlan != null && StringUtils.isBlank(xmTaskPlan.getPlanId())) {
+            xmTaskPlan.setPlanId(IdUtils.fastUUID());
+        }
+        int rows = xmTaskPlanMapper.insertXmTaskPlan(xmTaskPlan);
+
+        // 自动执行资源预测，填充 recommendWorkers/Drones/Trucks/Boxes/Days 等字段
+        if (rows > 0 && xmTaskPlan != null && xmTaskPlan.getEstimatedWeight() != null
+                && xmTaskPlan.getEstimatedWeight().compareTo(BigDecimal.ZERO) > 0) {
+            try {
+                predictionService.predictAndUpdatePlan(xmTaskPlan.getPlanId());
+            } catch (Exception e) {
+                log.error("任务规划插入后自动预测失败 planId={}: {}", xmTaskPlan.getPlanId(), e.getMessage());
+                // 不阻断主流程，预测失败时 recommend* 字段留空即可
+            }
+        }
+        return rows;
     }
 
     /**
-     * 修改任务规划
-     * 
-     * @param xmTaskPlan 任务规划
-     * @return 结果
+     * 修改任务规划（若修改了预估重量，自动重新执行资源预测）
      */
     @Override
+    @Transactional
     public int updateXmTaskPlan(XmTaskPlan xmTaskPlan)
     {
         xmTaskPlan.setUpdateTime(DateUtils.getNowDate());
-        return xmTaskPlanMapper.updateXmTaskPlan(xmTaskPlan);
+        int rows = xmTaskPlanMapper.updateXmTaskPlan(xmTaskPlan);
+
+        // 若修改了预估重量，自动重算推荐值
+        if (rows > 0 && xmTaskPlan != null && xmTaskPlan.getEstimatedWeight() != null
+                && xmTaskPlan.getEstimatedWeight().compareTo(BigDecimal.ZERO) > 0) {
+            try {
+                predictionService.predictAndUpdatePlan(xmTaskPlan.getPlanId());
+            } catch (Exception e) {
+                log.error("任务规划更新后自动预测失败 planId={}: {}", xmTaskPlan.getPlanId(), e.getMessage());
+            }
+        }
+        return rows;
     }
 
     /**

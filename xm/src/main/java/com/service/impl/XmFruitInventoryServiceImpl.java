@@ -104,4 +104,36 @@ public class XmFruitInventoryServiceImpl implements IXmFruitInventoryService
     {
         return xmFruitInventoryMapper.deleteXmFruitInventoryByInventoryId(inventoryId);
     }
+
+    /**
+     * 按来源分果任务ID查询原材料库存
+     */
+    @Override
+    public List<XmFruitInventory> selectBySourceTaskId(String sourceTaskId)
+    {
+        return xmFruitInventoryMapper.selectBySourceTaskId(sourceTaskId);
+    }
+
+    /**
+     * 扣减原材料库存（分果完成后，原材料转移至成品库存）
+     */
+    @Override
+    @Transactional
+    public int deductBySourceTaskId(String sourceTaskId, BigDecimal deductQuantity)
+    {
+        return xmFruitInventoryMapper.deductBySourceTaskId(sourceTaskId, deductQuantity, new Date());
+    }
+
+    @Override
+    public List<XmFruitInventory> selectByFruitType(String fruitType)
+    {
+        return xmFruitInventoryMapper.selectByFruitType(fruitType);
+    }
+
+    @Override
+    @Transactional
+    public int deductByFruitType(String fruitType, BigDecimal deductQuantity)
+    {
+        return xmFruitInventoryMapper.deductByFruitType(fruitType, deductQuantity, new Date());
+    }
 }

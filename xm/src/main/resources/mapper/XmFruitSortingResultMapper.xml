@@ -88,8 +88,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </delete>
 
     <select id="selectByTaskId" parameterType="java.lang.String" resultMap="XmFruitSortingResultResult">
-        select result_id, task_id, fruit_type, batch_no, grade, weight, create_time, update_time
-        from xm_fruit_sorting_result
+        <include refid="selectXmFruitSortingResultVo"/>
         where task_id = #{taskId}
         order by create_time desc
     </select>

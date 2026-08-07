@@ -65,13 +65,14 @@ public class TaskOverdueCheckTask {
             
             for (XmFruitInventory inventory : inventoryList) {
                 if (inventory.getFruitQuantity() != null && inventory.getSafeStock() != null &&
-                    inventory.getFruitQuantity() < inventory.getSafeStock()) {
+                    inventory.getFruitQuantity().compareTo(inventory.getSafeStock()) < 0) {
                     
                     TaskNotificationVo notification = new TaskNotificationVo();
                     notification.setNotificationType("inventory_warning");
                     notification.setInventoryId(inventory.getInventoryId());
                     notification.setFruitName(inventory.getFruitGrade());
                     notification.setCurrentQuantity(inventory.getFruitQuantity().intValue());
+                    notification.setSafeStock(inventory.getSafeStock().intValue());
                     notification.setSafeStock(inventory.getSafeStock());
                     notification.setWarehouseName(inventory.getStorageLocation());
                     notification.setMessage("⚠️ 库存预警: " + inventory.getFruitGrade() + " 当前库存" + 

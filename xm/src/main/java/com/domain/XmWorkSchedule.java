@@ -17,6 +17,9 @@ public class XmWorkSchedule extends BaseEntity
     /** 排班ID */
     private String scheduleId;
 
+    /** 关联规划ID（可选，用于按规划查询排班） */
+    private String planId;
+
     /** 员工ID */
     @Excel(name = "员工ID")
     private String userId;
@@ -69,7 +72,8 @@ public class XmWorkSchedule extends BaseEntity
     {
         this.scheduleId = scheduleId;
     }
-
+    public String getPlanId() { return planId; }
+    public void setPlanId(String planId) { this.planId = planId; }
     public String getUserId()
     {
         return userId;

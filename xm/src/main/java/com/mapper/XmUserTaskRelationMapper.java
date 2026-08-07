@@ -1,6 +1,7 @@
 package com.mapper;
 
 import java.util.List;
+import java.util.Map;
 import com.domain.*;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -62,4 +63,9 @@ public interface XmUserTaskRelationMapper
      * @return 结果
      */
     public int deleteXmUserTaskRelationByIds(Long[] ids);
-}
+    /**
+     * 按人员分组查询任务进度（JOIN xm_task_allocation）
+     * 
+     * @return 人员进度列表（workerId, workerName, totalTasks, completedTasks, totalWeight, avgCompletionRate）
+     */
+    public List<Map<String, Object>> selectProgressByPerson();}

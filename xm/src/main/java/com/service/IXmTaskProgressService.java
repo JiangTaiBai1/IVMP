@@ -51,9 +51,14 @@ public interface IXmTaskProgressService
     public List<XmTaskProgress> selectByUserIdAndTimeRange(String userId, Date startTime, Date endTime);
 
     /**
-     * 计算任务整体进度
+     * 计算任务整体进度（完成率 = 累计重量/目标重量×100）
      */
     public Double calculateTaskProgress(String allocationId);
+
+    /**
+     * 为进度记录填充完成率
+     */
+    public void fillCompletionRate(com.domain.XmTaskProgress progress);
 
     /**
      * 计算区域整体进度

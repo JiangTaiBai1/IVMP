@@ -77,4 +77,20 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{id}
         </foreach>
     </delete>
+
+    <!-- ==================== 进度查询：按人员分组 ==================== -->
+    <select id="selectProgressByPerson" resultType="java.util.Map">
+        SELECT
+            u.user_id AS workerId,
+            u.user_name AS workerName,
+            COUNT(DISTINCT r.task_id) AS totalTasks,
+            SUM(CASE WHEN a.allocation_status = '3' THEN 1 ELSE 0 END) AS completedTasks,
+            COALESCE(SUM(a.actual_progress), 0) AS totalWeight,
+            COALESCE(AVG(a.completion_rate), 0) AS avgCompletionRate
+        FROM xm_user_task_relation r
+        INNER JOIN xm_task_allocation a ON r.task_id = a.allocation_id
+        LEFT JOIN xm_sys_user u ON r.user_id = u.user_id
+        GROUP BY u.user_id, u.user_name
+        ORDER BY totalWeight DESC
+    </select>
 </mapper>

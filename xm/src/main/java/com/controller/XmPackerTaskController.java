@@ -128,10 +128,14 @@ public class XmPackerTaskController extends BaseController {
     public AjaxResult completePacking(@RequestBody Map<String, Object> params) {
         String detailId = (String) params.get("detailId");
         Long boxCount = params.get("boxCount") != null ? Long.valueOf(params.get("boxCount").toString()) : 0L;
-        BigDecimal tapeCount = params.get("tapeCount") != null ? new BigDecimal(params.get("tapeCount").toString()) : BigDecimal.ZERO;
-        Long foamNetCount = params.get("foamNetCount") != null ? Long.valueOf(params.get("foamNetCount").toString()) : 0L;
+        BigDecimal tapeCount = params.get("tapeCount") != null ? new BigDecimal(params.get("tapeCount").toString())
+                : BigDecimal.ZERO;
+        Long foamNetCount = params.get("foamNetCount") != null ? Long.valueOf(params.get("foamNetCount").toString())
+                : 0L;
         Long labelCount = params.get("labelCount") != null ? Long.valueOf(params.get("labelCount").toString()) : 0L;
-        BigDecimal actualWeight = params.get("actualWeight") != null ? new BigDecimal(params.get("actualWeight").toString()) : BigDecimal.ZERO;
+        BigDecimal actualWeight = params.get("actualWeight") != null
+                ? new BigDecimal(params.get("actualWeight").toString())
+                : BigDecimal.ZERO;
 
         if (StringUtils.isBlank(detailId)) {
             return error("任务ID不能为空");
@@ -217,7 +221,7 @@ public class XmPackerTaskController extends BaseController {
     @PreAuthorize("isAuthenticated()")
     public AjaxResult requestReplenish(@RequestBody Map<String, Object> params) {
         String consumableType = (String) params.get("consumableType");
-        Long requestQuantity = Long.valueOf(params.get("requestQuantity").toString());
+        java.math.BigDecimal requestQuantity = new java.math.BigDecimal(params.get("requestQuantity").toString());
         String reason = (String) params.get("reason");
 
         // 写入耗材补货申请表
@@ -225,7 +229,7 @@ public class XmPackerTaskController extends BaseController {
         replenish.setApplyId(com.utils.IdUtils.fastUUID());
         replenish.setApplicantId(SecurityUtils.getUsername());
         replenish.setConsumableType(consumableType);
-        replenish.setApplyQuantity(requestQuantity.intValue());
+        replenish.setApplyQuantity(requestQuantity);
         replenish.setApplyReason(reason);
         replenish.setApplyTime(new Date());
         replenish.setStatus("待处理");
@@ -248,8 +252,10 @@ public class XmPackerTaskController extends BaseController {
         List<XmTaskPacking> allTasks = xmTaskPackingService.selectXmTaskPackingList(query);
         java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyy-MM-dd");
         String today = sdf.format(new Date());
-        long todayCount = allTasks.stream().filter(t -> t.getCreateTime() != null && today.equals(sdf.format(t.getCreateTime()))).count();
-        long completedCount = allTasks.stream().filter(t -> "3".equals(t.getPackingStatus()) || "4".equals(t.getPackingStatus())).count();
+        long todayCount = allTasks.stream()
+                .filter(t -> t.getCreateTime() != null && today.equals(sdf.format(t.getCreateTime()))).count();
+        long completedCount = allTasks.stream()
+                .filter(t -> "3".equals(t.getPackingStatus()) || "4".equals(t.getPackingStatus())).count();
         long totalBoxes = allTasks.stream().mapToLong(t -> t.getBoxCount() != null ? t.getBoxCount() : 0).sum();
         Map<String, Object> result = new HashMap<>();
         result.put("todayTasks", todayCount);
@@ -276,7 +282,7 @@ public class XmPackerTaskController extends BaseController {
                     consumeQty = labelCount != null ? labelCount : 0L;
                 }
                 if (consumeQty > 0 && inventory.getConsumableQuantity() != null) {
-                    int newQty = Math.max(0, inventory.getConsumableQuantity() - consumeQty.intValue());
+                    long newQty = Math.max(0L, inventory.getConsumableQuantity() - consumeQty);
                     inventory.setConsumableQuantity(newQty);
                     inventory.setUpdateTime(new Date());
                     xmConsumableInventoryService.updateXmConsumableInventory(inventory);

@@ -3,6 +3,7 @@ package com.service;
 import com.domain.XmTaskAllocation;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * 任务分配Service接口
@@ -58,4 +59,16 @@ public interface IXmTaskAllocationService
      * 完成任务
      */
     public int completeTask(String allocationId);
+
+    /**
+     * 按设备（无人机）分组查询任务进度（动态数据）
+     * JOIN xm_task_harvesting 获取 drone_id
+     */
+    public List<Map<String, Object>> selectProgressByDevice();
+
+    /**
+     * 实时进度动态数据聚合
+     * LEFT JOIN xm_task_progress 获取最新上报的阶段数据
+     */
+    public List<Map<String, Object>> selectRealtimeProgressAggregation();
 }

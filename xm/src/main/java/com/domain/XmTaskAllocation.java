@@ -76,24 +76,10 @@ public class XmTaskAllocation extends BaseEntity
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date endTime;
     
-    /** 采摘工名单 */
-    private String harvesterList;
-    
-    /** 搬运工名单 */
-    private String porterList;
-    
-    /** 无人机操作员名单 */
-    private String droneOperatorList;
-    
-    /** 司机名单 */
-    private String driverList;
-    
-    /** 无人机编号 */
-    private String droneCodes;
-    
-    /** 车辆编号 */
-    private String vehicleCodes;
-    
+    // harvester_list / porter_list / drone_operator_list / driver_list /
+    // drone_codes / vehicle_codes 已移除——这些 TEXT 字段从未被写入或读取。
+    // 人员-任务关系由 xm_user_task_relation 表实现（有外键约束、可精确查询）。
+
     /** 实际进度（斤） */
     private Double actualProgress;
     
@@ -238,24 +224,6 @@ public class XmTaskAllocation extends BaseEntity
     public Date getEndTime() { return endTime; }
     public void setEndTime(Date endTime) { this.endTime = endTime; }
     
-    public String getHarvesterList() { return harvesterList; }
-    public void setHarvesterList(String harvesterList) { this.harvesterList = harvesterList; }
-    
-    public String getPorterList() { return porterList; }
-    public void setPorterList(String porterList) { this.porterList = porterList; }
-    
-    public String getDroneOperatorList() { return droneOperatorList; }
-    public void setDroneOperatorList(String droneOperatorList) { this.droneOperatorList = droneOperatorList; }
-    
-    public String getDriverList() { return driverList; }
-    public void setDriverList(String driverList) { this.driverList = driverList; }
-    
-    public String getDroneCodes() { return droneCodes; }
-    public void setDroneCodes(String droneCodes) { this.droneCodes = droneCodes; }
-    
-    public String getVehicleCodes() { return vehicleCodes; }
-    public void setVehicleCodes(String vehicleCodes) { this.vehicleCodes = vehicleCodes; }
-    
     public Double getActualProgress() { return actualProgress; }
     public void setActualProgress(Double actualProgress) { this.actualProgress = actualProgress; }
     
@@ -286,12 +254,6 @@ public class XmTaskAllocation extends BaseEntity
             .append("startTime", getStartTime())
             .append("endTime", getEndTime())
             .append("estimatedCompleteTime", getEstimatedCompleteTime())
-            .append("harvesterList", getHarvesterList())
-            .append("porterList", getPorterList())
-            .append("droneOperatorList", getDroneOperatorList())
-            .append("driverList", getDriverList())
-            .append("droneCodes", getDroneCodes())
-            .append("vehicleCodes", getVehicleCodes())
             .append("actualProgress", getActualProgress())
             .append("completionRate", getCompletionRate())
             .append("badFruitRate", getBadFruitRate())

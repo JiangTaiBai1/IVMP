@@ -86,4 +86,13 @@ public interface IXmSysUserService
 
 
     public XmLoginResponse login(String account, String password);
+
+    /**
+     * 重置用户密码
+     * 生成随机安全密码，BCrypt 加密后更新数据库，返回明文密码（仅此一次）
+     * 
+     * @param userId 系统用户主键
+     * @return 新的明文密码
+     */
+    public String resetPassword(String userId);
 }

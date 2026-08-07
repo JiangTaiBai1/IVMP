@@ -3,53 +3,82 @@ package com.utils;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.security.SecureRandom;
+import java.util.Base64;
 
+/**
+ * 用户密码初始化工具（一次性运维脚本）
+ * <p>
+ * 安全设计：
+ * 1. 数据库凭据统一从 application.yml 读取，不硬编码任何密码/URL
+ * 2. 生产部署时可通过环境变量覆盖（SPRING_DATASOURCE_*）
+ * 3. 不再使用固定默认密码，改为每人独立随机安全密码
+ * 4. 随机密码通过控制台输出，请运维人员妥善记录并分发给用户
+ * </p>
+ *
+ * <p>用法：在 application.yml 中确保 spring.datasource 配置正确，然后直接运行</p>
+ */
 public class UpdatePasswordsUtil {
 
-    private static final String DB_URL = "jdbc:mysql://localhost:3308/mydb2?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8";
-    private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = "123456";
+    private static final SecureRandom RANDOM = new SecureRandom();
+
+    /**
+     * 生成随机安全密码（12位，含大小写字母+数字）
+     */
+    private static String generateSecurePassword() {
+        byte[] bytes = new byte[9]; // 9 bytes → 12 Base64 chars (no padding)
+        RANDOM.nextBytes(bytes);
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+    }
 
     public static void main(String[] args) {
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD)) {
-            System.out.println("========== 开始更新用户密码 ==========");
+        String dbUrl = YamlConfigLoader.getRequired("spring.datasource.url");
+        String dbUser = YamlConfigLoader.getRequired("spring.datasource.username");
+        String dbPassword = YamlConfigLoader.getRequired("spring.datasource.password");
 
-            updatePassword(conn, "admin", "admin123");
-            updatePassword(conn, "harvest", "harvest123");
-            updatePassword(conn, "finance", "finance123");
+        try (Connection conn = DriverManager.getConnection(dbUrl, dbUser, dbPassword)) {
+            System.out.println("========== 开始更新用户密码（随机安全密码） ==========");
+            System.out.println();
 
-            updatePassword(conn, "h101", "123456");
-            updatePassword(conn, "h102", "123456");
-            updatePassword(conn, "h103", "123456");
-            updatePassword(conn, "h104", "123456");
+            // 管理员账号：生成独立随机密码
+            String adminPwd = generateSecurePassword();
+            updatePassword(conn, "admin", adminPwd);
 
-            updatePassword(conn, "d101", "123456");
-            updatePassword(conn, "d102", "123456");
+            String harvestPwd = generateSecurePassword();
+            updatePassword(conn, "harvest", harvestPwd);
 
-            updatePassword(conn, "s101", "123456");
-            updatePassword(conn, "s102", "123456");
+            String financePwd = generateSecurePassword();
+            updatePassword(conn, "finance", financePwd);
 
-            updatePassword(conn, "p101", "123456");
-            updatePassword(conn, "p102", "123456");
+            // 一线员工：每人独立随机密码
+            String[] accounts = {
+                "h101", "h102", "h103", "h104",  // 采摘工
+                "d101", "d102",                    // 无人机操作员
+                "s101", "s102",                    // 分果员
+                "p101", "p102",                    // 打包工
+                "t101", "t102",                    // 搬运工
+                "v101", "v102"                     // 司机
+            };
+            java.util.Map<String, String> pwdMap = new java.util.LinkedHashMap<>();
+            for (String account : accounts) {
+                String pwd = generateSecurePassword();
+                updatePassword(conn, account, pwd);
+                pwdMap.put(account, pwd);
+            }
 
-            updatePassword(conn, "t101", "123456");
-            updatePassword(conn, "t102", "123456");
-
-            updatePassword(conn, "v101", "123456");
-            updatePassword(conn, "v102", "123456");
-
+            System.out.println();
             System.out.println("========== 密码更新完成 ==========");
             System.out.println();
-            System.out.println("可用账号:");
-            System.out.println("  admin / admin123");
-            System.out.println("  harvest / harvest123");
-            System.out.println("  finance / finance123");
-            System.out.println("  h101/h102/h103/h104 / 123456");
-            System.out.println("  d101/d102 / 123456");
-            System.out.println("  s101/s102 / 123456");
-            System.out.println("  p101/p102 / 123456");
-            System.out.println("  t101/t102 / 123456");
-            System.out.println("  v101/v102 / 123456");
+            System.out.println("⚠ 请妥善保管以下密码（密码区分大小写）：");
+            System.out.println();
+            System.out.printf("  %-10s : %s%n", "admin", adminPwd);
+            System.out.printf("  %-10s : %s%n", "harvest", harvestPwd);
+            System.out.printf("  %-10s : %s%n", "finance", financePwd);
+            for (java.util.Map.Entry<String, String> entry : pwdMap.entrySet()) {
+                System.out.printf("  %-10s : %s%n", entry.getKey(), entry.getValue());
+            }
+            System.out.println();
+            System.out.println("⚠ 用户首次登录后建议立即修改密码。");
 
         } catch (Exception e) {
             e.printStackTrace();

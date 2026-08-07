@@ -410,6 +410,15 @@ export function deleteDevice(droneIds: string) {
   return request.delete(`/device/${droneIds}`);
 }
 
+/**
+ * 获取无人机机队统计
+ * GET /xm/device/stats
+ * 返回: {total, idle, working, maintenance, other, safeStock, belowSafe}
+ */
+export function getDroneStats() {
+  return request.get("/device/stats");
+}
+
 // ==================== 车辆资源相关 ====================
 
 /**
@@ -714,6 +723,7 @@ export default {
   createDevice,
   updateDevice,
   deleteDevice,
+  getDroneStats,
   // 车辆资源
   getFactoryVehicleList,
   getPlantVehicleList,

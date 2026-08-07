@@ -52,7 +52,16 @@ public class XmFruitSortingTask extends BaseEntity
     /** 分果阶段：1-大小分类，2-品质分类 */
     private String sortPhase;
     
-    /** 分配状态：0-待接单，1-已接单，2-已拒单 */
+    /**
+     * 任务生命周期状态：0-待分配，1-进行中，2-待确认，3-已完成，4-逾期。
+     * 与 assignStatus 正交：sortStatus 管任务进度，assignStatus 管人员响应。
+     */
+    private String sortStatus;
+
+    /**
+     * 分配确认状态：0-待接单，1-已接单，2-已拒单。
+     * 与 sortStatus 正交：assignStatus 管人员是否接受任务，sortStatus 管任务执行进度。
+     */
     private String assignStatus;
     
     /** 拒单原因 */

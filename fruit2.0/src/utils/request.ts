@@ -98,15 +98,17 @@ function resolveBaseUrl(): string {
     return '/prod-api';
   }
 
-  // 生产环境
+  // 生产环境：必须配置 VITE_APP_BACKEND_URL，否则报错
   const envUrl = getEnvBackendUrl();
   if (envUrl) {
     console.log('[request] 生产环境 → VITE_APP_BACKEND_URL：', envUrl);
     return envUrl;
   }
 
-  console.warn('[request] 回退到默认远程地址 http://47.108.159.202/prod-api');
-  return 'http://47.108.159.202/prod-api';
+  console.error('[request] 未配置 VITE_APP_BACKEND_URL！请在 .env.production 中设置后端地址。');
+  console.error('[request] 示例：VITE_APP_BACKEND_URL=http://your-server:8080/prod-api');
+  // 开发阶段回退到相对路径（依赖 proxy），生产构建时应确保已配置
+  return '/prod-api';
 }
 
 // 创建 axios 实例，baseURL 由 resolveBaseUrl 决定（支持运行时切换）

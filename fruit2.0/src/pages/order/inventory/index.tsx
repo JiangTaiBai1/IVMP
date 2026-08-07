@@ -48,6 +48,11 @@ const InventoryManagement: React.FC = () => {
       consumableType: '',
       uploadUserId: '',
     },
+    finished: {
+      fruitType: '',
+      grade: '',
+      batchNo: '',
+    },
   });
   const [searchForm] = Form.useForm();
   const [editForm] = Form.useForm();
@@ -172,6 +177,10 @@ const InventoryManagement: React.FC = () => {
           deleteApi = baseApi.deleteUsage;
           idField = 'usageId';
           break;
+        case 'finished':
+          deleteApi = baseApi.deleteFinishedInventory;
+          idField = 'id';
+          break;
         default:
           return;
       }
@@ -208,6 +217,9 @@ const InventoryManagement: React.FC = () => {
         case 'usage':
           deleteApi = baseApi.deleteUsage;
           break;
+        case 'finished':
+          deleteApi = baseApi.deleteFinishedInventory;
+          break;
         default:
           return;
       }
@@ -240,6 +252,9 @@ const InventoryManagement: React.FC = () => {
           break;
         case 'usage':
           updateApi = baseApi.updateUsage;
+          break;
+        case 'finished':
+          updateApi = baseApi.updateFinishedInventory;
           break;
         default:
           return;
@@ -291,6 +306,9 @@ const InventoryManagement: React.FC = () => {
         case 'usage':
           addApi = baseApi.addUsage;
           newValues.usageId = generateId();
+          break;
+        case 'finished':
+          addApi = baseApi.addFinishedInventory;
           break;
         default:
           return;
@@ -415,7 +433,7 @@ const InventoryManagement: React.FC = () => {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `${activeTabKey === 'fruit' ? '果品库存' : activeTabKey === 'loss' ? '损耗记录' : activeTabKey === 'replenish' ? '补货申请' : '耗材使用记录'}_${new Date().getTime()}.xlsx`;
+      link.download = `${activeTabKey === 'fruit' ? '果品库存' : activeTabKey === 'loss' ? '损耗记录' : activeTabKey === 'replenish' ? '补货申请' : activeTabKey === 'finished' ? '成品库存' : '耗材使用记录'}_${new Date().getTime()}.xlsx`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -425,6 +443,121 @@ const InventoryManagement: React.FC = () => {
     } catch (error) {
       console.error('导出失败:', error);
       message.error('导出失败');
+    }
+  };
+
+  // 成品库存列定义
+  const finishedColumns: ProColumns<any>[] = [
+    {
+      title: 'ID',
+      dataIndex: 'id',
+      width: 80,
+      ellipsis: true,
+    },
+    {
+      title: '产品名称',
+      dataIndex: 'productName',
+      width: 150,
+      ellipsis: true,
+    },
+    {
+      title: '水果类型',
+      dataIndex: 'fruitType',
+      width: 100,
+      valueType: 'select',
+      valueEnum: {
+        '苹果': { text: '苹果' },
+        '梨': { text: '梨' },
+        '桃子': { text: '桃子' },
+        '葡萄': { text: '葡萄' },
+        '柑橘': { text: '柑橘' },
+      },
+    },
+    {
+      title: '品质等级',
+      dataIndex: 'grade',
+      width: 80,
+      render: (_: any, record: any) => {
+        const colorMap: Record<string, string> = {
+          '特级': '#f50',
+          '一级': '#2db7f5',
+          '二级': '#87d068',
+        };
+        return <Tag color={colorMap[record.grade] || 'default'}>{record.grade || '-'}</Tag>;
+      },
+    },
+    {
+      title: '数量(kg)',
+      dataIndex: 'quantity',
+      width: 100,
+      align: 'right',
+    },
+    {
+      title: '单位',
+      dataIndex: 'unit',
+      width: 60,
+    },
+    {
+      title: '批次号',
+      dataIndex: 'batchNo',
+      width: 120,
+      ellipsis: true,
+    },
+    {
+      title: '关联任务ID',
+      dataIndex: 'taskId',
+      width: 120,
+      ellipsis: true,
+    },
+    {
+      title: '创建时间',
+      dataIndex: 'createTime',
+      width: 160,
+      valueType: 'dateTime',
+    },
+    {
+      title: '操作',
+      valueType: 'option',
+      width: 160,
+      render: (_: any, record: any) => [
+        <a key="view" onClick={() => handleView(record)}>查看</a>,
+        <a key="edit" onClick={() => handleEdit(record)}>编辑</a>,
+        <Popconfirm
+          key="delete"
+          title="确定要删除这条记录吗？"
+          onConfirm={() => handleDelete(record)}
+          okText="确定"
+          cancelText="取消"
+        >
+          <a style={{ color: 'red' }}>删除</a>
+        </Popconfirm>,
+      ],
+    },
+  ];
+
+  // 成品库存请求函数
+  const finishedRequest = async (params: any) => {
+    const { current, pageSize } = params;
+    try {
+      const queryParams = {
+        ...queryForm.finished,
+        pageNum: current,
+        pageSize: pageSize,
+      };
+      const res = await baseApi.getFinishedInventoryList(queryParams);
+      return {
+        data: res.rows || [],
+        total: res.total || 0,
+        success: true,
+      };
+    } catch (error) {
+      console.error('获取成品库存失败:', error);
+      message.error('获取成品库存失败');
+      return {
+        data: [],
+        total: 0,
+        success: false,
+      };
     }
   };
 
@@ -657,9 +790,9 @@ const InventoryManagement: React.FC = () => {
       render: (_: any, record: any) => [
         <a key="view" onClick={() => handleView(record)}>查看</a>,
         <a key="edit" onClick={() => handleEdit(record)}>编辑</a>,
-        {(!record.auditStatus || record.auditStatus === '0') && (
-          <a key="audit" style={{ color: '#1890ff' }} onClick={() => handleAudit(record)}>审核</a>
-        )},
+        ...(!record.auditStatus || record.auditStatus === '0'
+          ? [<a key="audit" style={{ color: '#1890ff' }} onClick={() => handleAudit(record)}>审核</a>]
+          : []),
         <Popconfirm
           title="确定要删除这条记录吗？"
           onConfirm={() => handleDelete(record)}
@@ -1436,12 +1569,97 @@ const InventoryManagement: React.FC = () => {
               }}
             />
           </Tabs.TabPane>
+
+          <Tabs.TabPane tab="成品库存" key="finished">
+            <Form form={searchForm} layout="vertical">
+              <Row gutter={16} align="middle">
+                <Col xs={24} sm={12} md={8} lg={4}>
+                  <Form.Item name="fruitType" label="水果类型" style={{ marginBottom: 8 }}>
+                    <Select allowClear placeholder="请选择水果类型">
+                      <Option value="苹果">苹果</Option>
+                      <Option value="梨">梨</Option>
+                      <Option value="桃子">桃子</Option>
+                      <Option value="葡萄">葡萄</Option>
+                      <Option value="柑橘">柑橘</Option>
+                    </Select>
+                  </Form.Item>
+                </Col>
+                <Col xs={24} sm={12} md={8} lg={4}>
+                  <Form.Item name="grade" label="品质等级" style={{ marginBottom: 8 }}>
+                    <Select allowClear placeholder="请选择等级">
+                      <Option value="特级">特级</Option>
+                      <Option value="一级">一级</Option>
+                      <Option value="二级">二级</Option>
+                    </Select>
+                  </Form.Item>
+                </Col>
+                <Col xs={24} sm={12} md={8} lg={4}>
+                  <Form.Item name="batchNo" label="批次号" style={{ marginBottom: 8 }}>
+                    <Input placeholder="请输入批次号" allowClear />
+                  </Form.Item>
+                </Col>
+                <Col xs={24} sm={12} md={8} lg={4}>
+                  <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
+                    <Button type="primary" onClick={handleSearch}>搜索</Button>
+                    <Button onClick={handleReset}>重置</Button>
+                  </div>
+                </Col>
+              </Row>
+            </Form>
+
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12, gap: 12, flexWrap: 'wrap' }}>
+              <Space>
+                <Button type="primary" icon={<PlusOutlined />} onClick={handleAdd}>
+                  新增库存
+                </Button>
+                <Popconfirm
+                  title="确定要删除选中的记录吗？"
+                  onConfirm={handleBatchDelete}
+                  okText="确定"
+                  cancelText="取消"
+                >
+                  <Button danger disabled={selectedRowKeys.length === 0}>
+                    批量删除 {selectedRowKeys.length > 0 && `(${selectedRowKeys.length})`}
+                  </Button>
+                </Popconfirm>
+              </Space>
+              <Space>
+                <Button icon={<ReloadOutlined />} onClick={refreshList}>刷新</Button>
+                <Button icon={<DownloadOutlined />} onClick={handleExport}>导出</Button>
+              </Space>
+            </div>
+
+            <ProTable
+              actionRef={actionRef}
+              rowKey="id"
+              headerTitle="成品库存列表"
+              columns={finishedColumns}
+              search={false}
+              toolBarRender={false}
+              request={finishedRequest}
+              pagination={{ pageSize: 10, showSizeChanger: true }}
+              tableLayout="fixed"
+              scroll={{ x: 'max-content' }}
+              rowSelection={{
+                selectedRowKeys,
+                onChange: setSelectedRowKeys,
+              }}
+              tableAlertRender={({ selectedRowKeys }) => {
+                if (selectedRowKeys.length > 0) {
+                  return <div style={{ padding: '8px 16px', backgroundColor: '#f6ffed', border: '1px solid #b7eb8f', borderRadius: '4px' }}>
+                    {selectedRowKeys.length} 条记录已选择
+                  </div>;
+                }
+                return null;
+              }}
+            />
+          </Tabs.TabPane>
         </Tabs>
       </Card>
 
       {/* 查看模态框 */}
       <Modal
-        title={`查看${activeTabKey === 'fruit' ? '果品库存' : activeTabKey === 'loss' ? '损耗记录' : activeTabKey === 'replenish' ? '补货申请' : '耗材使用记录'}`}
+        title={`查看${activeTabKey === 'fruit' ? '果品库存' : activeTabKey === 'loss' ? '损耗记录' : activeTabKey === 'replenish' ? '补货申请' : activeTabKey === 'finished' ? '成品库存' : '耗材使用记录'}`}
         open={viewModalVisible}
         onCancel={() => setViewModalVisible(false)}
         footer={[
@@ -1512,7 +1730,7 @@ const InventoryManagement: React.FC = () => {
 
       {/* 新增模态框 */}
       <Modal
-        title={`新增${activeTabKey === 'fruit' ? '果品库存' : activeTabKey === 'loss' ? '损耗记录' : activeTabKey === 'replenish' ? '补货申请' : '耗材使用记录'}`}
+        title={`新增${activeTabKey === 'fruit' ? '果品库存' : activeTabKey === 'loss' ? '损耗记录' : activeTabKey === 'replenish' ? '补货申请' : activeTabKey === 'finished' ? '成品库存' : '耗材使用记录'}`}
         open={addModalVisible}
         onCancel={() => setAddModalVisible(false)}
         footer={[
@@ -1706,7 +1924,7 @@ const InventoryManagement: React.FC = () => {
 
       {/* 编辑模态框 */}
       <Modal
-        title={`编辑${activeTabKey === 'fruit' ? '果品库存' : activeTabKey === 'loss' ? '损耗记录' : activeTabKey === 'replenish' ? '补货申请' : '耗材使用记录'}`}
+        title={`编辑${activeTabKey === 'fruit' ? '果品库存' : activeTabKey === 'loss' ? '损耗记录' : activeTabKey === 'replenish' ? '补货申请' : activeTabKey === 'finished' ? '成品库存' : '耗材使用记录'}`}
         open={editModalVisible}
         onCancel={() => setEditModalVisible(false)}
         footer={[

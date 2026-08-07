@@ -22,8 +22,7 @@ import com.service.IXmProductService;
  * @date 2026-04-30
  */
 @Service
-public class XmProductServiceImpl implements IXmProductService 
-{
+public class XmProductServiceImpl implements IXmProductService {
     @Autowired
     private XmProductMapper xmProductMapper;
 
@@ -37,8 +36,7 @@ public class XmProductServiceImpl implements IXmProductService
      * @return 商品
      */
     @Override
-    public XmProduct selectXmProductById(Long id)
-    {
+    public XmProduct selectXmProductById(Long id) {
         XmProduct product = xmProductMapper.selectXmProductById(id);
         if (product != null && product.getGrade() != null) {
             // 查询可用库存
@@ -55,8 +53,7 @@ public class XmProductServiceImpl implements IXmProductService
      * @return 商品
      */
     @Override
-    public XmProduct selectXmProductByCode(String productCode)
-    {
+    public XmProduct selectXmProductByCode(String productCode) {
         return xmProductMapper.selectXmProductByCode(productCode);
     }
 
@@ -67,8 +64,7 @@ public class XmProductServiceImpl implements IXmProductService
      * @return 商品
      */
     @Override
-    public List<XmProduct> selectXmProductList(XmProduct xmProduct)
-    {
+    public List<XmProduct> selectXmProductList(XmProduct xmProduct) {
         List<XmProduct> list = xmProductMapper.selectXmProductList(xmProduct);
         // 批量查询库存信息
         for (XmProduct product : list) {
@@ -87,11 +83,15 @@ public class XmProductServiceImpl implements IXmProductService
      * @return 结果
      */
     @Override
-    public int insertXmProduct(XmProduct xmProduct)
-    {
+    public int insertXmProduct(XmProduct xmProduct) {
         // 检查商品编码唯一性
         if (!checkProductCodeUnique(xmProduct.getProductCode(), null)) {
             throw new ServiceException("商品编码已存在：" + xmProduct.getProductCode());
+        }
+
+        // 如果直接上架（status=1），校验库存
+        if ("1".equals(xmProduct.getStatus())) {
+            validateStockForOnShelf(xmProduct.getName(), xmProduct.getGrade());
         }
 
         // 设置创建信息
@@ -114,11 +114,19 @@ public class XmProductServiceImpl implements IXmProductService
      * @return 结果
      */
     @Override
-    public int updateXmProduct(XmProduct xmProduct)
-    {
+    public int updateXmProduct(XmProduct xmProduct) {
         // 检查商品编码唯一性
         if (!checkProductCodeUnique(xmProduct.getProductCode(), xmProduct.getId())) {
             throw new ServiceException("商品编码已存在：" + xmProduct.getProductCode());
+        }
+
+        // 如果从非上架状态改为上架，校验库存
+        if ("1".equals(xmProduct.getStatus())) {
+            XmProduct existing = xmProductMapper.selectXmProductById(xmProduct.getId());
+            if (existing != null && !"1".equals(existing.getStatus())) {
+                validateStockForOnShelf(xmProduct.getName() != null ? xmProduct.getName() : existing.getName(),
+                        xmProduct.getGrade() != null ? xmProduct.getGrade() : existing.getGrade());
+            }
         }
 
         // 设置更新信息
@@ -129,14 +137,26 @@ public class XmProductServiceImpl implements IXmProductService
     }
 
     /**
+     * 校验上架所需库存
+     */
+    private void validateStockForOnShelf(String productName, String grade) {
+        if (grade == null || grade.isEmpty()) {
+            throw new ServiceException("上架商品必须设置等级");
+        }
+        BigDecimal availableStock = getAvailableStockByGrade(grade);
+        if (availableStock == null || availableStock.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new ServiceException("商品【" + productName + "】对应等级【" + grade + "】库存不足，无法上架");
+        }
+    }
+
+    /**
      * 批量删除商品
      * 
      * @param ids 需要删除的商品主键
      * @return 结果
      */
     @Override
-    public int deleteXmProductByIds(Long[] ids)
-    {
+    public int deleteXmProductByIds(Long[] ids) {
         // TODO: 检查商品是否已产生订单，如有订单则不允许删除
         return xmProductMapper.deleteXmProductByIds(ids);
     }
@@ -148,8 +168,7 @@ public class XmProductServiceImpl implements IXmProductService
      * @return 结果
      */
     @Override
-    public int deleteXmProductById(Long id)
-    {
+    public int deleteXmProductById(Long id) {
         // TODO: 检查商品是否已产生订单，如有订单则不允许删除
         return xmProductMapper.deleteXmProductById(id);
     }
@@ -161,15 +180,15 @@ public class XmProductServiceImpl implements IXmProductService
      * @return 结果
      */
     @Override
-    public int batchOnShelf(Long[] ids)
-    {
+    public int batchOnShelf(Long[] ids) {
         // 检查库存是否充足
         for (Long id : ids) {
             XmProduct product = xmProductMapper.selectXmProductById(id);
             if (product != null) {
                 BigDecimal availableStock = getAvailableStockByGrade(product.getGrade());
                 if (availableStock == null || availableStock.compareTo(BigDecimal.ZERO) <= 0) {
-                    throw new ServiceException("商品【" + product.getName() + "】对应等级【" + product.getGrade() + "】库存不足，无法上架");
+                    throw new ServiceException(
+                            "商品【" + product.getName() + "】对应等级【" + product.getGrade() + "】库存不足，无法上架");
                 }
             }
         }
@@ -183,21 +202,19 @@ public class XmProductServiceImpl implements IXmProductService
      * @return 结果
      */
     @Override
-    public int batchOffShelf(Long[] ids)
-    {
+    public int batchOffShelf(Long[] ids) {
         return xmProductMapper.batchUpdateStatus(ids, 2);
     }
 
     /**
      * 批量调整价格
      * 
-     * @param ids 商品ID列表
+     * @param ids             商品ID列表
      * @param priceAdjustRate 价格调整比例
      * @return 结果
      */
     @Override
-    public int batchAdjustPrice(Long[] ids, BigDecimal priceAdjustRate)
-    {
+    public int batchAdjustPrice(Long[] ids, BigDecimal priceAdjustRate) {
         if (priceAdjustRate == null || priceAdjustRate.compareTo(BigDecimal.ZERO) <= 0) {
             throw new ServiceException("价格调整比例必须大于0");
         }
@@ -207,13 +224,12 @@ public class XmProductServiceImpl implements IXmProductService
     /**
      * 更新商品销售数量
      * 
-     * @param id 商品ID
+     * @param id       商品ID
      * @param quantity 增加的数量
      * @return 结果
      */
     @Override
-    public int updateSalesCount(Long id, Integer quantity)
-    {
+    public int updateSalesCount(Long id, Integer quantity) {
         return xmProductMapper.updateSalesCount(id, quantity);
     }
 
@@ -221,12 +237,11 @@ public class XmProductServiceImpl implements IXmProductService
      * 检查商品编码是否唯一
      * 
      * @param productCode 商品编码
-     * @param id 商品ID
+     * @param id          商品ID
      * @return true-唯一，false-不唯一
      */
     @Override
-    public boolean checkProductCodeUnique(String productCode, Long id)
-    {
+    public boolean checkProductCodeUnique(String productCode, Long id) {
         int count = xmProductMapper.checkProductCodeUnique(productCode, id);
         return count == 0;
     }
@@ -237,20 +252,19 @@ public class XmProductServiceImpl implements IXmProductService
      * @return 商品编码
      */
     @Override
-    public String generateProductCode()
-    {
+    public String generateProductCode() {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd");
         String dateStr = sdf.format(new Date());
-        
+
         // 查询今天已有的商品数量
         XmProduct query = new XmProduct();
         List<XmProduct> list = xmProductMapper.selectXmProductList(query);
-        
+
         // 过滤今天创建的商品
         long todayCount = list.stream()
-            .filter(p -> p.getProductCode() != null && p.getProductCode().startsWith("P-" + dateStr))
-            .count();
-        
+                .filter(p -> p.getProductCode() != null && p.getProductCode().startsWith("P-" + dateStr))
+                .count();
+
         // 生成新编码
         String sequence = String.format("%03d", todayCount + 1);
         return "P-" + dateStr + "-" + sequence;
@@ -263,8 +277,7 @@ public class XmProductServiceImpl implements IXmProductService
      * @return 可用库存（kg）
      */
     @Override
-    public BigDecimal getAvailableStockByGrade(String grade)
-    {
+    public BigDecimal getAvailableStockByGrade(String grade) {
         if (grade == null || grade.isEmpty()) {
             return BigDecimal.ZERO;
         }
@@ -272,7 +285,8 @@ public class XmProductServiceImpl implements IXmProductService
         // 查询成品库存
         FinishedProductInventory query = new FinishedProductInventory();
         query.setGrade(grade);
-        List<FinishedProductInventory> inventoryList = finishedProductInventoryMapper.selectFinishedProductInventoryList(query);
+        List<FinishedProductInventory> inventoryList = finishedProductInventoryMapper
+                .selectFinishedProductInventoryList(query);
 
         // 计算总库存
         BigDecimal totalStock = BigDecimal.ZERO;

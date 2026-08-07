@@ -14,8 +14,7 @@ import {
   Divider,
 } from 'antd';
 import { SyncOutlined, SaveOutlined, CheckCircleOutlined } from '@ant-design/icons';
-import React, { useState, useEffect } from 'react';
-import { services } from '@/services/order';
+import React, { useState } from 'react';
 
 interface SyncConfigModalProps {
   visible: boolean;
@@ -28,32 +27,15 @@ const SyncConfigModal: React.FC<SyncConfigModalProps> = ({
 }) => {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
-  const [testing, setTesting] = useState(false);
   const [activeTab, setActiveTab] = useState<API.OrderPlatform>('TAOBAO');
-
-  useEffect(() => {
-    if (visible) {
-      loadConfig(activeTab);
-    }
-  }, [visible, activeTab]);
-
-  const loadConfig = async (platform: API.OrderPlatform) => {
-    try {
-      const response = await services.OrderController.getSyncConfig({ platform });
-      if (response.data) {
-        form.setFieldsValue(response.data);
-      }
-    } catch (error) {
-      console.error('Failed to load sync config:', error);
-    }
-  };
 
   const handleSave = async () => {
     try {
       const values = await form.validateFields();
       setLoading(true);
-      await services.OrderController.updateSyncConfig(values);
-      message.success('同步配置保存成功');
+      // 平台同步配置功能后端暂未实现，保留UI等待后续对接
+      message.info('平台同步功能开发中');
+      console.log('Sync config values:', values);
     } catch (error) {
       console.error('Failed to save sync config:', error);
       message.error('同步配置保存失败');
@@ -63,32 +45,13 @@ const SyncConfigModal: React.FC<SyncConfigModalProps> = ({
   };
 
   const handleTestConnection = async () => {
-    try {
-      setTesting(true);
-      await services.OrderController.syncPlatformOrders({ platform: activeTab });
-      message.success('连接测试成功');
-    } catch (error) {
-      console.error('Failed to test connection:', error);
-      message.error('连接测试失败');
-    } finally {
-      setTesting(false);
-    }
+    // 平台同步配置功能后端暂未实现
+    message.info('连接测试功能开发中');
   };
 
   const handleTabChange = (key: string) => {
     setActiveTab(key as API.OrderPlatform);
-  };
-
-  const getPlatformName = (platform: API.OrderPlatform) => {
-    const nameMap: Record<API.OrderPlatform, string> = {
-      TAOBAO: '淘宝',
-      JD: '京东',
-      PINDUODUO: '拼多多',
-      WECHAT: '微信',
-      OFFLINE: '线下',
-      OTHER: '其他',
-    };
-    return nameMap[platform] || platform;
+    form.resetFields();
   };
 
   const renderConfigForm = (platform: API.OrderPlatform) => (
@@ -178,7 +141,6 @@ const SyncConfigModal: React.FC<SyncConfigModalProps> = ({
           type="primary"
           icon={<CheckCircleOutlined />}
           onClick={handleTestConnection}
-          loading={testing}
         >
           测试连接
         </Button>

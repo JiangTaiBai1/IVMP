@@ -5,14 +5,22 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.Statement;
 
+/**
+ * 角色-权限查询工具（一次性运维脚本）
+ * <p>
+ * 数据库凭据统一从 application.yml 读取（Spring Boot 标准配置）。
+ * 生产部署时可通过环境变量覆盖：
+ *   SPRING_DATASOURCE_URL / SPRING_DATASOURCE_USERNAME / SPRING_DATASOURCE_PASSWORD
+ * </p>
+ */
 public class QueryPermissionsUtil {
 
-    private static final String DB_URL = "jdbc:mysql://localhost:3308/mydb2?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8";
-    private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = "123456";
-
     public static void main(String[] args) {
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD)) {
+        String dbUrl = YamlConfigLoader.getRequired("spring.datasource.url");
+        String dbUser = YamlConfigLoader.getRequired("spring.datasource.username");
+        String dbPassword = YamlConfigLoader.getRequired("spring.datasource.password");
+
+        try (Connection conn = DriverManager.getConnection(dbUrl, dbUser, dbPassword)) {
             System.out.println("========== 角色-权限映射表 ==========");
             Statement stmt = conn.createStatement();
             ResultSet rs = stmt.executeQuery(

@@ -17,6 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import com.domain.vo.XmFinanceProfitLossVo;
+
 /**
  * 系统操作日志Controller
  *
@@ -25,8 +26,7 @@ import com.domain.vo.XmFinanceProfitLossVo;
  */
 @RestController
 @RequestMapping("/xm/log")
-public class XmSysOperationLogController extends BaseController
-{
+public class XmSysOperationLogController extends BaseController {
     @Autowired
     private IXmSysOperationLogService xmSysOperationLogService;
 
@@ -36,8 +36,7 @@ public class XmSysOperationLogController extends BaseController
     @PreAuthorize("@ss.hasPermi('syslog:list')")
     @XmLog(moduleName = "系统操作日志", businessType = BusinessType.OTHER, content = "查询操作日志列表")
     @GetMapping("/list")
-    public TableDataInfo list(XmSysOperationLog xmSysOperationLog)
-    {
+    public TableDataInfo list(XmSysOperationLog xmSysOperationLog) {
         startPage();
         List<XmSysOperationLog> list = xmSysOperationLogService.selectXmSysOperationLogList(xmSysOperationLog);
         return getDataTable(list);
@@ -49,8 +48,7 @@ public class XmSysOperationLogController extends BaseController
     @PreAuthorize("@ss.hasPermi('syslog:export')")
     @XmLog(moduleName = "系统操作日志", businessType = BusinessType.EXPORT, content = "导出操作日志数据")
     @PostMapping("/export")
-    public void export(HttpServletResponse response, XmSysOperationLog xmSysOperationLog)
-    {
+    public void export(HttpServletResponse response, XmSysOperationLog xmSysOperationLog) {
         List<XmSysOperationLog> list = xmSysOperationLogService.selectXmSysOperationLogList(xmSysOperationLog);
         ExcelUtil<XmSysOperationLog> util = new ExcelUtil<XmSysOperationLog>(XmSysOperationLog.class);
         util.exportExcel((javax.servlet.http.HttpServletResponse) response, list, "系统操作日志数据");
@@ -62,19 +60,16 @@ public class XmSysOperationLogController extends BaseController
     @PreAuthorize("@ss.hasPermi('syslog:query')")
     @XmLog(moduleName = "系统操作日志", businessType = BusinessType.OTHER, content = "查看操作日志详情")
     @GetMapping(value = "/{logId}")
-    public AjaxResult getInfo(@PathVariable("logId") String logId)
-    {
+    public AjaxResult getInfo(@PathVariable("logId") String logId) {
         return success(xmSysOperationLogService.selectXmSysOperationLogByLogId(logId));
     }
 
     /**
-     * 新增系统操作日志（管理端）
+     * 新增系统操作日志（允许未登录调用，用于记录登录失败等场景）
      */
-    @PreAuthorize("@ss.hasPermi('syslog:add')")
     @XmLog(moduleName = "系统操作日志", businessType = BusinessType.INSERT, content = "新增操作日志")
     @PostMapping
-    public AjaxResult add(@RequestBody XmSysOperationLog xmSysOperationLog)
-    {
+    public AjaxResult add(@RequestBody XmSysOperationLog xmSysOperationLog) {
         return toAjax(xmSysOperationLogService.insertXmSysOperationLog(xmSysOperationLog));
     }
 
@@ -84,8 +79,7 @@ public class XmSysOperationLogController extends BaseController
     @PreAuthorize("@ss.hasPermi('syslog:edit')")
     @XmLog(moduleName = "系统操作日志", businessType = BusinessType.UPDATE, content = "修改操作日志")
     @PutMapping
-    public AjaxResult edit(@RequestBody XmSysOperationLog xmSysOperationLog)
-    {
+    public AjaxResult edit(@RequestBody XmSysOperationLog xmSysOperationLog) {
         return toAjax(xmSysOperationLogService.updateXmSysOperationLog(xmSysOperationLog));
     }
 
@@ -95,8 +89,7 @@ public class XmSysOperationLogController extends BaseController
     @PreAuthorize("@ss.hasPermi('syslog:delete')")
     @XmLog(moduleName = "系统操作日志", businessType = BusinessType.DELETE, content = "删除操作日志")
     @DeleteMapping("/{logIds}")
-    public AjaxResult remove(@PathVariable String[] logIds)
-    {
+    public AjaxResult remove(@PathVariable String[] logIds) {
         return toAjax(xmSysOperationLogService.deleteXmSysOperationLogByLogIds(logIds));
     }
 }

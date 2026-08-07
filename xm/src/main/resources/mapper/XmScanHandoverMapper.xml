@@ -22,6 +22,7 @@
         <result property="remark" column="remark"/>
         <result property="taskId" column="task_id"/>
         <result property="plotCode" column="plot_code"/>
+        <result property="version" column="version"/>
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
     </resultMap>
@@ -30,7 +31,7 @@
         select handover_id, allocation_id, handover_type, handover_node,
                handover_person_id, handover_person_name, receiver_id, receiver_name,
                handover_time, handover_weight, handover_quantity, scan_code,
-               handover_status, work_area, remark, task_id, plot_code, create_time, update_time
+               handover_status, work_area, remark, task_id, plot_code, version, create_time, update_time
         from xm_scan_handover
     </sql>
 
@@ -75,12 +76,12 @@
         (handover_id, allocation_id, handover_type, handover_node,
          handover_person_id, handover_person_name, receiver_id, receiver_name,
          handover_time, handover_weight, handover_quantity, scan_code,
-         handover_status, work_area, remark, version, create_time, update_time)
+         handover_status, work_area, remark, task_id, plot_code, version, create_time, update_time)
         values
         (#{handoverId}, #{allocationId}, #{handoverType}, #{handoverNode},
          #{handoverPersonId}, #{handoverPersonName}, #{receiverId}, #{receiverName},
          #{handoverTime}, #{handoverWeight}, #{handoverQuantity}, #{scanCode},
-         #{handoverStatus}, #{workArea}, #{remark}, #{taskId}, #{plotCode}, #{createTime}, #{updateTime})
+         #{handoverStatus}, #{workArea}, #{remark}, #{taskId}, #{plotCode}, #{version}, #{createTime}, #{updateTime})
     </insert>
 
     <update id="updateXmScanHandover" parameterType="com.domain.XmScanHandover">

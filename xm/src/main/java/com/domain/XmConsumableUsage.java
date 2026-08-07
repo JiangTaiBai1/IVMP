@@ -7,6 +7,7 @@ import com.common.Excel;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
+import java.math.BigDecimal;
 
 
 /**
@@ -37,15 +38,15 @@ public class XmConsumableUsage extends BaseEntity
 
     /** 请求使用数量（用于记录本次申请用量） */
     @Excel(name = "请求使用数量")
-    private Long requestQuantity;
+    private BigDecimal requestQuantity;
 
     /** 使用数量 */
     @Excel(name = "使用数量")
-    private Long consumableQuantity;
+    private BigDecimal consumableQuantity;
 
     /** 缺口数量（库存不足时 = requestQuantity - consumableQuantity） */
     @Excel(name = "缺口数量")
-    private Long shortageQuantity;
+    private BigDecimal shortageQuantity;
 
     /** 上传人ID */
     @Excel(name = "上传人ID")
@@ -96,32 +97,32 @@ public class XmConsumableUsage extends BaseEntity
         return consumableType;
     }
 
-    public void setRequestQuantity(Long requestQuantity)
+    public void setRequestQuantity(BigDecimal requestQuantity)
     {
         this.requestQuantity = requestQuantity;
     }
 
-    public Long getRequestQuantity()
+    public BigDecimal getRequestQuantity()
     {
         return requestQuantity;
     }
 
-    public void setConsumableQuantity(Long consumableQuantity) 
+    public void setConsumableQuantity(BigDecimal consumableQuantity) 
     {
         this.consumableQuantity = consumableQuantity;
     }
 
-    public Long getConsumableQuantity() 
+    public BigDecimal getConsumableQuantity() 
     {
         return consumableQuantity;
     }
 
-    public void setShortageQuantity(Long shortageQuantity)
+    public void setShortageQuantity(BigDecimal shortageQuantity)
     {
         this.shortageQuantity = shortageQuantity;
     }
 
-    public Long getShortageQuantity()
+    public BigDecimal getShortageQuantity()
     {
         return shortageQuantity;
     }

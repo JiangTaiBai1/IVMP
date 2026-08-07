@@ -147,12 +147,16 @@ public class XmTaskDroneTransportController extends BaseController
         return toAjax(xmTaskDroneTransportService.rejectTask(taskId, operatorId, rejectReason));
     }
     
+    /**
+     * 起飞前检查（验证8项检查清单全部通过后方可起飞）
+     */
     @PostMapping("/preflight-check")
     @XmLog(moduleName = "无人机运输任务", businessType = BusinessType.UPDATE, content = "起飞前检查")
     public AjaxResult preflightCheck(@RequestBody Map<String, String> params)
     {
         String taskId = params.get("taskId");
-        return toAjax(xmTaskDroneTransportService.preflightCheck(taskId));
+        String checklistJson = params.get("checklistJson");
+        return toAjax(xmTaskDroneTransportService.preflightCheck(taskId, checklistJson));
     }
     
     @PostMapping("/start-flight")
@@ -215,13 +219,18 @@ public class XmTaskDroneTransportController extends BaseController
         return error("任务不存在");
     }
     
+    /**
+     * 记录飞行关键节点（到达集货点/起飞运输/到达分果厂/起飞/降落）
+     * 可选传入 location（格式："经度,纬度"）记录当前位置
+     */
     @PostMapping("/checkpoint")
     @XmLog(moduleName = "无人机运输任务", businessType = BusinessType.UPDATE, content = "记录飞行关键节点")
     public AjaxResult recordFlightCheckpoint(@RequestBody Map<String, String> params)
     {
         String taskId = params.get("taskId");
         String checkpointType = params.get("checkpointType");
-        return toAjax(xmTaskDroneTransportService.recordFlightCheckpoint(taskId, checkpointType));
+        String location = params.get("location");
+        return toAjax(xmTaskDroneTransportService.recordFlightCheckpoint(taskId, checkpointType, location));
     }
     
     @PostMapping("/checklist")

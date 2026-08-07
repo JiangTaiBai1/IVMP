@@ -771,11 +771,21 @@ const SystemAuth = () => {
     const handleResetPassword = (userId) => {
         Modal.confirm({
             title: "重置密码",
-            content: "确定要将该用户的密码重置为默认密码123456吗？",
+            content: "确定要重置该用户的密码吗？系统将生成一个新的随机安全密码。",
             onOk: async () => {
                 try {
-                    await userApi.resetPassword({ userId, password: '123456' });
-                    message.success("密码重置成功，默认密码为123456");
+                    const response = await userApi.resetPassword(userId);
+                    const newPassword = response?.data || response;
+                    Modal.success({
+                        title: "密码重置成功",
+                        content: (
+                            <div>
+                                <p>新密码为：<strong style={{ color: '#cf1322', fontSize: '16px' }}>{newPassword}</strong></p>
+                                <p style={{ color: '#ff4d4f', marginTop: 8 }}>⚠ 此密码仅显示一次，请妥善记录并告知用户。</p>
+                                <p>用户首次登录后建议立即修改密码。</p>
+                            </div>
+                        ),
+                    });
                 } catch (error) {
                     console.error("密码重置失败：", error);
                     message.error("密码重置失败");

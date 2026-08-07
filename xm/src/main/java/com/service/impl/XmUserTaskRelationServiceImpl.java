@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import com.common.*;
 import com.domain.*;
@@ -105,5 +106,14 @@ public class XmUserTaskRelationServiceImpl implements IXmUserTaskRelationService
     public int deleteXmUserTaskRelationById(Long id)
     {
         return xmUserTaskRelationMapper.deleteXmUserTaskRelationById(id);
+    }
+
+    /**
+     * 按人员分组查询任务进度（动态数据）
+     */
+    @Override
+    public List<Map<String, Object>> selectProgressByPerson()
+    {
+        return xmUserTaskRelationMapper.selectProgressByPerson();
     }
 }

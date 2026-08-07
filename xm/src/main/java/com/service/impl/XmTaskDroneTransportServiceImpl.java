@@ -2,10 +2,14 @@ package com.service.impl;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONObject;
 import com.common.*;
 import com.domain.*;
 import com.domain.vo.*;
@@ -180,11 +184,84 @@ public class XmTaskDroneTransportServiceImpl implements IXmTaskDroneTransportSer
         return xmTaskDroneTransportMapper.updateXmTaskDroneTransport(task);
     }
     
+    /**
+     * 起飞前8项必检清单
+     */
+    private static final List<String> MANDATORY_CHECKLIST_ITEMS = Arrays.asList(
+        "机身结构完好",
+        "电池电量充足",
+        "GPS信号正常",
+        "遥控器信号正常", 
+        "螺旋桨完好",
+        "摄像头传感器正常",
+        "起降区域安全",
+        "气象条件符合"
+    );
+
     @Override
-    public int preflightCheck(String taskId) {
+    public int preflightCheck(String taskId, String checklistJson) {
+        // 1. 验证任务存在
+        XmTaskDroneTransport currentTask = xmTaskDroneTransportMapper.selectXmTaskDroneTransportByTaskId(taskId);
+        if (currentTask == null) {
+            throw new ServiceException("任务不存在");
+        }
+
+        // 任务状态守卫：已完成或已取消的任务不允许重新检查
+        if ("3".equals(currentTask.getTaskStatus())) {
+            throw new ServiceException("任务已完成，无法重新提交起飞前检查");
+        }
+        if ("2".equals(currentTask.getFinishStatus())) {
+            throw new ServiceException("任务已取消，无法提交起飞前检查");
+        }
+
+        // 2. 解析检查清单JSON，验证所有8项必检项均已通过
+        if (StringUtils.isBlank(checklistJson)) {
+            throw new ServiceException("起飞前检查清单不能为空，请先完成8项必检项");
+        }
+        
+        try {
+            JSONObject checklist = JSON.parseObject(checklistJson);
+            List<String> uncheckedItems = new ArrayList<>();
+            List<String> missingItems = new ArrayList<>();
+            
+            for (String item : MANDATORY_CHECKLIST_ITEMS) {
+                if (!checklist.containsKey(item)) {
+                    missingItems.add(item);
+                } else {
+                    Object value = checklist.get(item);
+                    boolean checked = false;
+                    if (value instanceof Boolean) {
+                        checked = (Boolean) value;
+                    } else if (value instanceof String) {
+                        checked = "true".equalsIgnoreCase((String) value) || "1".equals(value);
+                    } else if (value instanceof Number) {
+                        checked = ((Number) value).intValue() == 1;
+                    }
+                    if (!checked) {
+                        uncheckedItems.add(item);
+                    }
+                }
+            }
+            
+            if (!missingItems.isEmpty()) {
+                throw new ServiceException("起飞前检查清单缺少以下必检项：" + String.join("、", missingItems));
+            }
+            if (!uncheckedItems.isEmpty()) {
+                throw new ServiceException("以下必检项未通过：" + String.join("、", uncheckedItems) + "，请确认所有检查项均已完成");
+            }
+        } catch (ServiceException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new ServiceException("检查清单格式无效，请提交正确的JSON格式数据");
+        }
+        
+        // 3. 保存检查清单并标记已检查
         XmTaskDroneTransport task = new XmTaskDroneTransport();
         task.setTaskId(taskId);
         task.setPreflightStatus("1");
+        task.setChecklistJson(checklistJson);
+        task.setCheckTime(new Date());
+        task.setCheckOperatorId(SecurityUtils.getUsername());
         task.setUpdateTime(new Date());
         return xmTaskDroneTransportMapper.updateXmTaskDroneTransport(task);
     }
@@ -267,11 +344,21 @@ public class XmTaskDroneTransportServiceImpl implements IXmTaskDroneTransportSer
     }
     
     @Override
-    public int recordFlightCheckpoint(String taskId, String checkpointType) {
+    public int recordFlightCheckpoint(String taskId, String checkpointType, String location) {
         XmTaskDroneTransport task = new XmTaskDroneTransport();
         task.setTaskId(taskId);
         task.setUpdateTime(new Date());
         
+        // 兼容旧调用（允许不传值）
+        String loc = (location != null && !location.isEmpty()) ? location : "";
+
+        // 位置坐标格式校验（如果是 takeoff/landing 且提供了位置）
+        if (!loc.isEmpty() && ("takeoff".equals(checkpointType) || "landing".equals(checkpointType))) {
+            if (!loc.matches("^-?\\d{1,3}\\.\\d+,\\s?-?\\d{1,3}\\.\\d+$")) {
+                throw new ServiceException("位置坐标格式无效，应为 \"经度,纬度\"，如 \"116.40,39.90\"");
+            }
+        }
+
         switch (checkpointType) {
             case "arrival_collection":
                 task.setArrivalCollectionTime(new Date());
@@ -284,14 +371,45 @@ public class XmTaskDroneTransportServiceImpl implements IXmTaskDroneTransportSer
                 break;
             case "takeoff":
                 task.setActualTakeoffTime(new Date());
+                if (!loc.isEmpty()) {
+                    task.setStartPoint(loc);
+                }
                 break;
             case "landing":
                 task.setActualLandingTime(new Date());
+                if (!loc.isEmpty()) {
+                    task.setEndPoint(loc);
+                }
                 break;
             default:
                 return 0;
         }
+        
+        // 将节点打卡记录追加到飞行日志中
+        XmTaskDroneTransport currentTask = xmTaskDroneTransportMapper.selectXmTaskDroneTransportByTaskId(taskId);
+        if (currentTask != null) {
+            String timestamp = new java.text.SimpleDateFormat("HH:mm:ss").format(new Date());
+            String locationStr = loc.isEmpty() ? "" : "，位置：" + loc;
+            String logEntry = String.format("[%s] 节点：%s%s\n", timestamp, getCheckpointTypeName(checkpointType), locationStr);
+            String existingLog = currentTask.getFlightLog() != null ? currentTask.getFlightLog() : "";
+            task.setFlightLog(existingLog + logEntry);
+        }
+        
         return xmTaskDroneTransportMapper.updateXmTaskDroneTransport(task);
+    }
+    
+    /**
+     * 获取节点类型中文名称
+     */
+    private String getCheckpointTypeName(String type) {
+        switch (type) {
+            case "arrival_collection": return "到达集货点";
+            case "departure_transport": return "起飞运输";
+            case "arrival_factory": return "到达分果厂";
+            case "takeoff": return "起飞";
+            case "landing": return "降落";
+            default: return type;
+        }
     }
     
     @Override

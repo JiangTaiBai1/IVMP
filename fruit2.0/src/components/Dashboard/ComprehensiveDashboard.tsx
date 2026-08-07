@@ -981,6 +981,38 @@ const ComprehensiveDashboard = () => {
           {/* 库存管理：100% 完整展示 · 无任何滚动条 */}
           <div className="inventory-management" style={{ flex: 1, marginBottom: '0' }}>
             <h2>库存管理</h2>
+            {/* 安全库存预警横幅 */}
+            {(() => {
+              const warningItems = inventory.filter(item => item.current < item.threshold);
+              if (warningItems.length === 0) return null;
+              return (
+                <div style={{
+                  background: 'linear-gradient(135deg, #fff1f0 0%, #ffccc7 100%)',
+                  border: '1px solid #ff4d4f',
+                  borderRadius: '8px',
+                  padding: '12px 16px',
+                  marginBottom: '16px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '12px'
+                }}>
+                  <span style={{ fontSize: '20px' }}>⚠️</span>
+                  <div style={{ flex: 1 }}>
+                    <strong style={{ color: '#cf1322' }}>安全库存预警</strong>
+                    <span style={{ color: '#595959', marginLeft: '8px' }}>
+                      共 {warningItems.length} 项库存低于安全阈值：
+                      {warningItems.slice(0, 3).map((item, i) => (
+                        <span key={item.id}>
+                          {i > 0 && '、'}
+                          <strong>{item.name}</strong>({item.current}/{item.threshold}{item.unit})
+                        </span>
+                      ))}
+                      {warningItems.length > 3 && ` ...等${warningItems.length}项`}
+                    </span>
+                  </div>
+                </div>
+              );
+            })()}
             <div style={{ overflow: 'visible' }}>
               <table className="data-table">
                 <thead>

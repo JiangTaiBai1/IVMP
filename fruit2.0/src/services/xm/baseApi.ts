@@ -50,6 +50,23 @@ export const baseApi = {
     service.delete(`/fruit_inventory/${Array.isArray(inventoryIds) ? inventoryIds.join(",") : inventoryIds}`),
   // 导出果品库存
   exportFruitInventory: (data: any) => service.post("/fruit_inventory/export", data),
+  // 安全库存预警
+  getFruitInventoryWarning: () => service.get("/fruit_inventory/warning"),
+
+  // 成品库存（finished_product_inventory表）
+  // 分页查询成品库存列表
+  getFinishedInventoryList: (params: any) => service.get("/finished_inventory/list", { params }),
+  // 获取成品库存汇总
+  getFinishedInventorySummary: () => service.get("/finished_inventory/summary"),
+  // 新增成品库存
+  addFinishedInventory: (data: any) => service.post("/finished_inventory", data),
+  // 修改成品库存
+  updateFinishedInventory: (data: any) => service.put("/finished_inventory", data),
+  // 删除成品库存
+  deleteFinishedInventory: (ids: string | string[]) =>
+    service.delete(`/finished_inventory/${Array.isArray(ids) ? ids.join(",") : ids}`),
+  // 导出成品库存
+  exportFinishedInventory: (data: any) => service.post("/finished_inventory/export", data),
 
   // ===== 损耗 =====
   // 分页查询损耗记录列表

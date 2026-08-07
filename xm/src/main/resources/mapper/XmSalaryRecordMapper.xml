@@ -22,10 +22,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="checkRemark"    column="check_remark"    />
         <result property="rejectReason"    column="reject_reason"    />
         <result property="payTime"    column="pay_time"    />
+        <result property="createUserId"  column="create_user_id" />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
     </resultMap>
 
     <sql id="selectXmSalaryRecordVo">
-        select salary_id, user_id, salary_month, task_count, base_salary, task_bonus, total_salary, deduction_amount, actual_salary, work_stat_json, salary_comp_json, salary_status, check_user_id, check_time, check_remark, reject_reason, pay_time from xm_salary_record
+        select salary_id, user_id, salary_month, task_count, base_salary, task_bonus, total_salary, deduction_amount, actual_salary, work_stat_json, salary_comp_json, salary_status, check_user_id, check_time, check_remark, reject_reason, pay_time, create_user_id, create_time, update_time from xm_salary_record
     </sql>
 
     <select id="selectXmSalaryRecordList" parameterType="com.domain.XmSalaryRecord" resultMap="XmSalaryRecordResult">
@@ -80,6 +83,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="checkRemark != null">check_remark,</if>
             <if test="rejectReason != null">reject_reason,</if>
             <if test="payTime != null">pay_time,</if>
+            <if test="createUserId != null">create_user_id,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="salaryId != null">#{salaryId},</if>
@@ -99,6 +103,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="checkRemark != null">#{checkRemark},</if>
             <if test="rejectReason != null">#{rejectReason},</if>
             <if test="payTime != null">#{payTime},</if>
+            <if test="createUserId != null">#{createUserId},</if>
          </trim>
     </insert>
 
@@ -121,6 +126,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="checkRemark != null">check_remark = #{checkRemark},</if>
             <if test="rejectReason != null">reject_reason = #{rejectReason},</if>
             <if test="payTime != null">pay_time = #{payTime},</if>
+            <if test="createUserId != null">create_user_id = #{createUserId},</if>
         </trim>
         where salary_id = #{salaryId}
     </update>

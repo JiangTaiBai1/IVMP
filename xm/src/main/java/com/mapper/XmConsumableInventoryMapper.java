@@ -82,7 +82,7 @@ public interface XmConsumableInventoryMapper
      * @return 影响行数（1=成功；0=库存不足或记录不存在）
      */
     public int decreaseConsumableQuantity(@Param("inventoryId") String inventoryId,
-            @Param("decreaseQuantity") Long decreaseQuantity,
+            @Param("decreaseQuantity") java.math.BigDecimal decreaseQuantity,
             @Param("updateUserId") String updateUserId,
             @Param("updateTime") java.util.Date updateTime);
 }

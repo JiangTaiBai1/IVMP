@@ -86,15 +86,19 @@ export const parseTaskList = (rawList: any[]) => {
 
     return {
       taskId: plan.planId,
-      taskName: plan.planName || `采摘计划_${plan.planId}`,
-      status: taskStatus,
-      createTime: plan.reportTime || plan.createTime,
+      taskName: plan.taskName || plan.demandContent || plan.planName || `采摘计划_${plan.planId}`,
+      area: plan.harvestArea || plan.allocationArea || '未知区域',
+      totalWeight: plan.totalTaskQuantity || plan.estimatedYield || 0,
+      create_time: plan.reportTime || plan.createTime || plan.planCreateTime,
+      plan_status: taskStatus,
+      weather: plan.weather || '',
+      terrain: plan.terrainFactor || '',
+      days: plan.recommendDays || plan.days || 0,
+      workers: plan.recommendWorkers || plan.totalWorkers || 0,
+      cost: plan.estimatedCost || 0,
       manager: plan.managerName || '未分配',
-      area: plan.harvestArea || '未知区域',
       priority: plan.priority || '中',
-      planSchemes: plan.schemes,
-      estimatedWeight: plan.totalTaskQuantity,
-      status: taskStatus
+      planSchemes: plan.schemes
     };
   });
 };

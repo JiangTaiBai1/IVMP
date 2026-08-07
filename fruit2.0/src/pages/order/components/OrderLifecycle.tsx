@@ -5,7 +5,6 @@ import {
   Empty,
   Spin,
   Button,
-  Space,
   Descriptions,
   Card,
 } from 'antd';
@@ -18,7 +17,7 @@ import {
   EnvironmentOutlined,
 } from '@ant-design/icons';
 import React, { useState, useEffect } from 'react';
-import { services } from '@/services/order';
+import { getOrderLifecycleInfo } from '@/services/order';
 
 interface OrderLifecycleProps {
   visible: boolean;
@@ -47,7 +46,7 @@ const OrderLifecycle: React.FC<OrderLifecycleProps> = ({
     }
     setLoading(true);
     try {
-      const response = await services.OrderController.getOrderDetail({ orderId });
+      const response = await getOrderLifecycleInfo(orderId);
       setOrderInfo(response.data);
       setLifecycle(response.data?.lifecycle || []);
     } catch (error) {

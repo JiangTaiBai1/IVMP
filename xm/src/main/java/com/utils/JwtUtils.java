@@ -6,6 +6,7 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
+import javax.annotation.PostConstruct;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -14,8 +15,26 @@ import java.util.Map;
 @ConfigurationProperties(prefix = "jwt")
 public class JwtUtils {
 
-    private String secret = "xm-fruit-project-secret-key-must-be-at-least-256-bits-long";
+    private String secret;
     private long expire = 604800;
+
+    /**
+     * 启动时校验 JWT 密钥必须已配置，防止运行时才发现缺失
+     */
+    @PostConstruct
+    public void validateConfig() {
+        if (secret == null || secret.trim().isEmpty()) {
+            throw new IllegalStateException(
+                "[配置缺失] jwt.secret 未配置！请在 application.yml 中设置，"
+                + "或通过环境变量 JWT_SECRET 提供。\n"
+                + "示例：export JWT_SECRET=$(openssl rand -hex 32)");
+        }
+        if (secret.length() < 32) {
+            throw new IllegalStateException(
+                "[安全风险] jwt.secret 长度不足 32 字符，不满足 HS256 最佳实践。"
+                + "建议使用 64 字符的随机十六进制字符串（openssl rand -hex 32）。");
+        }
+    }
 
     public String createToken(String userId, String account, String roleId) {
         Map<String, Object> claims = new HashMap<>();

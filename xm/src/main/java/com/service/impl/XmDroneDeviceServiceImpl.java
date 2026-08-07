@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import com.common.*;
 import com.domain.*;
@@ -70,15 +71,6 @@ public class XmDroneDeviceServiceImpl implements IXmDroneDeviceService
         {
             xmDroneDevice.setDroneId(IdUtils.fastUUID());
         }
-        // 设置默认值
-        if (xmDroneDevice.getSafeStock() == null)
-        {
-            xmDroneDevice.setSafeStock(5);
-        }
-        if (xmDroneDevice.getCurrentStock() == null)
-        {
-            xmDroneDevice.setCurrentStock(0);
-        }
         return xmDroneDeviceMapper.insertXmDroneDevice(xmDroneDevice);
     }
 
@@ -120,7 +112,7 @@ public class XmDroneDeviceServiceImpl implements IXmDroneDeviceService
     }
 
     /**
-     * 无人机出库
+     * 无人机出库（状态从 idle → working）
      */
     @Override
     public int droneOut(String droneId)
@@ -134,22 +126,17 @@ public class XmDroneDeviceServiceImpl implements IXmDroneDeviceService
         {
             throw new RuntimeException("无人机设备状态不是空闲，无法出库");
         }
-        if (droneDevice.getCurrentStock() <= 0)
-        {
-            throw new RuntimeException("无人机设备库存不足，无法出库");
-        }
 
         XmDroneDevice update = new XmDroneDevice();
         update.setDroneId(droneId);
         update.setStatus("working");
-        update.setCurrentStock(droneDevice.getCurrentStock() - 1);
         update.setLastOutTime(new Date());
         update.setUpdateTime(DateUtils.getNowDate());
         return xmDroneDeviceMapper.updateXmDroneDevice(update);
     }
 
     /**
-     * 无人机入库
+     * 无人机入库（状态 → idle）
      */
     @Override
     public int droneIn(String droneId)
@@ -163,7 +150,6 @@ public class XmDroneDeviceServiceImpl implements IXmDroneDeviceService
         XmDroneDevice update = new XmDroneDevice();
         update.setDroneId(droneId);
         update.setStatus("idle");
-        update.setCurrentStock(droneDevice.getCurrentStock() + 1);
         update.setLastInTime(new Date());
         update.setUpdateTime(DateUtils.getNowDate());
         return xmDroneDeviceMapper.updateXmDroneDevice(update);
@@ -176,5 +162,51 @@ public class XmDroneDeviceServiceImpl implements IXmDroneDeviceService
     public List<XmDroneDevice> selectDroneStockStatus()
     {
         return xmDroneDeviceMapper.selectXmDroneDeviceList(new XmDroneDevice());
+    }
+
+    /**
+     * 无人机机队统计：按 status 聚合计数
+     */
+    @Override
+    public Map<String, Object> getDroneStats()
+    {
+        List<Map<String, Object>> rows = xmDroneDeviceMapper.selectDroneStats();
+        Map<String, Object> stats = new java.util.HashMap<>();
+        int total = 0;
+        int idle = 0;
+        int working = 0;
+        int maintenance = 0;
+        int other = 0;
+        for (Map<String, Object> row : rows)
+        {
+            String status = (String) row.get("status");
+            int count = ((Number) row.get("count")).intValue();
+            total += count;
+            if ("idle".equals(status))
+            {
+                idle = count;
+            }
+            else if ("working".equals(status))
+            {
+                working = count;
+            }
+            else if ("maintenance".equals(status))
+            {
+                maintenance = count;
+            }
+            else
+            {
+                other += count;
+            }
+        }
+        int safeStock = 5; // 默认安全库存阈值，后续可从 xm_sys_config 读取
+        stats.put("total", total);
+        stats.put("idle", idle);
+        stats.put("working", working);
+        stats.put("maintenance", maintenance);
+        stats.put("other", other);
+        stats.put("safeStock", safeStock);
+        stats.put("belowSafe", idle < safeStock);
+        return stats;
     }
 }

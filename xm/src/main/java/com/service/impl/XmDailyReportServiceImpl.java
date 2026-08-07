@@ -267,9 +267,17 @@ public class XmDailyReportServiceImpl implements IXmDailyReportService
         report.setReporterId(reporterId);
         report.setReporterName(reporterName);
         
-        // 计算当日进度（从真实数据汇总）
+        // 计算当日进度（进度总量/目标总量 × 100%，从真实数据汇总）
         Double dailyProgress = calculateDailyProgress(reportDate);
-        report.setOverallProgress(dailyProgress);
+        Double targetWeightSum = calculateTargetWeight(reportDate);
+        if (targetWeightSum != null && targetWeightSum > 0) {
+            // 进度百分比，保留2位小数
+            report.setOverallProgress(Math.round(dailyProgress / targetWeightSum * 10000.0) / 100.0);
+        } else {
+            // 无目标数据时，进度百分比无法计算，存 0 表示"未设置目标"
+            // 实际采摘量仍可通过 stageSummary 中的总重量获取
+            report.setOverallProgress(0.0);
+        }
         
         // 计算当日资源使用（从真实数据汇总）
         XmDailyReport resourceUsage = calculateDailyResourceUsage(reportDate);
@@ -288,8 +296,8 @@ public class XmDailyReportServiceImpl implements IXmDailyReportService
         // 汇总异常情况
         report.setExceptionSituation(summaryExceptions(reportDate));
         
-        // 生成明日计划
-        report.setTomorrowPlan(generateTomorrowPlan(reportDate));
+        // 生成明日计划（传入已计算的进度值，避免重复全表扫描）
+        report.setTomorrowPlan(generateTomorrowPlan(reportDate, dailyProgress, targetWeightSum));
         
         // 计算坏果汇总
         report.setBadQuantity(calculateTodayBadQuantity(reportDate));
@@ -486,6 +494,14 @@ public class XmDailyReportServiceImpl implements IXmDailyReportService
     @Override
     public String generateTomorrowPlan(Date reportDate)
     {
+        return generateTomorrowPlan(reportDate, null, null);
+    }
+
+    /**
+     * 生成明日计划（带缓存参数版本，避免重复全表扫描）
+     */
+    public String generateTomorrowPlan(Date reportDate, Double cachedDailyProgress, Double cachedTargetWeight)
+    {
         logger.info("生成明日计划，reportDate: {}", reportDate);
         try {
             // 计算明日日期
@@ -516,7 +532,16 @@ public class XmDailyReportServiceImpl implements IXmDailyReportService
                 return "暂无明日采摘计划，请先在系统中创建规划";
             }
             
+            // 汇总今日实际进度以便明日计划参考（优先使用缓存值）
+            Double todayProgress = cachedDailyProgress != null ? cachedDailyProgress : calculateDailyProgress(reportDate);
+            Double todayTarget = cachedTargetWeight != null ? cachedTargetWeight : calculateTargetWeight(reportDate);
+            String todayProgressStr = todayTarget != null && todayTarget > 0
+                ? String.format("（今日完成进度：%.1f%%，实际采摘%.0f斤/目标%.0f斤）", 
+                    todayProgress / todayTarget * 100, todayProgress, todayTarget)
+                : String.format("（今日实际采摘：%.0f斤）", todayProgress);
+            
             StringBuilder sb = new StringBuilder();
+            sb.append("【今日总进度】").append(todayProgressStr).append("；");
             for (XmTaskPlan plan : tomorrowPlans) {
                 sb.append(String.format("任务【%s】", plan.getTaskName() != null ? plan.getTaskName() : plan.getPlanId()));
                 if (plan.getEstimatedYield() != null && plan.getEstimatedYield() > 0) {
@@ -567,6 +592,30 @@ public class XmDailyReportServiceImpl implements IXmDailyReportService
             return totalWeight;
         } catch (Exception e) {
             logger.error("计算当日进度异常: {}", e.getMessage(), e);
+            return 0.0;
+        }
+    }
+
+    /**
+     * 计算当日目标总量（从 xm_harvester_task 汇总目标重量）
+     */
+    private Double calculateTargetWeight(Date reportDate)
+    {
+        logger.info("计算当日目标总量，reportDate: {}", reportDate);
+        try {
+            String dateStr = new SimpleDateFormat("yyyy-MM-dd").format(reportDate);
+            XmHarvesterTask query = new XmHarvesterTask();
+            List<XmHarvesterTask> allTasks = xmHarvesterTaskMapper.selectXmHarvesterTaskList(query);
+            
+            double totalTargetWeight = allTasks.stream()
+                .filter(t -> t.getCreateTime() != null && dateStr.equals(new SimpleDateFormat("yyyy-MM-dd").format(t.getCreateTime())))
+                .mapToDouble(t -> t.getTargetWeight() != null ? t.getTargetWeight() : 0)
+                .sum();
+            
+            logger.info("计算当日目标总量结果: {}", totalTargetWeight);
+            return totalTargetWeight;
+        } catch (Exception e) {
+            logger.error("计算当日目标总量异常: {}", e.getMessage(), e);
             return 0.0;
         }
     }

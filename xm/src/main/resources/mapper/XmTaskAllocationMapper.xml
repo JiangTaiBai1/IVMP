@@ -23,12 +23,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="remark"                column="remark"                  />
         <result property="createTime"            column="create_time"             />
         <result property="updateTime"            column="update_time"             />
-        <result property="harvesterList"         column="harvester_list"          />
-        <result property="porterList"            column="porter_list"             />
-        <result property="droneOperatorList"     column="drone_operator_list"     />
-        <result property="driverList"            column="driver_list"             />
-        <result property="droneCodes"            column="drone_codes"             />
-        <result property="vehicleCodes"          column="vehicle_codes"           />
         <result property="actualProgress"       column="actual_progress"        />
         <result property="completionRate"       column="completion_rate"        />
         <result property="badFruitRate"         column="bad_fruit_rate"         />
@@ -41,8 +35,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
                driver_count, drone_count, vehicle_count, start_time, end_time,
                estimated_complete_time, allocation_status, remark,
                create_time, update_time,
-               harvester_list, porter_list, drone_operator_list, driver_list,
-               drone_codes, vehicle_codes,
                actual_progress, completion_rate, bad_fruit_rate, equipment_status
         from xm_task_allocation
     </sql>
@@ -86,12 +78,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="estimatedCompleteTime != null">estimated_complete_time,</if>
             <if test="allocationStatus != null and allocationStatus != ''">allocation_status,</if>
             <if test="remark != null and remark != ''">remark,</if>
-            <if test="harvesterList != null and harvesterList != ''">harvester_list,</if>
-            <if test="porterList != null and porterList != ''">porter_list,</if>
-            <if test="droneOperatorList != null and droneOperatorList != ''">drone_operator_list,</if>
-            <if test="driverList != null and driverList != ''">driver_list,</if>
-            <if test="droneCodes != null and droneCodes != ''">drone_codes,</if>
-            <if test="vehicleCodes != null and vehicleCodes != ''">vehicle_codes,</if>
             <if test="actualProgress != null">actual_progress,</if>
             <if test="completionRate != null">completion_rate,</if>
             <if test="badFruitRate != null">bad_fruit_rate,</if>
@@ -114,12 +100,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="estimatedCompleteTime != null">#{estimatedCompleteTime},</if>
             <if test="allocationStatus != null and allocationStatus != ''">#{allocationStatus},</if>
             <if test="remark != null and remark != ''">#{remark},</if>
-            <if test="harvesterList != null and harvesterList != ''">#{harvesterList},</if>
-            <if test="porterList != null and porterList != ''">#{porterList},</if>
-            <if test="droneOperatorList != null and droneOperatorList != ''">#{droneOperatorList},</if>
-            <if test="driverList != null and driverList != ''">#{driverList},</if>
-            <if test="droneCodes != null and droneCodes != ''">#{droneCodes},</if>
-            <if test="vehicleCodes != null and vehicleCodes != ''">#{vehicleCodes},</if>
             <if test="actualProgress != null">#{actualProgress},</if>
             <if test="completionRate != null">#{completionRate},</if>
             <if test="badFruitRate != null">#{badFruitRate},</if>
@@ -145,12 +125,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="estimatedCompleteTime != null">estimated_complete_time = #{estimatedCompleteTime},</if>
             <if test="allocationStatus != null and allocationStatus != ''">allocation_status = #{allocationStatus},</if>
             <if test="remark != null and remark != ''">remark = #{remark},</if>
-            <if test="harvesterList != null and harvesterList != ''">harvester_list = #{harvesterList},</if>
-            <if test="porterList != null and porterList != ''">porter_list = #{porterList},</if>
-            <if test="droneOperatorList != null and droneOperatorList != ''">drone_operator_list = #{droneOperatorList},</if>
-            <if test="driverList != null and driverList != ''">driver_list = #{driverList},</if>
-            <if test="droneCodes != null and droneCodes != ''">drone_codes = #{droneCodes},</if>
-            <if test="vehicleCodes != null and vehicleCodes != ''">vehicle_codes = #{vehicleCodes},</if>
             <if test="actualProgress != null">actual_progress = #{actualProgress},</if>
             <if test="completionRate != null">completion_rate = #{completionRate},</if>
             <if test="badFruitRate != null">bad_fruit_rate = #{badFruitRate},</if>
@@ -169,4 +143,30 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{allocationId}
         </foreach>
     </delete>
+
+    <select id="selectProgressByDevice" resultType="java.util.Map">
+        SELECT
+            COALESCE(h.drone_id, '未绑定设备') AS deviceId,
+            COUNT(DISTINCT a.allocation_id) AS totalTasks,
+            SUM(CASE WHEN a.allocation_status = '2' THEN 1 ELSE 0 END) AS inProgressTasks,
+            SUM(CASE WHEN a.allocation_status = '3' THEN 1 ELSE 0 END) AS completedTasks,
+            COALESCE(SUM(a.actual_progress), 0) AS totalWeight
+        FROM xm_task_allocation a
+        LEFT JOIN xm_task_harvesting h ON a.allocation_id = h.task_id
+        GROUP BY h.drone_id
+        ORDER BY totalWeight DESC
+    </select>
+
+    <select id="selectRealtimeProgressAggregation" resultType="java.util.Map">
+        SELECT
+            COUNT(*) AS totalTasks,
+            SUM(CASE WHEN a.allocation_status = '0' THEN 1 ELSE 0 END) AS pendingTasks,
+            SUM(CASE WHEN a.allocation_status = '1' THEN 1 ELSE 0 END) AS allocatedTasks,
+            SUM(CASE WHEN a.allocation_status = '2' THEN 1 ELSE 0 END) AS inProgressTasks,
+            SUM(CASE WHEN a.allocation_status = '3' THEN 1 ELSE 0 END) AS completedTasks,
+            COALESCE(SUM(a.actual_progress), 0) AS totalWeight,
+            COALESCE(SUM(a.bad_fruit_rate), 0) AS totalBadWeight,
+            COALESCE(AVG(a.completion_rate), 0) AS avgCompletionRate
+        FROM xm_task_allocation a
+    </select>
 </mapper>

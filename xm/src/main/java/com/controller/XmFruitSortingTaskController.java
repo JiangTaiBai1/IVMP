@@ -107,6 +107,15 @@ public class XmFruitSortingTaskController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody XmFruitSortingTask xmFruitSortingTask)
     {
+        // 状态值白名单校验，防止前端/移动端写入中文脏数据绕过状态机
+        if (xmFruitSortingTask.getSortStatus() != null
+                && !java.util.Set.of("0", "1", "2", "3", "4").contains(xmFruitSortingTask.getSortStatus())) {
+            return error("非法的任务状态值：" + xmFruitSortingTask.getSortStatus());
+        }
+        if (xmFruitSortingTask.getAssignStatus() != null
+                && !java.util.Set.of("0", "1", "2").contains(xmFruitSortingTask.getAssignStatus())) {
+            return error("非法的分配状态值：" + xmFruitSortingTask.getAssignStatus());
+        }
         return toAjax(xmFruitSortingTaskService.updateXmFruitSortingTask(xmFruitSortingTask));
     }
 
@@ -260,6 +269,7 @@ public class XmFruitSortingTaskController extends BaseController
         return success(summary);
     }
     
+    @PreAuthorize("@ss.hasPermi('fruittask:edit')")
     @PostMapping("/complete")
     @XmLog(moduleName = "分果任务", businessType = BusinessType.UPDATE, content = "完成任务")
     public AjaxResult completeTask(@RequestBody Map<String, String> params)
@@ -271,6 +281,7 @@ public class XmFruitSortingTaskController extends BaseController
     /**
      * 厂长确认完成（待确认 → 已完成），同步创建成品库存
      */
+    @PreAuthorize("@ss.hasPermi('fruittask:confirm')")
     @PostMapping("/confirm-complete")
     @XmLog(moduleName = "分果任务", businessType = BusinessType.UPDATE, content = "厂长确认完成")
     public AjaxResult confirmComplete(@RequestBody Map<String, String> params)

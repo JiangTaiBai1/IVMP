@@ -13,9 +13,12 @@ import org.springframework.web.bind.annotation.*;
 /**
  * 规划排班Controller
  *
+ * @deprecated 该表功能已合并至 xm_work_schedule.plan_id，本控制器保留以兼容前端调用，
+ *             新功能请直接使用 XmWorkScheduleController。
  * @author HanderHuo
  * @date 2026-05-29
  */
+@Deprecated
 @RestController
 @RequestMapping("/xm/plan_schedule")
 public class XmPlanScheduleController extends BaseController

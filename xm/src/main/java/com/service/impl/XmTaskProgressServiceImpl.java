@@ -3,8 +3,10 @@ package com.service.impl;
 import com.utils.IdUtils;
 import com.utils.SecurityUtils;
 import com.domain.XmTaskProgress;
+import com.domain.XmHarvesterTask;
 import com.mapper.XmTaskProgressMapper;
 import com.service.IXmTaskProgressService;
+import com.service.IXmHarvesterTaskService;
 import com.utils.DateUtils;
 import com.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +24,9 @@ public class XmTaskProgressServiceImpl implements IXmTaskProgressService
 {
     @Autowired
     private XmTaskProgressMapper xmTaskProgressMapper;
+
+    @Autowired
+    private IXmHarvesterTaskService xmHarvesterTaskService;
 
     @Override
     public XmTaskProgress selectXmTaskProgressByProgressId(String progressId)
@@ -89,16 +94,35 @@ public class XmTaskProgressServiceImpl implements IXmTaskProgressService
             return 0.0;
         }
         
-        // 计算总进度
-        double totalProgress = 0;
+        // 计算总重量
+        double totalWeight = 0;
         for (XmTaskProgress progress : progressList) {
-            if (progress.getTotalProgress() != null) {
-                totalProgress += progress.getTotalProgress();
+            if (progress.getTotalWeight() != null) {
+                totalWeight += progress.getTotalWeight();
             }
         }
         
-        // 这里需要根据任务总量计算完成率，暂时返回总进度
-        return totalProgress;
+        // 完成率 = 累计重量 / 目标重量 × 100
+        XmHarvesterTask task = xmHarvesterTaskService.selectXmHarvesterTaskByTaskId(allocationId);
+        if (task != null && task.getTargetWeight() != null && task.getTargetWeight() > 0) {
+            return (totalWeight / task.getTargetWeight()) * 100.0;
+        }
+        return totalWeight;
+    }
+
+    /**
+     * 为进度记录填充完成率（累计重量 / 目标重量 × 100）
+     */
+    public void fillCompletionRate(XmTaskProgress progress)
+    {
+        if (progress == null || progress.getTaskId() == null) return;
+        XmHarvesterTask task = xmHarvesterTaskService.selectXmHarvesterTaskByTaskId(progress.getTaskId());
+        if (task != null && task.getTargetWeight() != null && task.getTargetWeight() > 0
+                && progress.getTotalWeight() != null) {
+            progress.setCompletionRate(
+                Math.round((progress.getTotalWeight() / task.getTargetWeight()) * 1000.0) / 10.0
+            );
+        }
     }
 
     @Override
@@ -112,14 +136,14 @@ public class XmTaskProgressServiceImpl implements IXmTaskProgressService
             return 0.0;
         }
         
-        // 计算区域总进度
-        double totalProgress = 0;
+        // 计算区域总重量
+        double totalWeight = 0;
         for (XmTaskProgress p : progressList) {
-            if (p.getTotalProgress() != null) {
-                totalProgress += p.getTotalProgress();
+            if (p.getTotalWeight() != null) {
+                totalWeight += p.getTotalWeight();
             }
         }
         
-        return totalProgress;
+        return totalWeight;
     }
 }

@@ -62,4 +62,12 @@ public interface IXmUserTaskRelationService
      * @return 结果
      */
     public int deleteXmUserTaskRelationById(Long id);
+
+    /**
+     * 按人员分组查询任务进度（动态数据）
+     * JOIN xm_task_allocation 获取实时进度、完成率等
+     * 
+     * @return 人员进度列表
+     */
+    public List<Map<String, Object>> selectProgressByPerson();
 }

@@ -5,6 +5,7 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * 任务分配 Mapper
@@ -46,4 +47,16 @@ public interface XmTaskAllocationMapper
      * 批量删除任务分配
      */
     int deleteXmTaskAllocationByAllocationIds(@Param("allocationIds") String[] allocationIds);
+
+    /**
+     * 按设备（无人机）分组查询任务进度
+     * JOIN xm_task_harvesting 获取 drone_id
+     */
+    List<Map<String, Object>> selectProgressByDevice();
+
+    /**
+     * 实时进度动态数据聚合
+     * LEFT JOIN xm_task_progress 获取最新上报的阶段重量和上报时间
+     */
+    List<Map<String, Object>> selectRealtimeProgressAggregation();
 }

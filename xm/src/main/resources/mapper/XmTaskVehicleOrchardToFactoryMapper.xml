@@ -119,7 +119,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="handoverUserId != null and handoverUserId != ''">#{handoverUserId},</if>
             <if test="podImageUrl != null and podImageUrl != ''">#{podImageUrl},</if>
             <if test="signStatus != null and signStatus != ''">#{signStatus},</if>
-            <if test="fruitType != null and fruitType != ''">#{fruitType},
+            <if test="fruitType != null and fruitType != ''">#{fruitType},</if>
          </trim>
     </insert>
 

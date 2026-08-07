@@ -12,19 +12,19 @@ public class XmConsumableUsageReportResultVo
     private String usageId;
 
     /** 本次请求使用数量 */
-    private Long requestQuantity;
+    private java.math.BigDecimal requestQuantity;
 
     /** 本次实际扣减数量 */
-    private Long deductedQuantity;
+    private java.math.BigDecimal deductedQuantity;
 
     /** 本次缺口数量 */
-    private Long shortageQuantity;
+    private java.math.BigDecimal shortageQuantity;
 
     /** 扣减前库存 */
-    private Long beforeQuantity;
+    private java.math.BigDecimal beforeQuantity;
 
     /** 扣减后库存 */
-    private Long afterQuantity;
+    private java.math.BigDecimal afterQuantity;
 
     /** 是否生成补货申请 */
     private Boolean replenishCreated;
